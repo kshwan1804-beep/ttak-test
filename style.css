@@ -146,3 +146,19 @@ canvas{border-radius:14px;box-shadow:0 0 0 1.5px var(--line);touch-action:none;d
 .island h3{margin:0;font-size:18px} .island span{color:var(--muted);font-size:14px}
 .pz .lv{font-size:12px;color:var(--muted)}
 @media (max-height:420px){.palette .tool{padding:6px 2px;font-size:13px}}
+.tool.soon,.tool.soon:disabled{opacity:.55;cursor:not-allowed;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.tool.soon small{font-size:11px;font-weight:600;margin-top:2px}
+label.soon{opacity:.55}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pgrid .tool{padding:8px 2px;font-size:14px}
+.pgrid .tool b{font-size:12px}
+.ink span b{font-variant-numeric:tabular-nums;font-size:15px;color:var(--ink)}
+.ink .lines{margin-left:8px;font-weight:700;color:var(--ink);font-size:15px}
+.ink.low span b{color:#D9541F}
+.toolset{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+.toolset label{font-size:13px}
+.toolset label.ck{grid-column:1/-1}
+.big.roll{background:#B57BFF;color:#fff;box-shadow:0 4px 0 #8346D6}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.swatches button{width:38px;height:38px;border-radius:50%;border:3px solid transparent}
+.swatches button.on{border-color:var(--ink)}
