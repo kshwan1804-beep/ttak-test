@@ -131,3 +131,18 @@ canvas{border-radius:14px;box-shadow:0 0 0 1.5px var(--line);touch-action:none;d
 }
 .bar .run.hdr{margin:0;padding:10px 16px;font-size:17px;border-radius:12px}
 .toolset{gap:4px;padding:6px} .toolset select{font-size:14px}
+.home-btns .wide{grid-column:1/-1}
+.big.play{background:#2FA37A;color:#fff;box-shadow:0 4px 0 #1F7A5A}
+.tool.card.on{background:var(--pad,#F25C9B);color:#fff}
+.palette{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.palette .tool{padding:8px 4px;font-size:15px}
+.palette .span2{grid-column:1/-1}
+.toolset label.ck{justify-content:space-between}
+.toolset input[type=checkbox]{width:20px;height:20px}
+.bonus{font-weight:700;color:#B07A00;margin:6px 0}
+.rec{font-size:16px;color:var(--ink);background:#F2F0FF;border-radius:10px;padding:8px 12px;display:none}
+.rec.on{display:block}
+.island{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.island h3{margin:0;font-size:18px} .island span{color:var(--muted);font-size:14px}
+.pz .lv{font-size:12px;color:var(--muted)}
+@media (max-height:420px){.palette .tool{padding:6px 2px;font-size:13px}}

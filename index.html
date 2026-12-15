@@ -26,6 +26,7 @@
         <button class="big alt" data-go="received">받은 문제 <b id="cntReceived"></b></button>
         <button class="big alt" data-go="mine">내가 만든 문제 <b id="cntMine"></b></button>
         <button class="big make" data-go="make">만들기</button>
+        <button class="big play wide" data-go="sandbox">놀이터 — 마음대로 굴려 보기</button>
       </div>
     </div>
   </section>
@@ -51,6 +52,9 @@
         <button class="tool" data-tool="plank">판 <b></b></button>
         <button class="tool" data-tool="box">상자 <b></b></button>
         <button class="tool" data-tool="wheel">바퀴 <b></b></button>
+        <button class="tool" data-tool="pad">통통 패드 <b></b></button>
+        <button class="tool" data-tool="ball">공 더하기 <b></b></button>
+        <button class="tool card" id="btnCard">통통 카드</button>
         <button class="tool sm" id="btnUndo">되돌리기</button>
         <button class="tool sm" id="btnClear">모두 지우기</button>
         <button class="run" id="btnRun">실행 ▶</button>
@@ -80,9 +84,12 @@
       <h2>성공!</h2>
       <p id="praise"></p>
       <p class="muted" id="compare"></p>
+      <p class="bonus" id="bonus"></p>
+      <p class="rec" id="recLine"></p>
       <div class="row">
         <button class="big" id="btnNext">다른 문제</button>
         <button class="big make" id="btnRemix">이번엔 내가 만들기</button>
+        <button class="big alt" id="btnReply">다 풀었다고 알리기</button>
         <button class="big alt" data-nav="home">처음으로</button>
       </div>
     </div>
@@ -96,18 +103,28 @@
       <button class="ghost" id="btnBlank">처음부터</button>
       <button class="run hdr" id="btnVerify">직접 풀어 보기</button>
     </header>
-    <div class="stage"><div class="canvas-wrap"><canvas id="cvMake"></canvas><div class="hint" id="makeHint">놓을 것을 고르고 화면을 눌러요. 놓은 받침을 누르면 기울어지고, 끌면 옮겨져요.</div></div>
+    <div class="stage"><div class="canvas-wrap"><canvas id="cvMake"></canvas><div class="hint" id="makeHint">놓을 것을 고르고 화면을 눌러요. 놓은 것을 누르면 기울어지고(바람은 방향이 바뀌어요), 끌면 옮겨져요.</div></div>
       <aside class="tools">
-        <button class="tool on" data-mk="ball">공</button>
-        <button class="tool" data-mk="friend">친구</button>
-        <button class="tool" data-mk="block">가로 받침</button>
-        <button class="tool" data-mk="wall">세로 벽</button>
-        <button class="tool sm" data-mk="erase">지우개</button>
+        <div class="palette">
+          <button class="tool on" data-mk="ball">공</button>
+          <button class="tool" data-mk="friend">친구</button>
+          <button class="tool" data-mk="block">받침</button>
+          <button class="tool" data-mk="wall">벽</button>
+          <button class="tool" data-mk="pad">통통</button>
+          <button class="tool" data-mk="fan">바람</button>
+          <button class="tool" data-mk="portal">구멍</button>
+          <button class="tool" data-mk="star">별</button>
+          <button class="tool" data-mk="seesaw">시소</button>
+          <button class="tool" data-mk="domino">도미노</button>
+          <button class="tool sm span2" data-mk="erase">지우개</button>
+        </div>
         <div class="toolset">
           <label>잉크 <select id="selInk"></select></label>
           <label>판 <select id="selPlank"></select></label>
           <label>상자 <select id="selBox"></select></label>
           <label>바퀴 <select id="selWheel"></select></label>
+          <label>통통 <select id="selPad"></select></label>
+          <label class="ck">통통 카드 <input type="checkbox" id="ckBounce"></label>
         </div>
       </aside>
     </div>
