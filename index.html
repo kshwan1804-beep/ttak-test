@@ -10,24 +10,31 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="app">
+  <div class="sky-deco" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></div>
 
   <!-- SCR-01 첫 화면 -->
   <section class="scr" id="SCR-01">
-    <button class="corner" id="btnAdult" aria-label="어른 메뉴">어른 메뉴</button>
-    <div class="home">
-      <div class="logo"><span class="logo-ball"></span><h1>뚝딱랜드</h1><span class="logo-friend"></span></div>
-      <p class="sub">공을 친구에게 보내 줘!</p>
-      <div class="home-btns">
-        <button class="big" data-go="practice">연습 문제</button>
-        <button class="big alt" data-go="received">받은 문제 <b id="cntReceived"></b></button>
-        <button class="big alt" data-go="mine">내가 만든 문제 <b id="cntMine"></b></button>
-        <button class="big make" data-go="make">만들기</button>
-        <button class="big play" data-go="sandbox">놀이터</button>
-        <button class="big roll" data-go="roller">내 굴림이 꾸미기</button>
+    <button class="corner" id="btnAdult" aria-label="어른 메뉴" hidden>어른 메뉴</button>
+    <button class="corner left" id="btnFull" aria-label="전체 화면" hidden>전체 화면</button>
+    <div class="home2">
+      <!-- v0.5.0: 지후님 시안(GPT 그림) 첫 화면. 그림 속 '시작하기'와 톱니바퀴를 눌러 쓴다 -->
+      <div class="hero">
+        <img src="assets/ui/start.jpg" alt="뚝딱 — 상상을 만드는 우리만의 놀이터!">
+        <button class="hot" style="left:27.3%;top:79.6%;width:44.1%;height:16.6%" data-go="practice" aria-label="시작하기(연습 문제)"></button>
+        <button class="hot" style="left:90.4%;top:1.6%;width:8%;height:11%" id="btnGear" aria-label="어른 메뉴"></button>
+      </div>
+      <div class="menu2">
+        <button class="pillbtn" data-go="received">📩 받은 문제 <b id="cntReceived"></b></button>
+        <button class="pillbtn" data-go="mine">📁 내가 만든 문제 <b id="cntMine"></b></button>
+        <button class="pillbtn yellow" data-go="make">🔨 만들기</button>
+        <button class="pillbtn green" data-go="sandbox">🎪 놀이터</button>
+        <button class="pillbtn violet" data-go="roller">🎨 내 굴림이</button>
       </div>
     </div>
   </section>
@@ -48,6 +55,7 @@
     </header>
     <div class="verify-banner" id="verifyBanner">만든 사람이 먼저 풀어 봐요. 성공해야 보낼 수 있어요.</div>
     <div class="stage"><div class="canvas-wrap"><canvas id="cv"></canvas><div class="hint" id="hintBubble"></div></div>
+      <div class="split" role="separator" aria-label="도구 칸 넓이 조절" title="끌어서 도구 칸 넓이를 바꿔요. 두 번 누르면 처음 크기"></div>
       <aside class="tools" id="playTools">
         <div class="matrow" id="matRow"></div>
         <div class="pgrid">
@@ -63,13 +71,15 @@
           <button class="tool" data-tool="ball">굴림이 <b></b></button>
         </div>
         <button class="tool card" id="btnCard">통통 카드</button>
-        <button class="tool sm" id="btnUndo">되돌리기</button>
-        <button class="tool sm" id="btnClear">모두 지우기</button>
+        <button class="tool sm" id="btnUndo">↶ 되돌리기</button>
+        <button class="tool sm" id="btnClear">🧽 모두 지우기</button>
+        <button class="tool sm" id="btnHint">💡 도움말</button>
         <button class="run" id="btnRun">실행 ▶</button>
       </aside>
     </div>
     <!-- SCR-03-1 실패 상태 -->
-    <div class="pop" id="failPop"><p id="failText"></p><button class="big" id="btnRetry">고쳐서 다시</button></div>
+    <div class="pop" id="failPop"><img class="fail-cat" src="assets/ui/fail.jpg" alt=""><p class="fail-head">아깝다! 다시 해 볼까?</p><p id="failText"></p>
+      <div class="row"><button class="big" id="btnRetry">고쳐 보기</button><button class="big make" id="btnRetryAll">처음부터</button></div></div>
   </section>
 
   <!-- SCR-03-3 만들기 완성 -->
@@ -87,9 +97,8 @@
 
   <!-- SCR-04 결과 -->
   <section class="scr" id="SCR-04">
-    <div class="center-card">
-      <div class="stamp">★</div>
-      <h2>성공!</h2>
+    <div class="center-card win">
+      <img class="trophy" src="assets/ui/success_top.jpg" alt="미션 성공!">
       <p id="praise"></p>
       <p class="muted" id="compare"></p>
       <p class="bonus" id="bonus"></p>
@@ -112,6 +121,7 @@
       <button class="run hdr" id="btnVerify">직접 풀어 보기</button>
     </header>
     <div class="stage"><div class="canvas-wrap"><canvas id="cvMake"></canvas><div class="hint" id="makeHint">놓을 것을 고르고 화면을 눌러요. 놓은 것을 누르면 기울어지고(바람은 방향이 바뀌어요), 끌면 옮겨져요.</div></div>
+      <div class="split" role="separator" aria-label="도구 칸 넓이 조절" title="끌어서 도구 칸 넓이를 바꿔요. 두 번 누르면 처음 크기"></div>
       <aside class="tools">
         <div class="palette">
           <button class="tool on" data-mk="ball">공</button>
@@ -140,7 +150,6 @@
           <label>바람 <select data-piece="fan"></select></label>
           <label>밧줄 <select data-piece="rope"></select></label>
           <label>거미줄 <select data-piece="web"></select></label>
-          <label class="ck">아이가 공 고르기 <input type="checkbox" id="ckMats"></label>
           <label class="ck" id="lbBounce">통통 카드 <input type="checkbox" id="ckBounce"></label>
         </div>
       </aside>
@@ -151,6 +160,7 @@
   <section class="scr" id="SCR-10">
     <header class="bar"><button class="back" data-nav="home">처음으로</button><div class="title">내 굴림이 꾸미기</div><button class="run hdr" id="btnRollTry">굴려 보기</button></header>
     <div class="stage"><div class="canvas-wrap"><canvas id="cvRoll"></canvas><div class="hint on" id="rollHint">모양·재료·색을 고르면 놀이터와 내가 만드는 문제에서 이 굴림이가 굴러가요. 재료마다 무게와 튀는 정도가 달라요.</div></div>
+      <div class="split" role="separator" aria-label="도구 칸 넓이 조절" title="끌어서 도구 칸 넓이를 바꿔요. 두 번 누르면 처음 크기"></div>
       <aside class="tools">
         <div class="palette" id="rollBodies">
           <button class="tool" data-body="circle">동그라미</button>
