@@ -313,3 +313,51 @@ canvas{border-radius:14px;box-shadow:0 0 0 7px #fff,0 0 0 10px #cfe3ff,0 9px 0 7
 /* 성공 화면: 트로피 그림 전체(띠 포함)가 보이게, 뒤는 노란 햇살 띠 */
 .center-card.win{background:linear-gradient(#ffe48a 0,#ffd84a 188px,#fff8ea 188px)}
 .trophy{width:auto;height:188px;margin:0 auto 8px;object-fit:contain}
+
+/* ===== v0.6.0 실험 섬(예측-관찰-설명)·처음 안내·이 놀이는?·의견 보내기·바람 세기 ===== */
+.menu2-sub{display:flex;gap:8px}
+.pillbtn.small{font-size:15px;padding:9px 12px;flex:1;justify-content:center}
+.pop.poe,.pop.tut{max-width:640px;width:86%;z-index:5}
+.poe-tag{display:inline-block;background:var(--p2);color:#fff;border-radius:20px;padding:3px 14px;font-size:15px!important;margin:0 0 6px!important}
+.poe-q{font-size:23px!important;margin:4px 0 12px!important;line-height:1.35}
+.poe-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
+.poe-c{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;font-size:17px;border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(80,60,160,.18)}
+.poe-c span{font-size:34px}
+.poe-c:active{background:#efe7ff}
+.poe-why{font-family:"Noto Sans KR",sans-serif;font-size:16px!important;line-height:1.55;color:var(--ink)}
+.poe-try{font-size:16px!important;color:#b07a00}
+.tut-steps{list-style:none;padding:0;margin:6px 0 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tut-steps li{background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 3px 0 rgba(80,60,160,.12)}
+.tut-steps b{font-weight:400;font-size:18px}
+.tut-steps small{font-family:"Noto Sans KR",sans-serif;font-size:12px;color:var(--muted);line-height:1.4}
+.tut-ill{width:74px;height:56px;border-radius:14px;background:#f4faff;display:flex;align-items:center;justify-content:center;font-size:30px;position:relative;overflow:hidden}
+.tut-ill.run{background:radial-gradient(circle at 35% 30%,#7be07f,#2fa83c);color:#fff;border-radius:50%;width:56px}
+.tut-ill.draw::before{content:"";position:absolute;left:10px;top:12px;width:0;height:4px;background:var(--p);border-radius:2px;transform:rotate(22deg);transform-origin:0 50%;animation:drawln 2s infinite}
+.tut-ill.draw i{position:absolute;left:4px;top:4px;width:16px;height:16px;border-radius:50%;background:#ffb37a;box-shadow:0 0 0 2px #fff;animation:finger 2s infinite}
+@keyframes drawln{0%{width:0}60%,100%{width:58px}}
+@keyframes finger{0%{transform:translate(4px,4px)}60%,100%{transform:translate(56px,26px)}}
+#SCR-03.exp .pgrid,#SCR-03.exp #btnUndo,#SCR-03.exp #btnClear{display:none}
+.about{width:min(640px,92%);text-align:left}
+.about h3{text-align:center;font-weight:400;font-size:22px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.about-grid div{background:#fff;border-radius:14px;padding:8px 10px;display:flex;flex-direction:column}
+.about-grid b{font-weight:400;font-size:17px}.about-grid small{font-family:"Noto Sans KR",sans-serif;font-size:12px;color:var(--muted)}
+.about .row,.fb .row{justify-content:center}
+.fb{width:min(560px,92%);text-align:left}
+.fb h3{text-align:center;font-weight:400;font-size:22px}
+.fb-row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.fb-row>span{width:92px;font-size:15px;flex:none}
+.fb-row select{font:inherit;padding:4px 8px;border-radius:10px}
+.fb .chips button{padding:6px 12px;font-size:16px}
+.fb .chips button.on{background:var(--p);color:#fff}
+.fb textarea{width:100%;margin:4px 0;border-radius:12px;border:1.5px solid var(--line);padding:8px;font:15px "Noto Sans KR",sans-serif;resize:none;user-select:text;-webkit-user-select:text}
+.linkbtn{background:transparent;box-shadow:none;color:var(--p);font-size:15px;margin-top:8px;text-decoration:underline}
+.sci{display:none;background:#e9f6ff;border-radius:12px;padding:8px 12px;font-size:15px!important;color:#24507a}
+.sci.on{display:block}
+.fanpow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:#e9f6ff;border-radius:14px;padding:6px}
+.fanpow span{width:100%;font-size:13px;color:#24507a}
+.fanpow button{flex:1 1 30%;padding:5px 2px;font-size:12px;box-shadow:none;background:#fff;min-width:0}
+.fanpow button.on{background:#3d8fe0;color:#fff}
+.fanpow[hidden]{display:none}
+#SCR-03.exp .ink{visibility:hidden}
+.fanpow button{flex:1 1 100%;font-size:13px;padding:6px 2px}
