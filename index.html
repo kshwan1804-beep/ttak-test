@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#DCEFF5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="뚝딱랜드">
+<title>뚝딱랜드 — 공을 친구에게</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- SCR-01 첫 화면 -->
+  <section class="scr" id="SCR-01">
+    <button class="corner" id="btnAdult" aria-label="어른 메뉴">어른 메뉴</button>
+    <div class="home">
+      <div class="logo"><span class="logo-ball"></span><h1>뚝딱랜드</h1><span class="logo-friend"></span></div>
+      <p class="sub">공을 친구에게 보내 줘!</p>
+      <div class="home-btns">
+        <button class="big" data-go="practice">연습 문제</button>
+        <button class="big alt" data-go="received">받은 문제 <b id="cntReceived"></b></button>
+        <button class="big alt" data-go="mine">내가 만든 문제 <b id="cntMine"></b></button>
+        <button class="big make" data-go="make">만들기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCR-02 문제 고르기 -->
+  <section class="scr" id="SCR-02">
+    <header class="bar"><button class="back" data-nav="home">처음으로</button>
+      <nav class="tabs"><button data-tab="practice">연습</button><button data-tab="received">받은 문제</button><button data-tab="mine">내가 만든 문제</button></nav></header>
+    <div class="grid" id="list"></div>
+  </section>
+
+  <!-- SCR-03 풀기 (SCR-03-1 실패, SCR-03-2 검증 모드) -->
+  <section class="scr" id="SCR-03">
+    <header class="bar">
+      <button class="back" id="playBack">뒤로</button>
+      <div class="title" id="playTitle"></div>
+      <div class="ink"><span>잉크</span><i><em id="inkBar"></em></i></div>
+    </header>
+    <div class="verify-banner" id="verifyBanner">만든 사람이 먼저 풀어 봐요. 성공해야 보낼 수 있어요.</div>
+    <div class="stage"><div class="canvas-wrap"><canvas id="cv"></canvas><div class="hint" id="hintBubble"></div></div>
+      <aside class="tools" id="playTools">
+        <button class="tool on" data-tool="line">선</button>
+        <button class="tool" data-tool="plank">판 <b></b></button>
+        <button class="tool" data-tool="box">상자 <b></b></button>
+        <button class="tool" data-tool="wheel">바퀴 <b></b></button>
+        <button class="tool sm" id="btnUndo">되돌리기</button>
+        <button class="tool sm" id="btnClear">모두 지우기</button>
+        <button class="run" id="btnRun">실행 ▶</button>
+      </aside>
+    </div>
+    <!-- SCR-03-1 실패 상태 -->
+    <div class="pop" id="failPop"><p id="failText"></p><button class="big" id="btnRetry">고쳐서 다시</button></div>
+  </section>
+
+  <!-- SCR-03-3 만들기 완성 -->
+  <section class="scr" id="SCR-03-3">
+    <div class="center-card">
+      <h2>문제 완성!</h2>
+      <p>직접 풀어서 확인했어요. 내가 만든 문제에 저장했어요.</p>
+      <div class="row">
+        <button class="big make" id="btnToShare">보내기</button>
+        <button class="big alt" id="btnEditAgain">고치기</button>
+        <button class="big alt" data-nav="home">처음으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCR-04 결과 -->
+  <section class="scr" id="SCR-04">
+    <div class="center-card">
+      <div class="stamp">★</div>
+      <h2>성공!</h2>
+      <p id="praise"></p>
+      <p class="muted" id="compare"></p>
+      <div class="row">
+        <button class="big" id="btnNext">다른 문제</button>
+        <button class="big make" id="btnRemix">이번엔 내가 만들기</button>
+        <button class="big alt" data-nav="home">처음으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCR-05 문제 만들기 -->
+  <section class="scr" id="SCR-05">
+    <header class="bar">
+      <button class="back" data-nav="home">처음으로</button>
+      <div class="title">문제 만들기 <small id="obsCount"></small></div>
+      <button class="ghost" id="btnBlank">처음부터</button>
+      <button class="run hdr" id="btnVerify">직접 풀어 보기</button>
+    </header>
+    <div class="stage"><div class="canvas-wrap"><canvas id="cvMake"></canvas><div class="hint" id="makeHint">놓을 것을 고르고 화면을 눌러요. 놓은 받침을 누르면 기울어지고, 끌면 옮겨져요.</div></div>
+      <aside class="tools">
+        <button class="tool on" data-mk="ball">공</button>
+        <button class="tool" data-mk="friend">친구</button>
+        <button class="tool" data-mk="block">가로 받침</button>
+        <button class="tool" data-mk="wall">세로 벽</button>
+        <button class="tool sm" data-mk="erase">지우개</button>
+        <div class="toolset">
+          <label>잉크 <select id="selInk"></select></label>
+          <label>판 <select id="selPlank"></select></label>
+          <label>상자 <select id="selBox"></select></label>
+          <label>바퀴 <select id="selWheel"></select></label>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCR-06 보내기(어른) + 복사·QR 상태 -->
+  <section class="scr" id="SCR-06">
+    <header class="bar"><button class="back" data-nav="home">처음으로</button><div class="title">보내기</div></header>
+    <div class="share">
+      <div class="share-main">
+        <p>누가 보내나요?</p>
+        <div class="chips" id="relChips"></div>
+        <div class="row">
+          <button class="big" id="btnCopy">링크 복사</button>
+          <button class="big" id="btnShareApi">메신저로 보내기</button>
+          <button class="big alt" id="btnQr">QR 보기</button>
+        </div>
+        <p class="muted" id="linkInfo"></p>
+        <div class="warn" id="kakaoShare">카카오톡 안에서 열려 있어요. 저장이 다른 브라우저와 따로 돼요. <button id="btnExternal1">바깥 브라우저로 열기</button></div>
+        <p class="muted small">링크에는 문제 모양만 들어 있어요. 이름·사진·연락처는 들어가지 않아요.</p>
+      </div>
+      <div class="qr-box" id="qrBox"><div id="qrImg"></div><p>휴대폰 카메라로 찍으면 열려요</p><button class="alt" id="btnPrint">인쇄하기</button></div>
+    </div>
+  </section>
+
+  <!-- SCR-08 어른 메뉴 -->
+  <section class="scr" id="SCR-08">
+    <header class="bar"><button class="back" data-nav="home">처음으로</button><div class="title">어른 메뉴</div></header>
+    <div class="adult">
+      <div class="warn" id="kakaoAdult">카카오톡 안에서 열려 있어요. 홈 화면에 추가하려면 바깥 브라우저에서 여세요.</div>
+      <div class="card"><h3>소리</h3>
+        <label class="sw"><input type="checkbox" id="optSound"> 효과음</label>
+        <label class="sw"><input type="checkbox" id="optVoice"> 칭찬 읽어 주기</label></div>
+      <div class="card"><h3>앞으로 생길 기능 <span class="badge">준비 중</span></h3>
+        <p class="muted small">관심 있는 기능을 눌러 주세요. 가격이나 결제는 없어요.</p>
+        <div class="interest">
+          <button data-int="storage">문제 보관 늘리기</button>
+          <button data-int="report">아이 활동 리포트</button>
+          <button data-int="worksheet">인쇄용 활동지 묶음</button>
+          <button data-int="profiles">아이 여러 명 프로필</button>
+        </div></div>
+      <div class="card"><h3>홈 화면에 추가</h3><button class="alt" id="btnInstall">추가 방법 보기</button></div>
+      <div class="card"><h3>개인정보 안내</h3>
+        <p class="small">이 앱은 이름·연락처·사진을 받지 않아요. 문제와 기록은 이 기기에만 저장돼요. 시험 기간에는 화면 사용 기록(어떤 버튼을 눌렀는지, 걸린 시간)을 사람을 알아볼 수 없는 번호로만 모아요. 광고·외부 분석 도구는 쓰지 않아요.</p></div>
+      <div class="card"><h3>시험 기록</h3>
+        <p class="small">쌓인 기록 <b id="logCount">0</b>건</p>
+        <div class="row"><button class="alt" id="btnExport">기록 복사하기</button><button class="alt" id="btnWipe">기록 지우기</button></div></div>
+      <p class="muted small" id="verText"></p>
+    </div>
+  </section>
+
+  <!-- SCR-08-1 설치 안내 -->
+  <section class="scr" id="SCR-08-1">
+    <header class="bar"><button class="back" id="installBack">뒤로</button><div class="title">홈 화면에 추가하기</div></header>
+    <div class="adult">
+      <div class="warn" id="kakaoInstall">카카오톡 안에서는 홈 화면에 추가할 수 없어요. <button id="btnExternal2">바깥 브라우저로 열기</button></div>
+      <div class="card"><h3>안드로이드(크롬)</h3><p class="small">오른쪽 위 ⋮ 메뉴 → "홈 화면에 추가"를 눌러요.</p><button id="btnPrompt" class="alt">지금 추가하기</button></div>
+      <div class="card"><h3>아이폰(사파리)</h3><p class="small">아래 공유 버튼 → "홈 화면에 추가"를 눌러요.</p>
+        <p class="small warn-text">아이폰은 홈 화면 앱과 사파리가 저장을 같이 쓰지 않아요(따로 저장돼요). 처음 쓰기 시작한 곳에서 계속 쓰세요.</p></div>
+    </div>
+  </section>
+
+  <!-- SCR-09 받은 문제 열기 -->
+  <section class="scr" id="SCR-09">
+    <div class="center-card wide">
+      <h2 id="openTitle"></h2>
+      <div class="preview"><canvas id="cvPrev"></canvas></div>
+      <div class="row"><button class="big make" id="btnOpenPlay">풀어 보기</button><button class="big alt" data-nav="home">처음으로</button></div>
+    </div>
+  </section>
+
+  <!-- SCR-09-1 링크 오류 -->
+  <section class="scr" id="SCR-09-1">
+    <div class="center-card"><h2>문제를 열 수 없어요</h2><p id="errText"></p><p class="muted small" id="errCode"></p>
+      <div class="row"><button class="big" data-nav="home">처음으로</button></div></div>
+  </section>
+
+  <!-- SCR-07 보호자 확인(공통 팝업) -->
+  <div class="modal" id="SCR-07">
+    <div class="gate">
+      <h3>어른만 눌러 주세요</h3>
+      <p class="q" id="gateQ"></p>
+      <div class="ans" id="gateAns"></div>
+      <div class="keys" id="gateKeys"></div>
+      <div class="row"><button class="alt" id="gateCancel">닫기</button><button id="gateOk">확인</button></div>
+      <p class="muted small" id="gateMsg"></p>
+    </div>
+  </div>
+
+  <!-- SCR-00-1 세로 회전 안내 -->
+  <div class="rotate" id="SCR-00-1"><div class="phone"></div><p>휴대폰을 가로로 돌려 주세요</p></div>
+  <div class="toast" id="toast"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
