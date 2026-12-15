@@ -162,3 +162,11 @@ label.soon{opacity:.55}
 .swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .swatches button{width:38px;height:38px;border-radius:50%;border:3px solid transparent}
 .swatches button.on{border-color:var(--ink)}
+.matrow{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;align-items:center}
+.matrow>span{width:100%;font-size:12px;font-weight:700;color:var(--muted)}
+.matrow .mat{flex:1 1 46%;display:flex;align-items:center;gap:4px;padding:5px 4px;font-size:12px;border-radius:10px;border:2px solid transparent;background:#fff}
+.matrow .mat.on{border-color:var(--ink)}
+.mi{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none}
+.mi.normal{background:#FF7A45}.mi.rubber{background:linear-gradient(#FF7A45 40%,#fff 40% 60%,#FF7A45 60%)}
+.mi.glass{background:rgba(150,215,255,.7);border:1px solid #4FA3D9}.mi.steel{background:radial-gradient(circle at 35% 35%,#fff 15%,#AEB6C2 40%,#5E6876)}
+.mi.sponge{background:#FFC4A8;outline:1px dotted #fff}

@@ -49,6 +49,7 @@
     <div class="verify-banner" id="verifyBanner">만든 사람이 먼저 풀어 봐요. 성공해야 보낼 수 있어요.</div>
     <div class="stage"><div class="canvas-wrap"><canvas id="cv"></canvas><div class="hint" id="hintBubble"></div></div>
       <aside class="tools" id="playTools">
+        <div class="matrow" id="matRow"></div>
         <div class="pgrid">
           <button class="tool on" data-tool="line">선</button>
           <button class="tool" data-tool="plank">판 <b></b></button>
@@ -139,6 +140,7 @@
           <label>바람 <select data-piece="fan"></select></label>
           <label>밧줄 <select data-piece="rope"></select></label>
           <label>거미줄 <select data-piece="web"></select></label>
+          <label class="ck">아이가 공 고르기 <input type="checkbox" id="ckMats"></label>
           <label class="ck" id="lbBounce">통통 카드 <input type="checkbox" id="ckBounce"></label>
         </div>
       </aside>
@@ -148,7 +150,7 @@
   <!-- SCR-10 내 굴림이 꾸미기 -->
   <section class="scr" id="SCR-10">
     <header class="bar"><button class="back" data-nav="home">처음으로</button><div class="title">내 굴림이 꾸미기</div><button class="run hdr" id="btnRollTry">굴려 보기</button></header>
-    <div class="stage"><div class="canvas-wrap"><canvas id="cvRoll"></canvas><div class="hint on" id="rollHint">모양과 색을 고르면 놀이터와 내가 만드는 문제에서 이 굴림이가 굴러가요.</div></div>
+    <div class="stage"><div class="canvas-wrap"><canvas id="cvRoll"></canvas><div class="hint on" id="rollHint">모양·재료·색을 고르면 놀이터와 내가 만드는 문제에서 이 굴림이가 굴러가요. 재료마다 무게와 튀는 정도가 달라요.</div></div>
       <aside class="tools">
         <div class="palette" id="rollBodies">
           <button class="tool" data-body="circle">동그라미</button>
@@ -157,6 +159,7 @@
           <button class="tool" data-body="egg">길쭉이</button>
           <button class="tool span2" data-body="car">바퀴 달린 차</button>
         </div>
+        <div class="palette" id="rollMats"></div>
         <div class="swatches" id="rollColors"></div>
       </aside>
     </div>
