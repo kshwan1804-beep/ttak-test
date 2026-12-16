@@ -133,22 +133,26 @@
   <section class="scr" id="SCR-04">
     <div class="center-card win">
       <div class="trophy-band"><img class="trophy" src="assets/ui/success_top.jpg" alt="미션 성공!"></div>
-      <p id="praise"></p>
-      <p class="win-ask" id="winAsk"></p>
-      <p class="muted" id="compare"></p>
-      <p class="bonus" id="bonus"></p>
-      <p class="rec" id="recLine"></p>
-      <p class="sci" id="sciLine"></p>
-      <div class="row win-main">
-        <button class="big" id="btnNext">다른 문제</button>
-        <button class="big make" id="btnRemix">이번엔 내가 만들기</button>
+      <!-- v0.6.13 성환 의견: 줄 맞춤·여백 정리 — 글 묶음(win-body)과 단추 묶음(win-actions)을 나누고 간격을 일정하게 -->
+      <div class="win-body">
+        <p id="praise"></p>
+        <p class="win-ask" id="winAsk"></p>
+        <p class="win-meta"><span class="muted" id="compare"></span><span class="bonus" id="bonus"></span></p>
+        <p class="rec" id="recLine"></p>
+        <p class="sci" id="sciLine"></p>
       </div>
-      <div class="row win-sub">
-        <button class="iconbtn" id="btnAgain" title="같은 문제 다시 하기"><span>↺</span>다시 하기</button>
-        <button class="iconbtn" data-nav="home" title="처음 화면으로"><span>🏠</span>처음으로</button>
-        <button class="iconbtn" id="btnReply" title="다 풀었다고 알리기"><span>📮</span>다 풀었다고 알리기</button>
+      <div class="win-actions">
+        <div class="win-main">
+          <button class="big" id="btnNext">다른 문제</button>
+          <button class="big make" id="btnRemix">이번엔 내가 만들기</button>
+        </div>
+        <div class="win-sub">
+          <button class="iconbtn" id="btnAgain" title="같은 문제 다시 하기"><span>↺</span>다시 하기</button>
+          <button class="iconbtn" data-nav="home" title="처음 화면으로"><span>🏠</span>처음으로</button>
+          <button class="iconbtn" id="btnReply" title="다 풀었다고 알리기"><span>📮</span>다 풀었다고 알리기</button>
+          <button class="iconbtn" data-feedback="SCR-04" title="의견 보내기"><span>💬</span>의견 보내기</button>
+        </div>
       </div>
-      <button class="linkbtn" data-feedback="SCR-04">💬 의견 보내기</button>
     </div>
   </section>
 
