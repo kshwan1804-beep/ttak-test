@@ -366,3 +366,9 @@ canvas{border-radius:14px;box-shadow:0 0 0 7px #fff,0 0 0 10px #cfe3ff,0 9px 0 7
 .fb .chips.multi button{font-size:13px;padding:5px 9px}
 .fb input#fbJobTxt{width:100%;margin:2px 0 6px;border-radius:12px;border:1.5px solid var(--line);padding:7px 8px;font:14px "Noto Sans KR",sans-serif;user-select:text;-webkit-user-select:text}
 .fb{max-height:calc(var(--lh,540px) - 20px);overflow:auto}
+
+/* v0.6.2 지후님 시안 2차: 실험실 버튼 */
+.pillbtn.sky{background:#dff1ff;color:#2d5d8f;text-decoration:none}
+.pillbtn b.new{background:#ffc928;font-size:12px}
+.menu2{gap:9px}.menu2 .pillbtn:not(.small){padding:10px 18px;font-size:19px}
+.labpill{margin-left:auto;background:#fff;border-radius:22px;padding:7px 16px;font-size:17px;color:#3a2f6b;text-decoration:none;box-shadow:0 3px 0 rgba(80,60,160,.18);white-space:nowrap}
