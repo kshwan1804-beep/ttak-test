@@ -372,3 +372,21 @@ canvas{border-radius:14px;box-shadow:0 0 0 7px #fff,0 0 0 10px #cfe3ff,0 9px 0 7
 .pillbtn b.new{background:#ffc928;font-size:12px}
 .menu2{gap:9px}.menu2 .pillbtn:not(.small){padding:10px 18px;font-size:19px}
 .labpill{margin-left:auto;background:#fff;border-radius:22px;padding:7px 16px;font-size:17px;color:#3a2f6b;text-decoration:none;box-shadow:0 3px 0 rgba(80,60,160,.18);white-space:nowrap}
+
+/* v0.6.3 지후님 시안 풀기 화면: 왼쪽 별 친구 + 말풍선, 동그란 실행 단추 */
+#SCR-03 .stage{gap:10px;padding-left:6px}
+#SCR-03 .side{width:112px;flex:none;position:relative;display:flex;flex-direction:column;justify-content:center}
+#SCR-03 .say{background:#fff;border-radius:18px;padding:10px 12px;font-size:15px;line-height:1.35;color:var(--ink);box-shadow:0 3px 0 rgba(80,60,160,.15);word-break:keep-all;position:relative;margin-bottom:96px}
+#SCR-03 .say::after{content:"";position:absolute;left:44px;bottom:-9px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+#SCR-03 .say.bump{animation:sayPop .35s ease}
+@keyframes sayPop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+#SCR-03 .mascot{position:absolute;left:-8px;bottom:-6px;width:112px;height:104px;background:url(assets/ui/mascot.jpg) center/cover;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 72%);mask-image:radial-gradient(circle,#000 58%,transparent 72%);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+#SCR-03 .hint{display:none!important}
+#SCR-03 .run{width:96px;height:96px;min-height:0;border-radius:50%;align-self:center;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;font-size:17px;line-height:1.1;border:5px solid #fff;box-shadow:0 6px 0 rgba(0,90,20,.28)}
+#SCR-03 .run b{font-size:34px;line-height:1;font-weight:400}
+#SCR-03 .run.stop{box-shadow:0 6px 0 rgba(120,30,10,.28)}
+#SCR-03 .run:disabled{filter:grayscale(.6);opacity:.7}
+#SCR-03 .stage{position:relative}
+#SCR-03 .tools{margin-bottom:104px}
+#SCR-03 .stage>.run{position:absolute;right:calc(var(--tools-w,148px)/2 + 14px - 48px);bottom:8px;z-index:3}

@@ -56,7 +56,7 @@
       <div class="ink"><span>잉크 <b id="inkNum"></b></span><i><em id="inkBar"></em></i><span class="lines" id="lineNum"></span></div>
     </header>
     <div class="verify-banner" id="verifyBanner">만든 사람이 먼저 풀어 봐요. 성공해야 보낼 수 있어요.</div>
-    <div class="stage"><div class="canvas-wrap"><canvas id="cv"></canvas><div class="hint" id="hintBubble"></div></div>
+    <div class="stage"><div class="side"><div class="say" id="say"></div><div class="mascot" aria-hidden="true"></div></div><div class="canvas-wrap"><canvas id="cv"></canvas><div class="hint" id="hintBubble"></div></div>
       <div class="split" role="separator" aria-label="도구 칸 넓이 조절" title="끌어서 도구 칸 넓이를 바꿔요. 두 번 누르면 처음 크기"></div>
       <aside class="tools" id="playTools">
         <div class="matrow" id="matRow"></div>
@@ -77,8 +77,8 @@
         <button class="tool sm" id="btnClear">🧽 모두 지우기</button>
         <button class="tool sm" id="btnHint">💡 도움말</button>
         <button class="tool sm" id="btnHow">❓ 하는 방법</button>
-        <button class="run" id="btnRun">실행 ▶</button>
       </aside>
+      <button class="run" id="btnRun">실행 ▶</button>
     </div>
     <!-- SCR-03-1 실패 상태 -->
     <div class="pop" id="failPop"><img class="fail-cat" src="assets/ui/fail.jpg" alt=""><p class="fail-head">아깝다! 다시 해 볼까?</p><p id="failText"></p>
@@ -277,6 +277,7 @@
       <div><b>🧩 문제 해결</b><small>안 되면 어디서 멈췄는지 보고 고쳐요</small></div>
       <div><b>✏️ 만들고 나누기</b><small>직접 문제를 만들어 가족·친구에게 보내요</small></div>
     </div>
+    <p class="small"><b>무엇이 다른가요?</b> 정해진 답을 따라 누르는 학습 앱이 아니라, 아이가 길을 <b>직접 그리고</b> 실패하면 <b>스스로 고치고</b>, 문제를 <b>직접 만들어</b> 나눠요. 점수·순위·광고가 없어요.</p>
     <p class="small"><b>하는 방법</b> ① 손가락으로 선을 그어 길을 만들어요 ② 초록 실행 단추를 눌러요 ③ 공이 친구(곰)에게 닿으면 성공!</p>
     <p class="small muted">처음이라면 <b>실험 섬</b>부터 해 보세요. 연습 섬은 쉬운 문제부터 차례로 어려워져요.</p>
     <div class="row"><button class="alt" id="aboutClose">닫기</button><button id="aboutExp">실험 섬 가기</button></div>
