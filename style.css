@@ -577,3 +577,30 @@ h1,h2,h3,b,.fail-head,.poe-q,.title,.tut b{text-wrap:balance}
 .hlow button{flex:1;border-radius:26px;background:rgba(255,255,255,.9);font-size:20px;box-shadow:0 3px 0 rgba(80,60,160,.15);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);white-space:nowrap}
 .hlow .n{background:#ffc928;border-radius:12px;padding:0 9px;font-size:15px}
 .hlow .n:empty{display:none}
+
+/* v0.6.11 보호자 영역 표시(회의3 로드맵) */
+.guard-note{margin:0 24px 8px;padding:7px 14px;border-radius:14px;background:#e8f8ec;color:#256b34;font-size:15px;font-family:"Noto Sans KR",sans-serif;text-align:center}
+.gate .gate-sub{margin:4px 0 0;font-size:14px}
+
+/* v0.6.11 SCR-13 시소 셈 놀이 */
+#SCR-13 .bar{position:relative}
+.cnt-num{position:absolute;right:18px;top:50%;transform:translateY(-50%);background:#fff;border-radius:22px;padding:6px 16px;font-size:22px;box-shadow:0 3px 0 rgba(80,60,160,.15)}
+.cnt-stage{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;min-height:0;padding:0 16px 8px}
+.cnt-task{width:100%;margin:0;font-size:20px;color:var(--ink);text-align:center;min-height:26px;line-height:1.3}
+#cntSvg{flex:1;width:100%;min-height:0;display:block}
+#cntSvg .stone:active{opacity:.7}
+.cnt-say{position:absolute;left:62%;top:30%;margin:0;background:#fff;border-radius:18px;padding:8px 18px;font-size:19px;text-align:center;box-shadow:0 3px 0 rgba(80,60,160,.15);z-index:2;line-height:1.3;white-space:pre-line}
+.cnt-say::after{content:'';position:absolute;left:50%;bottom:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#fff;margin-left:-9px}
+.dots{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;max-width:124px;min-height:24px}
+.dots i{width:20px;height:16px;border-radius:50%;background:#a3abb5;box-shadow:inset 0 0 0 2px #6f7882}
+.cnt-say:empty{display:none}
+#cntResult h3{font-size:24px;margin:4px 0 6px;font-weight:400}
+.cnt-done{font-size:22px!important;margin:4px 0 6px!important;color:#5a44c9;line-height:1.35}
+/* 결과는 위쪽 띠로: 아래 시소가 어떻게 기울었는지 함께 보이게 */
+#cntResult{top:4px;bottom:auto;transform:translateX(-50%);padding:10px 24px 12px;max-width:720px;width:92%;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+#cntResult .poe-tag{display:none}
+#cntResult h3{font-size:21px;margin:0 0 2px}
+#cntResult .cnt-done{font-size:20px!important;margin:2px 0!important}
+#cntResult .small{margin:2px 0!important;font-size:15px}
+#cntResult .row{margin-top:6px}
+#cntResult button{padding:8px 18px}
