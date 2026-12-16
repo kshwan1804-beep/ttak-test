@@ -21,6 +21,7 @@
   <!-- SCR-01 첫 화면 -->
   <section class="scr" id="SCR-01">
     <button class="corner" id="btnAdult" aria-label="어른 메뉴" hidden>어른 메뉴</button>
+    <span class="verchip" id="verChip"></span>
     <div class="home2">
       <!-- v0.6.5: 첫 화면 판을 화면 너비만큼 넓히고, 그림(왼쪽) + 메뉴 칸(오른쪽)을 한 판 안에 -->
       <div class="hero wide">
@@ -32,12 +33,14 @@
         <div class="hero-side">
           <button class="fullbtn" id="btnFull" aria-label="전체 화면" hidden>⛶ 전체 화면</button>
           <div class="menu-in">
-            <button class="pillbtn" data-go="received">📩 받은 문제 <b id="cntReceived"></b></button>
-            <button class="pillbtn" data-go="mine">📁 내가 만든 문제 <b id="cntMine"></b></button>
-            <button class="pillbtn yellow" data-go="make">🔨 만들기</button>
-            <button class="pillbtn green" data-go="sandbox">🎪 놀이터</button>
-            <button class="pillbtn violet" data-go="roller">🎨 내 굴림이</button>
-            <a class="pillbtn sky" href="labs.html" id="btnLabs">🧪 실험실 <b class="new">시험판</b></a>
+            <button class="pillbtn green kid" data-go="sandbox">🎪 놀이터</button>
+            <button class="pillbtn violet kid" data-go="roller">🎨 내 굴림이</button>
+            <a class="pillbtn sky kid" href="labs.html" id="btnLabs">🧪 실험실 <b class="new">시험판</b></a>
+            <button class="pillbtn yellow kid" data-go="make">🔨 만들기</button>
+            <div class="adult-row">
+              <button class="pillbtn mini" data-go="received">📩 받은 문제 <b id="cntReceived"></b></button>
+              <button class="pillbtn mini" data-go="mine">📁 내가 만든 <b id="cntMine"></b></button>
+            </div>
           </div>
           <div class="info-row">
             <button class="pillbtn infobtn" id="btnAbout"><span>ℹ️</span>이 놀이는?</button>
@@ -50,7 +53,7 @@
 
   <!-- SCR-02 문제 고르기 -->
   <section class="scr" id="SCR-02">
-    <header class="bar"><button class="back" data-nav="home">처음으로</button>
+    <header class="bar"><button class="back" id="selBack">처음으로</button>
       <nav class="tabs"><button data-tab="practice">연습</button><button data-tab="received">받은 문제</button><button data-tab="mine">내가 만든 문제</button></nav><a class="labpill" href="labs.html">🧪 실험실</a></header>
     <div class="grid" id="list"></div>
   </section>
@@ -63,7 +66,7 @@
       <div class="ink"><span>잉크 <b id="inkNum"></b></span><i><em id="inkBar"></em></i><span class="lines" id="lineNum"></span></div>
     </header>
     <div class="verify-banner" id="verifyBanner">만든 사람이 먼저 풀어 봐요. 성공해야 보낼 수 있어요.</div>
-    <div class="stage"><div class="side"><div class="say" id="say"></div><div class="mascot" aria-hidden="true"></div></div><div class="canvas-wrap"><canvas id="cv"></canvas><div class="hint" id="hintBubble"></div></div>
+    <div class="stage"><div class="side"><div class="say" id="say"></div><button class="mascot" id="btnHint" aria-label="별 친구에게 도움말 듣기"></button><button class="howbtn" id="btnHow" aria-label="하는 방법 다시 보기">?</button></div><div class="canvas-wrap"><canvas id="cv"></canvas><div class="hint" id="hintBubble"></div></div>
       <div class="split" role="separator" aria-label="도구 칸 넓이 조절" title="끌어서 도구 칸 넓이를 바꿔요. 두 번 누르면 처음 크기"></div>
       <aside class="tools" id="playTools">
         <div class="matrow" id="matRow"></div>
@@ -82,8 +85,6 @@
         <button class="tool card" id="btnCard">통통 카드</button>
         <button class="tool sm" id="btnUndo">↶ 되돌리기</button>
         <button class="tool sm" id="btnClear">🧽 모두 지우기</button>
-        <button class="tool sm" id="btnHint">💡 도움말</button>
-        <button class="tool sm" id="btnHow">❓ 하는 방법</button>
       </aside>
       <button class="run" id="btnRun">실행 ▶</button>
     </div>
@@ -98,11 +99,11 @@
     <!-- v0.6 처음 안내 -->
     <div class="pop tut" id="tutPop"><p class="poe-tag">처음이라면 이렇게 해요!</p>
       <ol class="tut-steps">
-        <li><span class="tut-ill draw"><i></i></span><b>① 선 그리기</b><small data-br="14">손가락을 댄 채로 쭉 끌면 공이 굴러갈 길이 생겨요</small></li>
-        <li><span class="tut-ill run">▶</span><b>② 실행 누르기</b><small data-br="14">오른쪽 아래 초록 단추를 누르면 공이 출발해요</small></li>
-        <li><span class="tut-ill bear">🐻</span><b>③ 친구에게 닿으면 성공!</b><small data-br="14">안 되면 "고쳐 보기"로 길을 바꿔요</small></li>
+        <li><span class="tut-ill draw"><i></i></span><b>① 선 그리기</b><small>손가락으로 쭉!</small></li>
+        <li><span class="tut-ill run">▶</span><b>② 실행 누르기</b><small>초록 단추를 톡!</small></li>
+        <li><span class="tut-ill bear">🐻</span><b>③ 친구에게 닿으면 성공!</b><small>안 되면 다시 고쳐요</small></li>
       </ol>
-      <p class="small muted tut-note">판·용수철·바람 같은 도구가 있는 문제는<br>오른쪽에서 도구를 고른 뒤 화면을 눌러 놓아요.<br>공(재료)도 바꿀 수 있어요.</p>
+      <details class="tut-adult"><summary>어른 도움말</summary><p class="small muted tut-note">판·용수철·바람 같은 도구가 있는 문제는<br>오른쪽에서 도구를 고른 뒤 화면을 눌러 놓아요.<br>공(재료)도 바꿀 수 있어요.<br>별 친구를 누르면 도움말, ?를 누르면 이 안내를 다시 볼 수 있어요.</p></details>
       <button class="big" id="tutOk">해 볼게요!</button></div>
   </section>
 
@@ -128,12 +129,14 @@
       <p class="bonus" id="bonus"></p>
       <p class="rec" id="recLine"></p>
       <p class="sci" id="sciLine"></p>
-      <div class="row">
+      <div class="row win-main">
         <button class="big" id="btnNext">다른 문제</button>
-        <button class="big again" id="btnAgain">↺ 다시 하기</button>
         <button class="big make" id="btnRemix">이번엔 내가 만들기</button>
-        <button class="big alt" id="btnReply">다 풀었다고 알리기</button>
-        <button class="big alt" data-nav="home">처음으로</button>
+      </div>
+      <div class="row win-sub">
+        <button class="iconbtn" id="btnAgain" title="같은 문제 다시 하기"><span>↺</span>다시 하기</button>
+        <button class="iconbtn" data-nav="home" title="처음 화면으로"><span>🏠</span>처음으로</button>
+        <button class="iconbtn" id="btnReply" title="다 풀었다고 알리기"><span>📮</span>다 풀었다고 알리기</button>
       </div>
       <button class="linkbtn" data-feedback="SCR-04">💬 해 보니 어땠어요? 의견 보내기</button>
     </div>

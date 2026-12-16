@@ -1319,12 +1319,19 @@ function applyPhrased(root = document) {
 try{LK.say=(id,m)=>setPhrased(document.getElementById(id+"say"),m,7);document.querySelectorAll(".bubble").forEach(b=>{if(!b.children.length)setPhrased(b,b.textContent,7)})}catch(e){}
 </script>
 <script>/* 뚝딱랜드 앱 연결: 지후님 시안(2차) 실험실 14종을 그대로 쓰고, 처음 화면을 실험실 목록으로 */
-addEventListener('load',()=>{try{go('s6');const g=document.querySelector('#s6 .lgrid');if(g&&!document.querySelector('#s6 .soon')){const p=document.createElement('p');p.className='soon';p.textContent='다른 실험은 준비 중이에요. 먼저 이 네 가지를 해 봐요!';g.after(p)}}catch(e){}});</script>
+addEventListener('load',()=>{try{go('s6');const g=document.querySelector('#s6 .lgrid');if(g&&!document.querySelector('#s6 .soon')){const p=document.createElement('p');p.className='soon';p.textContent='흐린 실험은 준비 중이에요. 곧 열려요!';g.after(p)}}catch(e){}});</script>
 <style>body{word-break:keep-all}.bubble{text-wrap:pretty;line-height:1.4;font-size:15px!important;top:auto!important;bottom:138px!important}
 /* 뚝딱랜드 v0.6.3: 기능을 늘리기보다 핵심 물리 실험 4개만 먼저 보여 준다(나머지는 준비 중) */
-#s6 .lcard{display:none}
-#s6 .lcard[onclick="openSeesaw()"],#s6 .lcard[onclick="openChute()"],#s6 .lcard[onclick="openBounce()"],#s6 .lcard[onclick="openSail()"]{display:flex}
-#s6 .lgrid{grid-template-columns:repeat(2,1fr)!important}
+#s6 .lcard{opacity:.45;filter:grayscale(.6);pointer-events:none;position:relative;min-height:0!important;padding:4px 8px!important}
+#s6 .lcard small{display:none}
+#s6 .lcard[onclick="openSeesaw()"],#s6 .lcard[onclick="openChute()"],#s6 .lcard[onclick="openBounce()"],#s6 .lcard[onclick="openSail()"]{opacity:1;filter:none;pointer-events:auto;padding:14px 16px!important;order:-1}
+#s6 .lcard[onclick="openSeesaw()"] small,#s6 .lcard[onclick="openChute()"] small,#s6 .lcard[onclick="openBounce()"] small,#s6 .lcard[onclick="openSail()"] small{display:block}
+#s6 .lcard[onclick="openSeesaw()"] .ic,#s6 .lcard[onclick="openChute()"] .ic,#s6 .lcard[onclick="openBounce()"] .ic,#s6 .lcard[onclick="openSail()"] .ic{font-size:44px!important}
+#s6 .lgrid{grid-template-columns:repeat(20,1fr)!important;gap:8px!important}
+#s6 .lcard{grid-column:span 4}
+#s6 .lcard[onclick="openSeesaw()"],#s6 .lcard[onclick="openChute()"],#s6 .lcard[onclick="openBounce()"],#s6 .lcard[onclick="openSail()"]{grid-column:span 10!important}
+#s6 .lcard .ic{width:auto!important;min-width:1.3em;margin-right:10px;flex:none}
+#s6 .lcard b{white-space:nowrap}
 #s6 .soon{text-align:center;color:#8a83b0;font-size:15px;margin-top:10px}
 </style>
 </body></html>
