@@ -390,3 +390,12 @@ canvas{border-radius:14px;box-shadow:0 0 0 7px #fff,0 0 0 10px #cfe3ff,0 9px 0 7
 #SCR-03 .stage{position:relative}
 #SCR-03 .tools{margin-bottom:104px}
 #SCR-03 .stage>.run{position:absolute;right:calc(var(--tools-w,148px)/2 + 14px - 48px);bottom:8px;z-index:3}
+
+/* v0.6.4 긴 글 읽기 쉽게: 낱말 중간에서 끊지 않기, 마지막 줄 한 글자 남기지 않기 */
+body{word-break:keep-all;overflow-wrap:break-word}
+p,small,li,.say,.hint,.trait,.poe-why,.poe-try,#failText,#praise,#compare,#bonus,#sciLine{text-wrap:pretty}
+h1,h2,h3,b,.fail-head,.poe-q,.title,.tut b{text-wrap:balance}
+#SCR-03 .side{width:150px}
+#SCR-03 .say{font-size:15px;padding:11px 13px;line-height:1.4}
+#SCR-03 .mascot{left:6px}
+.big.again{background:#fff;color:var(--p);box-shadow:0 4px 0 rgba(108,78,224,.25)}
