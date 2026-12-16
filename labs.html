@@ -1245,9 +1245,82 @@ window.__plant={set(w,s){water=w;sun=s;ui();reset()},run:()=>plantRun(),st:()=>(
 }
 
 </script>
+<script>/* v0.6.5 실험실 말풍선도 뜻 덩어리로 줄바꿈 */
+// phrase.js — v0.6.5 한국어 안내 글을 "뜻 덩어리" 단위로 줄바꿈한다.
+// 예) 공이 어디로 굴러가야 / 친구에게 닿을지 / 손가락으로 따라가 봐!
+// 원리: 낱말(어절) 사이 중 문장이 한 번 끊기는 곳(…면, …야, …지, …고, 쉼표·마침표)을
+//       가장 좋은 줄바꿈 자리로, 조사 뒤(…에게, …으로, …을)를 그다음 자리로 보고
+//       한 줄 글자 수(max)를 넘지 않게 줄 수·들쭉날쭉함·자리 점수를 합해 가장 좋은 나눔을 고른다.
+
+const STRONG = /([,.!?…~:)]|면|야|지|고|서|니까|는데|은데|도록|려면|거나|든지|지만|며|자|여|라|요|다)$/;
+const WEAK = /(에게|에서|으로|로|을|를|이|가|은|는|도|와|과|랑|에|만|까지|부터|처럼|보다|한테)$/;
+
+// 앞 낱말에 붙여 읽어야 하는 말(이 앞에서는 끊지 않기): 따라가 봐, 만들어 줘, 댄 채로, 할 수 …
+const GLUE_NEXT = /^(봐|줘|봐요|줘요|볼까|볼래|줄래|있어|있어요|없어|없어요|돼|돼요|해|해요|수|것|채로|게|거야|거예요|뒤|때|적|만큼|중|줄|척)[.!?,~…]*$/;
+// 뒤 낱말과 붙여 읽어야 하는 말(이 뒤에서는 끊지 않기): 안 되면, 더 넓게, 쭉 끌면 …
+const GLUE_PREV = /^(.*의|안|못|더|잘|쭉|꼭|딱|아주|너무|조금|좀|다시|또|맨|제일|가장|이|그|저|이런|그런|무슨|어떤|몇|한|두|세|네)$/;
+// 글자 폭(한글 1, 띄어쓰기 0.35, 영문·숫자·기호 0.6)
+const len = s => [...s].reduce((a, ch) => a + (ch === ' ' ? 0.35 : /[\u3131-\uD7A3]/.test(ch) ? 1 : /[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(ch) ? 1.2 : 0.6), 0);
+const quoteOpen = s => ((s.match(/["“”']/g) || []).length % 2) === 1;
+
+function breakPhrases(text, max = 12) {
+  const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  if (len(words.join(' ')) <= max) return [words.join(' ')];
+  const n = words.length;
+  // i번째 낱말 뒤에서 끊을 때의 벌점
+  const inQuote = []; let q = false; words.forEach((w, i) => { if (quoteOpen(w)) q = !q; inQuote[i] = q; });
+  const pen = i => {
+    if (inQuote[i] || GLUE_PREV.test(words[i]) || (words[i + 1] && GLUE_NEXT.test(words[i + 1]))) return 60;
+    return STRONG.test(words[i]) ? 0 : WEAK.test(words[i]) ? 6 : 14;
+  };
+  const best = new Array(n + 1).fill(Infinity), from = new Array(n + 1).fill(-1);
+  best[0] = 0;
+  for (let j = 1; j <= n; j++) {
+    for (let i = j - 1; i >= 0; i--) {
+      const line = words.slice(i, j).join(' '), L = len(line);
+      if (L > max && j - i > 1) break; // 너무 길면(낱말 하나가 넘는 경우만 허용)
+      const last = j === n;
+      const slack = max - L;
+      let c = best[i] + 20 + (last ? Math.max(0, slack - max * 0.6) ** 2 * 0.2 : slack * slack * 0.35);
+      if (!last) c += pen(j - 1);
+      if (j - i === 1 && !last && n > 2) c += 6; // 낱말 하나만 있는 줄은 피하기
+      if (c < best[j]) { best[j] = c; from[j] = i; }
+    }
+  }
+  const lines = [];
+  for (let j = n; j > 0; j = from[j]) lines.unshift(words.slice(from[j], j).join(' '));
+  return lines;
+}
+
+// el에 글을 넣으며 뜻 덩어리마다 줄을 바꾼다(그래도 칸이 좁으면 브라우저가 낱말 단위로 한 번 더 접음)
+function setPhrased(el, text, max) {
+  if (!el) return;
+  // 화면에 보이는 칸이면 실제 폭에서 한 줄 글자 수를 잰다(기기마다 달라도 맞게)
+  if (el.offsetWidth > 0) {
+    const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize) || 16;
+    const w = el.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+    const m = Math.floor((w / fs) * 0.98 * 10) / 10;
+    if (m > 3) max = m;
+  }
+  const lines = breakPhrases(text, max || 12);
+  el.textContent = '';
+  lines.forEach((t, i) => { if (i) el.appendChild(document.createElement('br')); el.appendChild(document.createTextNode(t)); });
+}
+
+// 화면에 고정된 글: data-br="한 줄 글자 수" 를 붙인 요소(안에 다른 태그가 없는 것)에 한 번 적용
+function applyPhrased(root = document) {
+  root.querySelectorAll('[data-br]').forEach(el => {
+    if (el.children.length) return;
+    setPhrased(el, el.textContent, +el.dataset.br || 12);
+  });
+}
+
+try{LK.say=(id,m)=>setPhrased(document.getElementById(id+"say"),m,7);document.querySelectorAll(".bubble").forEach(b=>{if(!b.children.length)setPhrased(b,b.textContent,7)})}catch(e){}
+</script>
 <script>/* 뚝딱랜드 앱 연결: 지후님 시안(2차) 실험실 14종을 그대로 쓰고, 처음 화면을 실험실 목록으로 */
 addEventListener('load',()=>{try{go('s6');const g=document.querySelector('#s6 .lgrid');if(g&&!document.querySelector('#s6 .soon')){const p=document.createElement('p');p.className='soon';p.textContent='다른 실험은 준비 중이에요. 먼저 이 네 가지를 해 봐요!';g.after(p)}}catch(e){}});</script>
-<style>body{word-break:keep-all}.bubble{text-wrap:pretty;line-height:1.4;font-size:15px!important;width:118px!important}
+<style>body{word-break:keep-all}.bubble{text-wrap:pretty;line-height:1.4;font-size:15px!important;top:auto!important;bottom:122px!important}
 /* 뚝딱랜드 v0.6.3: 기능을 늘리기보다 핵심 물리 실험 4개만 먼저 보여 준다(나머지는 준비 중) */
 #s6 .lcard{display:none}
 #s6 .lcard[onclick="openSeesaw()"],#s6 .lcard[onclick="openChute()"],#s6 .lcard[onclick="openBounce()"],#s6 .lcard[onclick="openSail()"]{display:flex}
