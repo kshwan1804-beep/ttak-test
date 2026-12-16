@@ -18,36 +18,43 @@
 <div id="app">
   <div class="sky-deco" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></div>
 
-  <!-- SCR-01 첫 화면 -->
+  <!-- SCR-01 첫 화면(v0.6.9 지후님 의견: 시작 화면은 최대한 깔끔하게 — 그림과 "시작하기"만) -->
   <section class="scr" id="SCR-01">
     <button class="corner" id="btnAdult" aria-label="어른 메뉴" hidden>어른 메뉴</button>
-    <span class="verchip" id="verChip"></span>
-    <div class="home2">
-      <!-- v0.6.5: 첫 화면 판을 화면 너비만큼 넓히고, 그림(왼쪽) + 메뉴 칸(오른쪽)을 한 판 안에 -->
-      <div class="hero wide">
-        <div class="hero-art">
-          <img src="assets/ui/start.jpg" alt="뚝딱 — 상상을 만드는 우리만의 놀이터!">
-          <button class="hot" style="left:27.3%;top:79.6%;width:44.1%;height:16.6%" data-go="practice" aria-label="시작하기(연습 문제)"></button>
-          <button class="hot" style="left:90.4%;top:1.6%;width:8%;height:11%" id="btnGear" aria-label="어른 메뉴"></button>
-        </div>
-        <div class="hero-side">
-          <button class="fullbtn" id="btnFull" aria-label="전체 화면" hidden>⛶ 전체 화면</button>
-          <div class="menu-in">
-            <button class="pillbtn green kid" data-go="sandbox">🎪 놀이터</button>
-            <button class="pillbtn violet kid" data-go="roller">🎨 내 굴림이</button>
-            <a class="pillbtn sky kid" href="labs.html" id="btnLabs">🧪 실험실 <b class="new">시험판</b></a>
-            <button class="pillbtn yellow kid" data-go="make">🔨 만들기</button>
-            <div class="adult-row">
-              <button class="pillbtn mini" data-go="received">📩 받은 문제 <b id="cntReceived"></b></button>
-              <button class="pillbtn mini" data-go="mine">📁 내가 만든 <b id="cntMine"></b></button>
-            </div>
-          </div>
-          <div class="info-row">
-            <button class="pillbtn infobtn" id="btnAbout"><span>ℹ️</span>이 놀이는?</button>
-            <button class="pillbtn infobtn" data-feedback="SCR-01"><span>💬</span>의견 보내기</button>
-          </div>
-        </div>
+    <div class="title-wrap">
+      <div class="hero-art">
+        <img src="assets/ui/start.jpg" alt="뚝딱 — 상상을 만드는 우리만의 놀이터!">
+        <button class="hot" style="left:27.3%;top:79.6%;width:44.1%;height:16.6%" id="btnStart" aria-label="시작하기"></button>
+        <button class="hot" style="left:90.4%;top:1.6%;width:8%;height:11%" id="btnGear" aria-label="어른 메뉴"></button>
       </div>
+    </div>
+  </section>
+
+  <!-- SCR-12 누가 놀까?(v0.6.10 지후 측 시안 — 로그인 대신, 기기 안에만 저장. 지후 측 제안 번호 SCR-12) -->
+  <section class="scr" id="SCR-12">
+    <button class="roundbtn whoback" id="whoBack" aria-label="첫 화면으로">←</button>
+    <h2 class="who-title">누가 놀까?</h2>
+    <div class="who-row" id="whoRow"></div>
+    <p class="who-note">이 기기 안에만 저장돼요 · 이름·사진·연락처는 받지 않아요</p>
+  </section>
+
+  <!-- SCR-01-1 홈: 놀이 고르기(v0.6.10 지후 측 시안 배치. 지후 측 제안 번호 SCR-11). MVP에서는 보호자 계정 연동이 SCR-12 자리에 붙는다 -->
+  <section class="scr" id="SCR-01-1">
+    <div class="htop"><button class="me" id="meChip" aria-label="놀 사람 바꾸기"><span class="f" id="meF">❔</span><span id="meN">친구 고르기</span></button>
+      <span class="hlogo">뚝딱</span><span class="hsp"></span>
+      <button class="roundbtn" id="homeGear" aria-label="어른 메뉴">⚙️</button></div>
+    <div class="hgrid">
+      <button class="htile hbig" data-go="practice"><img src="assets/ui/isl0.jpg" alt=""><b>문제 풀기</b><small>섬을 돌며 공을 친구에게!</small><span class="hgo">▶</span></button>
+      <button class="htile ht1" data-go="make"><span class="ic">🔨</span><b>만들기</b><small>내 문제 만들어 보내기</small></button>
+      <button class="htile ht2" data-go="sandbox"><span class="ic">🎪</span><b>놀이터</b><small>마음대로 놀기</small></button>
+      <button class="htile ht3" data-go="roller"><span class="ic">🎨</span><b>내 굴림이</b><small>공 꾸미기</small></button>
+      <a class="htile ht4" href="labs.html" id="btnLabs"><span class="ic">🧪</span><b>실험실</b><small>예측하고 실험해요</small><span class="badge">시험판</span></a>
+    </div>
+    <div class="hlow">
+      <button data-go="received">📩 받은 문제 <span class="n" id="cntReceived"></span></button>
+      <button data-go="mine">📁 내 문제 <span class="n" id="cntMine"></span></button>
+      <button id="btnAbout">ℹ️ 이 놀이는?</button>
+      <button data-feedback="SCR-01">💬 의견</button>
     </div>
   </section>
 
@@ -123,8 +130,9 @@
   <!-- SCR-04 결과 -->
   <section class="scr" id="SCR-04">
     <div class="center-card win">
-      <img class="trophy" src="assets/ui/success_top.jpg" alt="미션 성공!">
+      <div class="trophy-band"><img class="trophy" src="assets/ui/success_top.jpg" alt="미션 성공!"></div>
       <p id="praise"></p>
+      <p class="win-ask" id="winAsk"></p>
       <p class="muted" id="compare"></p>
       <p class="bonus" id="bonus"></p>
       <p class="rec" id="recLine"></p>
@@ -240,8 +248,10 @@
           <button data-int="storage">문제 보관 늘리기</button>
           <button data-int="report">아이 활동 리포트</button>
           <button data-int="worksheet">인쇄용 활동지 묶음</button>
-          <button data-int="profiles">아이 여러 명 프로필</button>
+          <button data-int="account">보호자 계정 연동(여러 기기)</button>
         </div></div>
+      <div class="card" id="fullCard" hidden><h3>화면</h3><button class="alt" id="btnFull">전체 화면</button>
+        <p class="muted small">주소창을 숨겨 놀이 화면을 크게 써요.</p></div>
       <div class="card"><h3>홈 화면에 추가</h3><button class="alt" id="btnInstall">추가 방법 보기</button></div>
       <div class="card"><h3>개인정보 안내</h3>
         <p class="small">이 앱은 이름·연락처·사진을 받지 않아요. 문제와 기록은 이 기기에만 저장돼요. 시험 기간에는 화면 사용 기록(어떤 버튼을 눌렀는지, 걸린 시간)을 사람을 알아볼 수 없는 번호로만 모아요. 광고·외부 분석 도구는 쓰지 않아요.</p></div>

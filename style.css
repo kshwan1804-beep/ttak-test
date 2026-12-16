@@ -481,3 +481,99 @@ h1,h2,h3,b,.fail-head,.poe-q,.title,.tut b{text-wrap:balance}
 .tut-adult summary{font-size:13px;color:var(--muted);cursor:pointer}
 .tut-steps small{font-family:inherit;color:var(--ink)}
 .hero-side .menu-in .pillbtn.kid{max-height:none}
+
+/* ===== v0.6.9 지후님 의견: 깔끔한 첫 화면 + 놀이 고르기 화면 분리, 다듬기 5건 ===== */
+#SCR-01{overflow:hidden}
+#SCR-01::before{content:"";position:absolute;inset:-40px;background:url(assets/ui/start.jpg) center/cover;filter:blur(18px) saturate(1.1);opacity:.85}
+.title-wrap{position:relative;flex:1;display:flex;align-items:center;justify-content:center;container-type:size;padding:10px}
+.title-wrap .hero-art{position:relative;height:min(100cqh, calc(100cqw / 1.4113));width:auto;aspect-ratio:748/530;max-width:none;border-radius:26px;overflow:hidden;box-shadow:0 10px 0 rgba(80,60,160,.18),0 0 0 5px #fff}
+.title-wrap .hero-art::after{display:none}
+#SCR-01 .corner.left{left:calc(12px + env(safe-area-inset-left));z-index:3;font-size:13px}
+/* 놀이 고르기 */
+#SCR-01-1 .bar-gap{width:96px}
+.menu-grid{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:8px 18px;align-content:center}
+.mcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:26px;padding:16px 8px 18px;text-decoration:none;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.08);min-height:0}
+.mcard .mart{width:110px;height:110px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 5px #fff}
+.mcard .mart img{width:100%;height:100%;object-fit:cover}
+.mcard .mart i{font-style:normal;font-size:56px}
+.mcard b{font-size:24px;font-weight:400}
+.mcard small{font-size:15px;color:var(--muted);font-family:"Noto Sans KR",sans-serif}
+.mcard.c1{background:#eef8e4}.mcard.c2{background:#efe7ff}.mcard.c3{background:#ffefd6}.mcard.c4{background:#e3f1ff}.mcard.c6{background:#e6f7f3}
+.menu-foot{display:flex;justify-content:center;gap:10px;padding:4px 18px 14px;flex-wrap:wrap}
+.menu-foot .pillbtn.mini{font-size:15px;padding:9px 16px;border-radius:20px;background:#fff;box-shadow:0 3px 0 rgba(80,60,160,.15)}
+.menu-foot .pillbtn.mini b{font-size:12px}
+/* ① 성공 창: 노란 띠 안에는 트로피만 */
+.center-card.win{background:#fff8ea!important;padding-left:0;padding-right:0}
+#SCR-04 .center-card.win{padding-bottom:12px}
+.trophy-band{width:100%;background:linear-gradient(#ffe48a,#ffd84a);display:flex;justify-content:center;flex:0 1 auto;min-height:0;margin-bottom:8px}
+#SCR-04 .trophy-band .trophy{max-height:150px;height:auto;width:auto;max-width:100%;min-height:0;display:block}
+#SCR-04 p{padding:0 24px}
+#praise{font-size:20px!important}
+.win-ask{display:none;align-items:center;gap:8px;font-size:15px!important;color:var(--ink);background:#fff;border-radius:16px;padding:6px 14px 6px 6px!important;box-shadow:0 2px 0 rgba(80,60,160,.12)}
+.win-ask.on{display:inline-flex}
+.win-ask::before{content:"";width:34px;height:34px;flex:none;background:url(assets/ui/mascot.jpg) center/cover;border-radius:50%}
+.iconbtn{font-size:15px;padding:6px 14px}
+.iconbtn span{font-size:24px}
+/* ② 문제 타일 번호는 그림 밖 제목 앞, 섬 카드 별 도장 크게 이름 아래 */
+.pz.tile .num{position:static;display:inline-flex;width:28px;height:28px;font-size:16px;margin-right:6px;flex:none}
+.pz.tile{display:flex;flex-direction:column}
+.pz.tile .tt{display:flex;align-items:center;justify-content:center}
+.islcard .prog{position:static;order:3;background:none;font-size:20px;letter-spacing:0;padding:0;line-height:1}
+.islcard b{order:2}.islcard small{order:4}.islcard .go{order:5}.islcard img,.islcard .art{order:1}
+/* ③ 도구가 하나뿐이면 선 단추를 다른 단추와 같은 너비로 */
+.pgrid.one{grid-template-columns:1fr}
+.pz.tile .num{line-height:28px;font-size:15px;color:#fff;background:var(--p);border-radius:50%;justify-content:center;align-items:center;font-family:inherit}
+.pz.tile.ok .num{color:var(--ink)}
+.islcard .prog{color:#b9b0dd}
+.menu-grid{align-content:stretch;grid-template-rows:1fr;padding:14px 18px 8px}
+.mcard .mart{width:min(150px,80%);height:auto;aspect-ratio:1}
+.mcard b{font-size:26px}
+.trophy-band{flex:none;height:132px;align-items:stretch}
+#SCR-04 .trophy-band .trophy{max-height:none;height:100%}
+.trophy-band{height:108px;margin-bottom:4px}
+#SCR-04 p{margin:2px 0}
+#SCR-04 .sci{padding:4px 14px!important}
+#SCR-04 .win-sub{margin-top:2px}
+#SCR-04 .linkbtn{margin-top:2px}
+.mcard{justify-content:center}
+
+/* v0.6.10 지후 측 시안(첫 화면 정리와 홈): 시작하기만 은은하게 깜빡임 */
+#btnStart{border-radius:60px;animation:startPulse 2.2s ease-in-out infinite}
+@keyframes startPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,201,40,0)}50%{box-shadow:0 0 0 10px rgba(255,201,40,.35)}}
+
+/* SCR-12 누가 놀까? */
+#SCR-12{align-items:center;justify-content:center;gap:26px;background:linear-gradient(#86c9ff,#e3f4ff 70%,#c8eeb0)}
+.roundbtn{width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 3px 0 rgba(80,60,160,.2);font-size:26px;color:#6c4ee0;flex:none;display:flex;align-items:center;justify-content:center;padding:0}
+.whoback{position:absolute;left:calc(24px + env(safe-area-inset-left));top:24px}
+.who-title{margin:0;font-size:40px;font-weight:400;color:#fff;-webkit-text-stroke:2px #6c4ee0;paint-order:stroke fill;text-shadow:0 4px 0 rgba(60,40,140,.3)}
+.who-row{display:flex;justify-content:center;gap:24px;flex-wrap:nowrap;max-width:100%;padding:0 20px}
+.who{width:150px;height:200px;border-radius:30px;background:#fff;box-shadow:0 7px 0 rgba(108,78,224,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:transform .15s;flex:0 1 150px}
+.who:active{transform:scale(.95)}
+.who .face{width:104px;height:104px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px}
+.who b{font-size:24px;font-weight:400;color:var(--ink)}
+.who.add .face{background:#f3f0ff;font-size:54px;color:#8b6ff0}
+.who-note{margin:0;font-family:"Noto Sans KR",sans-serif;font-size:15px;color:#4b5573}
+
+/* SCR-01-1 홈(지후 측 제안 SCR-11) */
+#SCR-01-1{padding:18px calc(24px + env(safe-area-inset-right)) 20px calc(24px + env(safe-area-inset-left));gap:16px}
+.htop{display:flex;align-items:center;gap:12px;height:56px;flex:none}
+.me{display:flex;align-items:center;gap:10px;background:#fff;border-radius:30px;padding:5px 18px 5px 6px;box-shadow:0 3px 0 rgba(80,60,160,.18);font-size:22px;color:var(--ink)}
+.me .f{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px}
+.hlogo{font-size:34px;color:#fff;-webkit-text-stroke:2px #6c4ee0;paint-order:stroke fill;text-shadow:0 3px 0 rgba(60,40,140,.3);margin-left:6px}
+.hsp{flex:1}
+.hgrid{flex:1;min-height:0;display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:16px}
+.htile{border-radius:30px;position:relative;overflow:hidden;box-shadow:0 7px 0 rgba(0,0,0,.1);text-align:left;padding:0;transition:transform .15s;text-decoration:none;color:var(--ink);display:block}
+.htile:active{transform:scale(.97)}
+.htile .ic{position:absolute;right:16px;top:14px;font-size:58px;line-height:1}
+.htile b{position:absolute;left:20px;bottom:44px;font-size:30px;font-weight:400}
+.htile small{position:absolute;left:20px;bottom:18px;font-size:16px;opacity:.85;font-family:"Noto Sans KR",sans-serif}
+.hbig{grid-row:span 2;background:#fff}
+.hbig img{position:absolute;left:0;top:0;width:100%;height:68%;object-fit:cover}
+.hbig b{font-size:40px}.hbig small{font-size:18px}
+.hbig .hgo{position:absolute;right:18px;bottom:18px;width:64px;height:64px;border-radius:50%;background:#ffc928;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.ht1{background:#ffc928}.ht2{background:#3fbf4f;color:#fff}.ht3{background:#8b6ff0;color:#fff}.ht4{background:#dff2ff}
+.ht4 .badge{position:absolute;right:16px;bottom:20px;background:#fff;border-radius:12px;padding:2px 10px;font-size:14px}
+.hlow{height:52px;flex:none;display:flex;gap:12px}
+.hlow button{flex:1;border-radius:26px;background:rgba(255,255,255,.9);font-size:20px;box-shadow:0 3px 0 rgba(80,60,160,.15);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);white-space:nowrap}
+.hlow .n{background:#ffc928;border-radius:12px;padding:0 9px;font-size:15px}
+.hlow .n:empty{display:none}

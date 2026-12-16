@@ -32,6 +32,9 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit}
 .bp{background:var(--p)}.by{background:var(--y);color:var(--ink)}
 .back{position:absolute;left:40px;top:14px;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 3px 0 rgba(80,60,160,.2);font-size:26px;color:var(--p);z-index:2}
 .pill{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--p2);color:#fff;border-radius:30px;padding:8px 28px;font-size:22px;box-shadow:0 3px 0 rgba(60,40,140,.3);white-space:nowrap}
+.board{left:calc(50% - 326px)}
+#stage{border-radius:0}
+#wShapes{grid-template-columns:1fr 1fr 1fr}#wShapes button{height:44px}
 </style></head><body>
 <div id="stage">
 
@@ -166,7 +169,7 @@ canvas{display:block;width:560px;height:346px;border-radius:12px;touch-action:no
 .pen .pw i{display:block;border-radius:50%;margin:auto}
 </style>
 <section class="scr" id="s6">
- <button class="back" onclick="location.href='./'" aria-label="처음 화면으로">←</button>
+ <button class="back" onclick="location.href='./?menu'" aria-label="놀이 고르기로">←</button>
  <div class="pill">🧪 실험실</div>
  <div class="panel" style="top:70px;bottom:20px"><h2 style="margin-top:14px;font-size:26px">무엇을 실험해 볼까?</h2>
   <div class="lgrid">
@@ -365,7 +368,8 @@ canvas{display:block;width:560px;height:346px;border-radius:12px;touch-action:no
 /* ---------- 화면 ---------- */
 const $=id=>document.getElementById(id);
 const stage=$('stage');
-function fit(){const s=Math.min(innerWidth/900,innerHeight/500);stage.style.transform='translate(-50%,-50%) scale('+s+')';$('rot').classList.toggle('on',innerHeight>innerWidth*1.1)}
+/* 지후 측 수정안(2026-12-16): 휴대폰 가로처럼 긴 화면이면 무대(논리 높이 500)를 옆으로 넓혀 양쪽 빈 띠를 없앰 */
+function fit(){const w=Math.round(Math.max(900,Math.min(1100,500*innerWidth/innerHeight)));stage.style.width=w+'px';const s=Math.min(innerWidth/w,innerHeight/500);stage.style.transform='translate(-50%,-50%) scale('+s+')';$('rot').classList.toggle('on',innerHeight>innerWidth*1.1)}
 addEventListener('resize',fit);fit();
 let tt;window.toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2200)};
 window.go=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(id!=='s3')stopLoop();if(id==='s2'||id==='s2b')refresh()};
