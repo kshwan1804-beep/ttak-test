@@ -361,3 +361,8 @@ canvas{border-radius:14px;box-shadow:0 0 0 7px #fff,0 0 0 10px #cfe3ff,0 9px 0 7
 .fanpow[hidden]{display:none}
 #SCR-03.exp .ink{visibility:hidden}
 .fanpow button{flex:1 1 100%;font-size:13px;padding:6px 2px}
+/* v0.6.1 보내는 분 분류 */
+.fb-row>span small{display:block;font-size:11px;color:#8a83b0}
+.fb .chips.multi button{font-size:13px;padding:5px 9px}
+.fb input#fbJobTxt{width:100%;margin:2px 0 6px;border-radius:12px;border:1.5px solid var(--line);padding:7px 8px;font:14px "Noto Sans KR",sans-serif;user-select:text;-webkit-user-select:text}
+.fb{max-height:calc(var(--lh,540px) - 20px);overflow:auto}
