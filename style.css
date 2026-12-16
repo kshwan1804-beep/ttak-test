@@ -383,10 +383,10 @@ canvas{border-radius:14px;box-shadow:0 0 0 7px #fff,0 0 0 10px #cfe3ff,0 9px 0 7
 #SCR-03 .mascot{position:absolute;left:-8px;bottom:-6px;width:112px;height:104px;background:url(assets/ui/mascot.jpg) center/cover;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 72%);mask-image:radial-gradient(circle,#000 58%,transparent 72%);animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-5px)}}
 #SCR-03 .hint{display:none!important}
-#SCR-03 .run{width:96px;height:96px;min-height:0;border-radius:50%;align-self:center;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;font-size:17px;line-height:1.1;border:5px solid #fff;box-shadow:0 6px 0 rgba(0,90,20,.28)}
-#SCR-03 .run b{font-size:34px;line-height:1;font-weight:400}
-#SCR-03 .run.stop{box-shadow:0 6px 0 rgba(120,30,10,.28)}
-#SCR-03 .run:disabled{filter:grayscale(.6);opacity:.7}
+#SCR-03 #btnRun{width:96px;height:96px;min-height:0;border-radius:50%;align-self:center;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;font-size:17px;line-height:1.1;border:5px solid #fff;box-shadow:0 6px 0 rgba(0,90,20,.28)}
+#SCR-03 #btnRun b{font-size:34px;line-height:1;font-weight:400}
+#SCR-03 #btnRun.stop{box-shadow:0 6px 0 rgba(120,30,10,.28)}
+#SCR-03 #btnRun:disabled{filter:grayscale(.6);opacity:.7}
 #SCR-03 .stage{position:relative}
 #SCR-03 .tools{margin-bottom:104px}
 #SCR-03 .stage>.run{position:absolute;right:calc(var(--tools-w,148px)/2 + 14px - 48px);bottom:8px;z-index:3}
@@ -430,3 +430,15 @@ h1,h2,h3,b,.fail-head,.poe-q,.title,.tut b{text-wrap:balance}
 .hero-art{height:min(100cqh, calc((100cqw - 210px) / 1.4113));width:auto;max-width:none;align-self:center;border-radius:0 22px 22px 0;overflow:hidden}
 .hero-art img{object-fit:fill}
 .hero-side{min-width:210px}
+
+/* v0.6.6 메모 반영 */
+.tut-steps li{justify-content:flex-start}
+.tut-steps .tut-ill{flex:none;height:56px}
+.tut-steps .tut-ill.run{width:56px;height:56px;font-size:24px}
+.tut-steps b{min-height:2.6em;display:flex;align-items:center;justify-content:center;text-align:center}
+.tut-note{text-align:center;line-height:1.55}
+.about p.small{line-height:1.6}
+.hero-art::after{pointer-events:none}
+.hero-art .hot{z-index:2}
+.hero-side .fullbtn{align-self:flex-start;flex:none;font-size:13px;padding:5px 12px;border-radius:20px;background:#fff;color:var(--muted);box-shadow:0 2px 0 rgba(80,60,160,.15)}
+#SCR-03 .say{margin-bottom:116px}
