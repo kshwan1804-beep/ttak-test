@@ -604,3 +604,12 @@ h1,h2,h3,b,.fail-head,.poe-q,.title,.tut b{text-wrap:balance}
 #cntResult .small{margin:2px 0!important;font-size:15px}
 #cntResult .row{margin-top:6px}
 #cntResult button{padding:8px 18px}
+
+/* v0.6.12 홈 의견 단추·의견 창 막힌 곳/아이 모습 */
+.hlow button.fbhome{background:#fff4c7}
+.fb .chips.multi button{padding:5px 10px;font-size:14px}
+.fb .fb-ctx{margin:2px 0 0;font-size:13px}
+.bar .fbmini{flex:none;width:44px;height:44px;border-radius:22px;background:#fff4c7;font-size:22px;margin-left:8px;display:flex;align-items:center;justify-content:center}
+.fb.gate{width:min(780px,95%)}
+.fb-pair{display:flex;gap:18px;flex-wrap:wrap}
+.fb-pair .fb-row{margin:4px 0}
