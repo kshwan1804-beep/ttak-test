@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시험 D-2 · 바깥 브라우저로 넘길 때 # 뒤가 남는지</title>
+<meta name="robots" content="noindex">
+<style>
+body{font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;margin:0;padding:16px;background:#f6f3ff;color:#2b2550}
+h1{font-size:20px;margin:0 0 8px} .box{background:#fff;border-radius:14px;padding:14px 16px;margin:0 0 14px;box-shadow:0 2px 0 rgba(80,60,160,.12)}
+.row{display:flex;gap:10px;flex-wrap:wrap} button{font:inherit;padding:10px 14px;border:0;border-radius:12px;background:#6c4ee0;color:#fff}
+button.alt{background:#fff;color:#2b2550;box-shadow:inset 0 0 0 1.5px #d9d2f5} .ok{color:#1d7a3b;font-weight:700} .ng{color:#c0392b;font-weight:700}
+code{word-break:break-all;font-size:12px} small{color:#6b6590}
+</style></head><body>
+<!-- v0.6.14 시험 D-2(옮기기 링크 결정 전 확인): 카카오톡 안 브라우저 → "바깥 브라우저로 열기"로 넘길 때
+     주소 # 뒷부분(문제 데이터 자리)이 잘리거나 바뀌지 않는지. 앱 기록·서버 전송 없음, 이 페이지 안에서만 확인 -->
+<h1>시험 D-2 · 주소 # 뒷부분이 남는지</h1>
+<div class="box" id="now"></div>
+<div class="box"><b>1) 시험 주소 만들기</b><br><small>문제 링크와 같은 글자(영문·숫자·-·_)로 길이별 시험 주소를 만들어요.</small>
+  <div class="row" style="margin-top:8px"><button data-n="500">500자</button><button data-n="1000">1,000자</button><button data-n="1500">1,500자</button><button data-n="2000">2,000자</button></div></div>
+<div class="box"><b>2) 바깥 브라우저로 넘기기</b><br><small>카카오톡 안에서 1)을 누른 뒤 아래 단추를 누르세요. 크롬·사파리에서 열린 이 페이지 맨 위 결과를 적어 주세요.</small>
+  <div class="row" style="margin-top:8px"><button id="ext">카카오톡 → 바깥 브라우저(# 포함)</button><button class="alt" id="extNoHash">비교: # 없이</button></div></div>
+<div class="box"><b>3) 결과 적기</b><div class="row" style="margin-top:8px"><button class="alt" id="copy">결과 복사</button></div>
+  <small>기기·운영체제·카카오톡 버전·받은 브라우저와 함께 시험 기록표(D-2)에 붙여 넣어 주세요.</small></div>
+<script>
+const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function crc(s){let c=0xffffffff;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i);for(let k=0;k<8;k++)c=(c>>>1)^(0xedb88320&-(c&1));}return ((c^0xffffffff)>>>0).toString(36);}
+function make(n){let s='';const a=new Uint32Array(n);crypto.getRandomValues(a);for(const v of a)s+=A[v%64];return s;}
+function parse(){const h=location.hash.slice(1);if(!h)return null;const m=h.match(/^n=(\d+)&c=([0-9a-z]+)&p=(.*)$/);if(!m)return{bad:'형식이 바뀜',len:h.length};
+  const n=+m[1],p=m[3];return{n,len:p.length,ok:p.length===n&&crc(p)===m[2]};}
+const ua=navigator.userAgent, where=/KAKAOTALK/i.test(ua)?'카카오톡 안 브라우저':/SamsungBrowser/.test(ua)?'삼성 인터넷':/CriOS|Chrome/.test(ua)?'크롬':/Safari/.test(ua)?'사파리':'기타';
+function show(){const r=parse();const el=document.getElementById('now');
+  el.innerHTML=`<b>지금 열린 곳:</b> ${where}<br>`+(!r?'<small>아직 시험 주소가 아니에요. 1)부터 눌러 주세요.</small>':r.bad?`<span class="ng">✖ ${r.bad}</span> (받은 길이 ${r.len})`:
+  (r.ok?`<span class="ok">✔ # 뒷부분 ${r.n}자가 그대로 도착</span>`:`<span class="ng">✖ 잘리거나 바뀜: 보낸 ${r.n}자 → 받은 ${r.len}자</span>`))+`<br><small>주소 전체 길이 ${location.href.length}자</small>`;}
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=+b.dataset.n,p=make(n);location.hash=`n=${n}&c=${crc(p)}&p=${p}`;show();});
+document.getElementById('ext').onclick=()=>{if(!parse()){alert('먼저 1)에서 길이를 골라 주세요');return;}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);};
+document.getElementById('extNoHash').onclick=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.origin+location.pathname);};
+document.getElementById('copy').onclick=async()=>{const r=parse();const t=`[D-2] ${new Date().toISOString().slice(0,16)} | 열린 곳 ${where} | ${!r?'시험 주소 아님':r.bad?'형식 바뀜':r.ok?'OK '+r.n+'자':'NG '+r.n+'→'+r.len}${'자'} | 주소 ${location.href.length}자 | ${ua}`;
+  try{await navigator.clipboard.writeText(t);alert('복사했어요');}catch(e){prompt('아래 글을 복사해 주세요',t);}};
+addEventListener('hashchange',show);show();
+</script></body></html>

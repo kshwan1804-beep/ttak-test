@@ -233,7 +233,7 @@
           <button class="big alt" id="btnQr">QR 보기</button>
         </div>
         <p class="muted" id="linkInfo"></p>
-        <div class="warn" id="kakaoShare">카카오톡 안에서 열려 있어요. 저장이 다른 브라우저와 따로 돼요. <button id="btnExternal1">바깥 브라우저로 열기</button></div>
+        <div class="warn" id="kakaoShare"><span>카카오톡 안에서 열려 있어요. 저장이 다른 브라우저와 따로 돼요.</span><button id="btnExternal1">바깥 브라우저로 열기</button></div>
         <p class="muted small">링크에는 문제 모양만 들어 있어요. 이름·사진·연락처는 들어가지 않아요.</p>
       </div>
       <div class="qr-box" id="qrBox"><div id="qrImg"></div><p>휴대폰 카메라로 찍으면 열려요</p><button class="alt" id="btnPrint">인쇄하기</button></div>
@@ -243,9 +243,10 @@
   <!-- SCR-08 보호자 메뉴(v0.6.11: "어른 메뉴" → 보호자 영역. 바깥으로 나가는 것(의견 설문·바깥 브라우저)과 관심 기능을 이 안에 모음) -->
   <section class="scr" id="SCR-08">
     <header class="bar"><button class="back" data-nav="home">처음으로</button><div class="title">🔓 보호자 메뉴</div></header>
-    <p class="guard-note">보호자 확인을 통과했어요. 아이 화면으로 나가거나 앱을 내리면 다시 잠겨요.</p>
+    <p class="guard-note">보호자 메뉴예요. 문제 보내기와 바깥 브라우저 열기는 보호자 확인(셈 문제) 뒤에 열려요.</p>
     <div class="adult">
-      <div class="warn" id="kakaoAdult">카카오톡 안에서 열려 있어요. 홈 화면에 추가하려면 바깥 브라우저에서 여세요. <button id="btnExternal3">바깥 브라우저로 열기</button></div>
+      <!-- v0.6.14 화면 설계서 v1.7: 보호자 메뉴(SCR-08)에는 경고 줄만, 바깥 브라우저 단추는 보내기(SCR-06)·설치 안내(SCR-08-1)에만 -->
+      <div class="warn wide" id="kakaoAdult">카카오톡 안에서 열려 있어요. 저장이 다른 브라우저와 따로 돼요. 바깥 브라우저로 열려면 아래 "홈 화면에 추가 → 추가 방법 보기"에서 열어 주세요.</div>
       <div class="card"><h3>💬 의견 보내기</h3>
         <p class="muted small">해 보신 느낌을 알려 주세요. 만든 사람에게 바로 전해져요.<br>이름·연락처는 받지 않아요.</p>
         <button class="alt" data-feedback="SCR-08">의견 쓰기</button></div>
@@ -259,16 +260,28 @@
           <button data-int="worksheet">인쇄용 활동지 묶음</button>
           <button data-int="account">보호자 계정 연동(여러 기기)</button>
         </div></div>
-      <div class="card"><h3>소리</h3>
-        <label class="sw"><input type="checkbox" id="optSound"> 효과음</label>
+      <div class="card"><h3>소리·화면</h3>
+        <div class="sw-row"><label class="sw"><input type="checkbox" id="optSound"> 효과음</label>
         <label class="sw"><input type="checkbox" id="optVoice"> 칭찬 읽어 주기</label></div>
-      <div class="card" id="fullCard" hidden><h3>화면</h3><button class="alt" id="btnFull">전체 화면</button>
-        <p class="muted small">주소창을 숨겨 놀이 화면을 크게 써요.</p></div>
-      <div class="card"><h3>홈 화면에 추가</h3><button class="alt" id="btnInstall">추가 방법 보기</button></div>
+        <div class="row" id="fullCard" hidden><button class="alt" id="btnFull">전체 화면</button></div></div>
+      <div class="card"><h3>홈 화면에 추가</h3><p class="small muted">홈 화면 앱으로 쓰거나, 카카오톡에서 바깥 브라우저로 옮길 때</p><div class="row"><button class="alt" id="btnInstall">추가 방법 보기</button></div></div>
+      <!-- v0.6.14 비용 구조 문서 권고: 놀이를 위해 실제와 다르게 만든 장치를 보호자에게 밝힘(교육 서비스 신뢰) -->
+      <div class="card span2" id="simCard"><h3>🔬 놀이를 위해 실제와 다르게 만든 장치</h3>
+        <p class="small muted">공·선·판·시소·도미노·밧줄은 실제 물리 계산(물리 엔진)으로 움직여요. 아래 장치는 아이가 놀기 쉽게 단순하게 만들었어요.</p>
+        <ul class="sim-list small">
+          <li><b>통통 패드</b> 실제 물건은 튈 때마다 힘을 조금씩 잃지만, 여기서는 부딪힐수록 조금 더 높이 튀어요.</li>
+          <li><b>용수철</b> 실제는 눌린 만큼 되밀지만, 여기서는 닿으면 늘 비슷한 세기로 밀어 줘요.</li>
+          <li><b>순간이동 구멍</b> 실제로는 없는 상상 장치예요.</li>
+          <li><b>바람</b> 정한 구역 안에서만 불고, 가벼운 공일수록 더 밀리게 단순하게 만들었어요.</li>
+          <li><b>거미줄</b> 지나가는 동안 속도를 조금씩 줄여요. 쇠구슬처럼 무거운 공은 찢고 지나가요.</li>
+          <li><b>중력·유리구슬</b> 공이 빨리 굴러가게 중력을 실제보다 조금 세게 했고, 유리구슬은 정한 세기보다 세게 부딪히면 깨져요.</li>
+          <li><b>시소 셈 놀이</b> 무게가 같으면 정확히 평평해지도록 정한 규칙으로 기울어요.</li>
+        </ul></div>
       <div class="card"><h3>개인정보 안내</h3>
-        <p class="small">이 앱은 이름·연락처·사진을 받지 않아요. 문제와 기록은 이 기기에만 저장돼요. 시험 기간에는 화면 사용 기록(어떤 버튼을 눌렀는지, 걸린 시간)을 사람을 알아볼 수 없는 번호로만 모아요. 광고·외부 분석 도구는 쓰지 않아요.</p></div>
+        <p class="small">이름·연락처·사진은 받지 않아요. 문제는 이 기기에만 저장돼요. 시험 기간에는 하루 한 번, 사용 요약(무엇을 몇 번 눌렀는지, 기기 종류)을 사람을 알아볼 수 없는 기기 번호로만 보내요. 문제 내용·의견 글은 보내지 않고, 광고·외부 분석 도구는 쓰지 않아요.</p></div>
       <div class="card"><h3>시험 기록</h3>
-        <p class="small">쌓인 기록 <b id="logCount">0</b>건</p>
+        <p class="small">쌓인 기록 <b id="logCount">0</b>건 · <span id="dailyState"></span></p>
+        <label class="sw"><input type="checkbox" id="optUsage"> 하루 한 번 사용 요약 보내기</label>
         <div class="row"><button class="alt" id="btnExport">기록 복사하기</button><button class="alt" id="btnWipe">기록 지우기</button></div></div>
       <p class="muted small" id="verText"></p>
     </div>
@@ -278,7 +291,7 @@
   <section class="scr" id="SCR-08-1">
     <header class="bar"><button class="back" id="installBack">뒤로</button><div class="title">홈 화면에 추가하기</div></header>
     <div class="adult">
-      <div class="warn" id="kakaoInstall">카카오톡 안에서는 홈 화면에 추가할 수 없어요. <button id="btnExternal2">바깥 브라우저로 열기</button></div>
+      <div class="warn wide" id="kakaoInstall"><span>카카오톡 안에서는 홈 화면에 추가할 수 없어요. 바깥 브라우저(크롬·사파리)로 옮겨 주세요.</span><button id="btnExternal2">🔒 바깥 브라우저로 열기</button></div>
       <div class="card"><h3>안드로이드(크롬)</h3><p class="small">오른쪽 위 ⋮ 메뉴 → "홈 화면에 추가"를 눌러요.</p><button id="btnPrompt" class="alt">지금 추가하기</button></div>
       <div class="card"><h3>아이폰(사파리)</h3><p class="small">아래 공유 버튼 → "홈 화면에 추가"를 눌러요.</p>
         <p class="small warn-text">아이폰은 홈 화면 앱과 사파리가 저장을 같이 쓰지 않아요(따로 저장돼요). 처음 쓰기 시작한 곳에서 계속 쓰세요.</p></div>
@@ -294,7 +307,7 @@
       <svg id="cntSvg" viewBox="0 0 800 380" preserveAspectRatio="xMidYMid meet" aria-label="시소"></svg>
       <div class="pop poe" id="cntPop"><p class="poe-tag">⚖️ 생각해 보기</p><p class="poe-q" id="cntQ"></p><div class="poe-choices" id="cntChoices"></div><p class="small muted">먼저 내 생각을 골라 봐! 틀려도 괜찮아.</p></div>
       <div class="pop poe" id="cntResult"><p class="poe-tag">⚖️ 확인</p><h3 id="cntHead"></h3><p class="cnt-done" id="cntDone"></p><p class="small" id="cntWhy"></p>
-        <div class="row"><button class="alt" id="cntAgain">다시 하기</button><button id="cntNext">다음 문제</button></div></div>
+        <div class="row"><button class="big alt" id="cntAgain">다시 하기</button><button class="big" id="cntNext">다음 문제 ▶</button></div></div>
     </div>
   </section>
 
@@ -326,26 +339,33 @@
     <p class="small"><b>무엇이 다른가요?</b> 정해진 답을 따라 누르는 학습 앱이 아니에요.<br>아이가 길을 <b>직접 그리고</b>, 실패하면 <b>스스로 고치고</b>, 문제를 <b>직접 만들어</b> 나눠요.<br>점수·순위·광고가 없어요.</p>
     <p class="small"><b>하는 방법</b><br>① 손가락으로 선을 그어 길을 만들어요<br>② 초록 실행 단추를 눌러요<br>③ 공이 친구(곰)에게 닿으면 성공!</p>
     <p class="small muted">처음이라면 <b>실험 섬</b>부터 해 보세요.<br>연습 섬은 쉬운 문제부터 차례로 어려워져요.</p>
+    <details class="about-sim"><summary>놀이를 위해 실제와 다르게 만든 장치(어른용)</summary>
+      <p class="small">통통 패드는 부딪힐수록 조금 더 높이 튀고, 용수철은 늘 비슷한 세기로 밀어 줘요. 순간이동 구멍은 상상 장치이고, 바람·거미줄·유리구슬 깨짐·시소 셈 놀이는 단순한 규칙으로 움직여요. 중력은 실제보다 조금 세게 했어요. 자세한 목록은 보호자 메뉴에 있어요.</p></details>
     <div class="row"><button class="alt" id="aboutClose">닫기</button><button id="aboutExp">실험 섬 가기</button></div>
   </div></div>
 
   <!-- v0.6 의견 보내기(댓글 창) -->
   <div class="modal" id="fbModal"><div class="gate fb">
-    <h3>💬 의견을 들려주세요</h3>
-    <p class="small muted">시험판이에요. 이름·연락처는 받지 않아요.</p>
-    <div class="fb-row"><span>보내는 분<small>(여러 개 OK)</small></span><div class="chips multi" id="fbJob"><button data-v="유아·아동 교육·보육">유아·아동 교육·보육</button><button data-v="학부모">학부모</button><button data-v="IT·AI 전문가">IT·AI 전문가</button><button data-v="디자인·콘텐츠">디자인·콘텐츠</button><button data-v="관련 없는 일">관련 없는 일</button><button data-v="학생">학생</button></div></div>
-    <input id="fbJobTxt" maxlength="40" placeholder="하시는 일을 조금 더 알려 주세요 (선택, 예: 어린이집 교사)">
-    <div class="fb-pair"><div class="fb-row"><span>해 본 사람</span><div class="chips" id="fbWho"><button data-v="아이">아이</button><button data-v="어른">어른</button><button data-v="함께">함께</button></div></div>
-    <div class="fb-row"><span>아이 나이</span><select id="fbAge"><option value="">선택 안 함</option><option>4세</option><option>5세</option><option>6세</option><option>7세</option><option>8세</option><option>9세</option><option>10세</option><option>11세 이상</option><option>어른만</option></select></div></div>
-    <div class="fb-pair"><div class="fb-row"><span>재미</span><div class="chips" id="fbFun"><button data-v="1">😞</button><button data-v="2">🙁</button><button data-v="3">😐</button><button data-v="4">🙂</button><button data-v="5">😆</button></div></div>
-    <div class="fb-row"><span>다시 할래요?</span><div class="chips" id="fbAgain"><button data-v="예">예</button><button data-v="글쎄요">글쎄요</button><button data-v="아니요">아니요</button></div></div></div>
-    <div class="fb-row"><span>막힌 곳<small>(여러 개 OK)</small></span><div class="chips multi" id="fbStuck"><button data-v="뭘 할지 몰랐어요">뭘 할지 몰랐어요</button><button data-v="너무 어려워요">너무 어려워요</button><button data-v="너무 쉬워요">너무 쉬워요</button><button data-v="선 긋기가 힘들어요">선 긋기가 힘들어요</button><button data-v="글자·버튼이 작아요">글자·버튼이 작아요</button><button data-v="화면이 잘려요·멈춰요">화면이 잘려요·멈춰요</button><button data-v="없었어요">없었어요</button></div></div>
-    <div class="fb-row"><span>아이 모습<small>(본 것만)</small></span><div class="chips multi" id="fbSaw"><button data-v="스스로 다시 해 봤어요">스스로 다시 해 봤어요</button><button data-v="왜 그런지 말했어요">왜 그런지 말했어요</button><button data-v="자랑했어요">자랑했어요</button><button data-v="도와 달라고 했어요">도와 달라고 했어요</button><button data-v="금방 그만뒀어요">금방 그만뒀어요</button></div></div>
-    <p class="small muted fb-ctx" id="fbCtx"></p>
-    <textarea id="fbHard" rows="2" placeholder="어디서 어떻게 막혔나요? (예: 3번 문제에서 공이 자꾸 떨어졌어요)"></textarea>
-    <textarea id="fbGood" rows="2" placeholder="좋았던 점, 바라는 점"></textarea>
-    <p class="small muted" id="fbInfo"></p>
-    <div class="row"><button class="alt" id="fbClose">닫기</button><button id="fbSend">보내기</button></div>
+    <!-- v0.6.14 간격 규칙: 머리(제목) · 글 묶음(고르기·쓰기, 간격 8px) · 단추 묶음(16px 띄움, 늘 보임). 칸을 줄이지 않고 줄 수를 줄임 -->
+    <div class="fb-head"><h3>💬 의견을 들려주세요</h3><p class="small muted">시험판이에요. 이름·연락처는 받지 않아요.</p></div>
+    <div class="fb-body">
+      <div class="fb-row"><span>보내는 분<small>(여러 개 OK)</small></span><div class="chips multi" id="fbJob"><button data-v="유아·아동 교육·보육">유아·아동 교육·보육</button><button data-v="학부모">학부모</button><button data-v="IT·AI 전문가">IT·AI 전문가</button><button data-v="디자인·콘텐츠">디자인·콘텐츠</button><button data-v="관련 없는 일">관련 없는 일</button><button data-v="학생">학생</button></div></div>
+      <div class="fb-row"><span></span><input id="fbJobTxt" maxlength="40" placeholder="하시는 일을 조금 더 알려 주세요 (선택, 예: 어린이집 교사)"></div>
+      <div class="fb-quad">
+        <div class="fb-row"><span>해 본 사람</span><div class="chips" id="fbWho"><button data-v="아이">아이</button><button data-v="어른">어른</button><button data-v="함께">함께</button></div></div>
+        <div class="fb-row"><span>아이 나이</span><select id="fbAge"><option value="">선택 안 함</option><option>4세</option><option>5세</option><option>6세</option><option>7세</option><option>8세</option><option>9세</option><option>10세</option><option>11세 이상</option><option>어른만</option></select></div>
+        <div class="fb-row"><span>재미</span><div class="chips" id="fbFun"><button data-v="1">😞</button><button data-v="2">🙁</button><button data-v="3">😐</button><button data-v="4">🙂</button><button data-v="5">😆</button></div></div>
+        <div class="fb-row"><span>다시 할래요?</span><div class="chips" id="fbAgain"><button data-v="예">예</button><button data-v="글쎄요">글쎄요</button><button data-v="아니요">아니요</button></div></div>
+      </div>
+      <div class="fb-row"><span>막힌 곳<small>(여러 개 OK)</small></span><div class="chips multi" id="fbStuck"><button data-v="뭘 할지 몰랐어요">뭘 할지 몰랐어요</button><button data-v="너무 어려워요">너무 어려워요</button><button data-v="너무 쉬워요">너무 쉬워요</button><button data-v="선 긋기가 힘들어요">선 긋기가 힘들어요</button><button data-v="글자·버튼이 작아요">글자·버튼이 작아요</button><button data-v="화면이 잘려요·멈춰요">화면이 잘려요·멈춰요</button><button data-v="없었어요">없었어요</button></div></div>
+      <div class="fb-row"><span>아이 모습<small>(본 것만)</small></span><div class="chips multi" id="fbSaw"><button data-v="스스로 다시 해 봤어요">스스로 다시 해 봤어요</button><button data-v="왜 그런지 말했어요">왜 그런지 말했어요</button><button data-v="자랑했어요">자랑했어요</button><button data-v="도와 달라고 했어요">도와 달라고 했어요</button><button data-v="금방 그만뒀어요">금방 그만뒀어요</button></div></div>
+      <p class="small muted fb-ctx" id="fbCtx"></p>
+      <div class="fb-texts">
+        <textarea id="fbHard" rows="2" placeholder="어디서 어떻게 막혔나요? (예: 3번 문제에서 공이 자꾸 떨어졌어요)"></textarea>
+        <textarea id="fbGood" rows="2" placeholder="좋았던 점, 바라는 점"></textarea>
+      </div>
+    </div>
+    <div class="fb-actions"><p class="small muted" id="fbInfo"></p><div class="row"><button class="alt" id="fbClose">닫기</button><button id="fbSend">보내기</button></div></div>
   </div></div>
 
   <!-- SCR-07 보호자 확인(공통 팝업) -->

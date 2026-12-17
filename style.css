@@ -633,3 +633,87 @@ h1,h2,h3,b,.fail-head,.poe-q,.title,.tut b{text-wrap:balance}
 #SCR-04 .win-sub{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0}
 #SCR-04 .win-sub .iconbtn{flex-direction:row;align-items:center;gap:6px;padding:8px 16px;font-size:15px;line-height:1.2;border-radius:20px;white-space:nowrap}
 #SCR-04 .win-sub .iconbtn span{font-size:18px;line-height:1}
+
+/* ===== v0.6.14 간격 규칙을 다른 창에도(성공 창 v0.6.13과 같은 규칙) =====
+   글 묶음 안 8px · 글 묶음과 단추 묶음 사이 16px · 단추 줄 사이 14px. 칸은 줄이지 않고(flex:none) 줄 수를 줄인다.
+   대상: 의견 창, 보호자 메뉴·설치 안내, 실험 예측·결과 창, 시소 셈 놀이 창, 보호자 확인 창, 보내기 화면 */
+
+/* 의견 창: 머리·글 묶음(넘치면 이 칸만 스크롤)·단추 묶음(늘 보임) */
+.fb.gate{display:flex;flex-direction:column;width:min(920px,96%);max-height:calc(var(--lh,540px) - 20px);overflow:hidden;padding:16px 24px 14px;gap:0}
+.fb-head{flex:none;display:flex;align-items:baseline;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.fb-head p{margin:0}
+.fb-body{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px 2px 4px}
+.fb-body .fb-row{margin:0;flex:none}
+.fb-body .fb-row>span{width:96px}
+.fb-body .fb-row>.chips{flex:1;min-width:0}
+.fb-body input#fbJobTxt{margin:0;flex:1}
+.fb-quad{display:flex;flex-wrap:wrap;gap:8px 28px;flex:none}
+.fb-quad .fb-row>span{width:auto;min-width:0;white-space:nowrap}
+.fb-quad .fb-row:first-child>span{width:96px}
+.fb-texts{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:none}
+.fb-texts textarea{margin:0}
+.fb .fb-ctx{margin:0}
+.fb .fb-ctx:empty{display:none}
+.fb-actions{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+.fb-actions p{margin:0;flex:1;min-width:0}
+.fb-actions .row{margin:0;flex:none;gap:14px;flex-wrap:nowrap}
+.fb-actions .row button{min-width:110px;padding:12px 22px;font-size:18px}
+#fbSend{background:var(--p);color:#fff}
+
+/* 보호자 메뉴·설치 안내: 칸 사이 14px, 칸 안 글 묶음 8px, 단추 줄은 16px 띄움 */
+.adult{gap:14px;grid-auto-flow:row dense;padding:4px 24px 24px}
+.adult .card{display:flex;flex-direction:column;gap:8px}
+.adult .card>*{margin:0}
+.adult .card>.row{margin-top:8px;justify-content:flex-start;gap:14px}
+.adult .card>.row[hidden]{display:none}
+.adult .card .sw-row{display:flex;gap:8px 20px;flex-wrap:wrap}
+.adult .card.span2{grid-column:span 2}
+.adult .warn.wide{grid-column:1/-1;margin:0}
+.adult .warn.wide.on{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.adult .warn.wide button{flex:none;margin:0}
+.adult .interest{gap:8px}
+.sim-list{margin:0;padding:0 0 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;line-height:1.45}
+.sim-list b{font-weight:700;margin-right:4px}
+#SCR-08 .guard-note{margin:0 24px 10px}
+@media (max-width:0px){.adult .card.span2{grid-column:auto}}
+
+/* 실험 예측·결과 창과 시소 셈 놀이 창: 글 묶음 8px, 단추 묶음 16px, 단추 사이 14px */
+.pop.poe{display:none;flex-direction:column;align-items:center;gap:8px;padding:18px 30px 20px}
+.pop.poe.on{display:flex}
+.pop.poe>*{margin:0!important}
+.pop.poe .poe-tag{margin:0!important}
+.pop.poe .poe-choices{width:100%;margin:8px 0 0!important;gap:14px}
+.pop.poe .row{margin-top:8px!important;gap:14px;flex-wrap:nowrap}
+.pop.poe .row .big{padding:12px 24px;font-size:19px;flex:none}
+#cntResult{padding:14px 28px 16px;gap:8px}
+#cntResult h3{margin:0!important}
+#cntResult .cnt-done,#cntResult .small{margin:0!important}
+#cntResult .row{margin-top:8px!important}
+#cntResult button.big{padding:10px 22px}
+.cnt-stage{padding:0 16px 10px;gap:8px}
+
+/* 보호자 확인 창 */
+#SCR-07 .gate{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:20px 26px 16px}
+#SCR-07 .gate>*{margin:0}
+#SCR-07 .gate .q{margin:8px 0 0}
+#SCR-07 .gate .ans{margin:0 40px}
+#SCR-07 .keys{margin-top:8px;gap:8px}
+#SCR-07 .gate .row{margin-top:8px;gap:14px}
+#SCR-07 .gate .row button{min-width:110px}
+#gateMsg:empty{display:none}
+
+/* 보내기 화면: 글·단추 왼쪽 맞춤 */
+.share-main{display:flex;flex-direction:column;gap:8px}
+.share-main>*{margin:0!important}
+.share-main .row{justify-content:flex-start;gap:14px;margin-top:8px!important}
+.share .warn.on,.adult .warn.on{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.share .warn button{flex:none;margin:0}
+
+/* 이 놀이는? 단순화 장치 접기 */
+.about-sim{margin:8px 0 0;font-size:14px}
+.about-sim summary{cursor:pointer;color:var(--muted);font-family:"Noto Sans KR",sans-serif}
+.about-sim p{margin:6px 0 0}
+.adult .card>button{align-self:flex-start;margin-top:8px}
+/* 이 놀이는?: 예전부터 화면 아래로 넘치던 것 정리 — 글은 창 안에서 스크롤, 단추 줄은 아래 고정 */
+.about.gate{max-height:calc(var(--lh,540px) - 20px);overflow-y:auto;padding-bottom:0}
+.about .row{position:sticky;bottom:0;background:#fff8ea;margin:16px -24px 0;padding:10px 24px 14px;gap:14px}
