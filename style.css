@@ -717,3 +717,34 @@ h1,h2,h3,b,.fail-head,.poe-q,.title,.tut b{text-wrap:balance}
 /* 이 놀이는?: 예전부터 화면 아래로 넘치던 것 정리 — 글은 창 안에서 스크롤, 단추 줄은 아래 고정 */
 .about.gate{max-height:calc(var(--lh,540px) - 20px);overflow-y:auto;padding-bottom:0}
 .about .row{position:sticky;bottom:0;background:#fff8ea;margin:16px -24px 0;padding:10px 24px 14px;gap:14px}
+/* ===== v0.6.15 (12/17 성환 의견) 섬 카드 별·설명 줄 맞춤, 공 고르기 그림 ===== */
+/* 별: 그림(SVG)이라 개수가 많아도 카드 너비 안에서 줄어든다. 별 줄 높이를 모든 카드가 같게 */
+.islcard{--st:22px}
+.islcard .prog{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px 3px;width:calc(var(--st) * 5 + 12px);max-width:100%;height:calc(var(--st) * 2 + 2px);overflow:hidden;box-sizing:content-box;padding:0;margin:4px auto 2px}
+.islcard .prog i{flex:0 0 var(--st);width:var(--st);height:var(--st);display:block;font-style:normal}
+.island .prog2 i{flex:0 0 18px;width:18px;height:18px;display:block;font-style:normal}
+.islcard .prog svg,.island .prog2 svg{width:100%;height:100%;display:block}
+.island .prog2{display:flex;gap:2px;align-items:center;width:min(220px,40%);height:22px;justify-content:flex-end;letter-spacing:0}
+/* 설명: 뜻 덩어리마다 한 줄, 언제나 두 줄 높이 → 카드끼리 제목·별·설명·단추 줄이 맞는다 */
+.islcard small{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:2.6em;line-height:1.3;margin-top:2px;word-break:keep-all}
+.islcard small span{display:block;white-space:nowrap}
+.islcard b{white-space:nowrap}
+.islcard .go{margin-top:auto}
+.islcard{gap:0}
+.islcard small{margin-bottom:8px}
+/* 공 고르기: 재료별 그림(matIcon.js). 예전 색 동그라미 배경은 끈다 */
+svg.mi{width:32px;height:32px;background:none!important;border:0!important;outline:0!important;border-radius:0;display:block;overflow:visible}
+.matrow .mat{width:44px;height:44px}
+.matrow .mat .mi{width:34px;height:34px}
+.matrow .mat.on{box-shadow:0 0 0 3px rgba(124,92,255,.25)}
+/* 실험 섬 타일(그림 없는 타일): 별이 제목을 덮지 않게 아래 오른쪽 구석으로 옮기고, 제목은 낱말 단위로 고르게 줄바꿈 */
+.pz .t{word-break:keep-all;text-wrap:balance}
+.pz.tile:not(:has(.thumb)) .st{top:auto;bottom:6px;right:8px;font-size:18px;line-height:1}
+/* ===== v0.6.16 (12/18 지후 측 제안) 마법 장치 반짝이: 실제와 다르게 만든 장치 도구 단추 모서리 ✨ ===== */
+#playTools .tool.magic{position:relative}
+#playTools .tool.magic::after{content:"✨";position:absolute;top:-7px;left:-5px;font-size:14px;line-height:1;pointer-events:none}
+.magic-note{display:flex;align-items:center;gap:6px}
+.magic-note .spark{font-size:18px}
+/* v0.6.16 지후 측 v0.6.13 회신: 놀이 화면 💬 누르는 범위를 휴대폰에서도 44px 이상으로(그림 크기는 그대로, 보이지 않는 누름 영역만 넓힘) */
+.fbmini{position:relative;z-index:3}
+.fbmini::before{content:"";position:absolute;inset:-16px}

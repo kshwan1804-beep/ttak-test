@@ -84,11 +84,11 @@
           <button class="tool" data-tool="plank">판 <b></b></button>
           <button class="tool" data-tool="box">상자 <b></b></button>
           <button class="tool" data-tool="wheel">바퀴 <b></b></button>
-          <button class="tool" data-tool="pad">통통 <b></b></button>
-          <button class="tool" data-tool="spring">용수철 <b></b></button>
-          <button class="tool" data-tool="fan">바람 <b></b></button>
+          <button class="tool magic" data-tool="pad" title="놀이를 위한 마법 장치">통통 <b></b></button>
+          <button class="tool magic" data-tool="spring" title="놀이를 위한 마법 장치">용수철 <b></b></button>
+          <button class="tool magic" data-tool="fan" title="놀이를 위한 마법 장치">바람 <b></b></button>
           <button class="tool" data-tool="rope">밧줄 <b></b></button>
-          <button class="tool" data-tool="web">거미줄 <b></b></button>
+          <button class="tool magic" data-tool="web" title="놀이를 위한 마법 장치">거미줄 <b></b></button>
           <button class="tool" data-tool="ball">굴림이 <b></b></button>
         </div>
         <button class="tool card" id="btnCard">통통 카드</button>
@@ -267,7 +267,7 @@
       <div class="card"><h3>홈 화면에 추가</h3><p class="small muted">홈 화면 앱으로 쓰거나, 카카오톡에서 바깥 브라우저로 옮길 때</p><div class="row"><button class="alt" id="btnInstall">추가 방법 보기</button></div></div>
       <!-- v0.6.14 비용 구조 문서 권고: 놀이를 위해 실제와 다르게 만든 장치를 보호자에게 밝힘(교육 서비스 신뢰) -->
       <div class="card span2" id="simCard"><h3>🔬 놀이를 위해 실제와 다르게 만든 장치</h3>
-        <p class="small muted">공·선·판·시소·도미노·밧줄은 실제 물리 계산(물리 엔진)으로 움직여요. 아래 장치는 아이가 놀기 쉽게 단순하게 만들었어요.</p>
+        <p class="small muted">공·선·판·시소·도미노·밧줄은 실제 물리 계산(물리 엔진)으로 움직여요. 아래 장치는 아이가 놀기 쉽게 단순하게 만들었어요. 아이 화면에서는 이 장치들(통통·용수철·바람·거미줄·순간이동)에 반짝이 ✨가 붙어 있어요.</p>
         <ul class="sim-list small">
           <li><b>통통 패드</b> 실제 물건은 튈 때마다 힘을 조금씩 잃지만, 여기서는 부딪힐수록 조금 더 높이 튀어요.</li>
           <li><b>용수철</b> 실제는 눌린 만큼 되밀지만, 여기서는 닿으면 늘 비슷한 세기로 밀어 줘요.</li>
@@ -339,6 +339,7 @@
     <p class="small"><b>무엇이 다른가요?</b> 정해진 답을 따라 누르는 학습 앱이 아니에요.<br>아이가 길을 <b>직접 그리고</b>, 실패하면 <b>스스로 고치고</b>, 문제를 <b>직접 만들어</b> 나눠요.<br>점수·순위·광고가 없어요.</p>
     <p class="small"><b>하는 방법</b><br>① 손가락으로 선을 그어 길을 만들어요<br>② 초록 실행 단추를 눌러요<br>③ 공이 친구(곰)에게 닿으면 성공!</p>
     <p class="small muted">처음이라면 <b>실험 섬</b>부터 해 보세요.<br>연습 섬은 쉬운 문제부터 차례로 어려워져요.</p>
+    <p class="small magic-note"><span class="spark" aria-hidden="true">✨</span> 반짝이가 붙은 건 놀이를 위한 <b>마법 장치</b>예요.</p>
     <details class="about-sim"><summary>놀이를 위해 실제와 다르게 만든 장치(어른용)</summary>
       <p class="small">통통 패드는 부딪힐수록 조금 더 높이 튀고, 용수철은 늘 비슷한 세기로 밀어 줘요. 순간이동 구멍은 상상 장치이고, 바람·거미줄·유리구슬 깨짐·시소 셈 놀이는 단순한 규칙으로 움직여요. 중력은 실제보다 조금 세게 했어요. 자세한 목록은 보호자 메뉴에 있어요.</p></details>
     <div class="row"><button class="alt" id="aboutClose">닫기</button><button id="aboutExp">실험 섬 가기</button></div>
