@@ -796,3 +796,62 @@ svg.mi{width:32px;height:32px;background:none!important;border:0!important;outli
 #SCR-05 .toolset label:nth-child(-n+2) select{grid-column:2/-1;width:100%;min-width:0}
 #SCR-05 .toolset .ts-head{grid-column:1/-1;font-size:12px;color:var(--muted);font-weight:700;margin-top:2px}
 #SCR-05 .toolset label.ck{display:flex;grid-column:1/-1}
+/* ===== v0.6.18 (12/21 지후 측 회신) 도구 칸 화면별 규칙 — 아이 화면 글 논리 15px·누름 44px(FB-03) ===== */
+/* 풀기(SCR-03): 문제 도구는 보통 1~3개 → 2열 글 단추, 15px, 높이 44px */
+#SCR-03 .pgrid{grid-template-columns:1fr 1fr;gap:6px}
+#SCR-03 .pgrid .tool{font-size:15px;min-height:44px;padding:6px 4px;letter-spacing:0}
+#SCR-03 .prow .tool{font-size:14px;min-height:40px}
+/* 놀이터(SCR-11 = SCR-03 놀이터 모드): 글자 없는 그림 단추 3열, 정사각 52px 이상. 이름은 누르면 별 친구가 말함 */
+#SCR-03.sandbox .pgrid{grid-template-columns:repeat(3,1fr);gap:5px}
+#SCR-03.sandbox .pgrid .tool{font-size:0;min-height:52px;aspect-ratio:1;padding:0;display:flex;align-items:center;justify-content:center;background-repeat:no-repeat;background-position:center;background-size:34px 34px}
+#SCR-03.sandbox .pgrid .tool b{display:none}
+#SCR-03.sandbox .pgrid .tool.on{background-color:#E6DEFF;box-shadow:0 0 0 3px #6C4EE0 inset}
+#SCR-03.sandbox [data-tool=line]{background-image:url(assets/ui/tools/line.svg)}
+#SCR-03.sandbox [data-tool=plank]{background-image:url(assets/ui/tools/plank.svg)}
+#SCR-03.sandbox [data-tool=box]{background-image:url(assets/ui/tools/box.svg)}
+#SCR-03.sandbox [data-tool=wheel]{background-image:url(assets/ui/tools/wheel.svg)}
+#SCR-03.sandbox [data-tool=pad]{background-image:url(assets/ui/tools/pad.svg)}
+#SCR-03.sandbox [data-tool=spring]{background-image:url(assets/ui/tools/spring.svg)}
+#SCR-03.sandbox [data-tool=fan]{background-image:url(assets/ui/tools/fan.svg)}
+#SCR-03.sandbox [data-tool=rope]{background-image:url(assets/ui/tools/rope.svg)}
+#SCR-03.sandbox [data-tool=web]{background-image:url(assets/ui/tools/web.svg)}
+#SCR-03.sandbox [data-tool=ball]{background-image:url(assets/ui/balls/ball_normal.svg)}
+#SCR-03.sandbox .matrow>span,#SCR-03.sandbox .matrow .trait{display:none}
+/* 반짝이: 지후 측 그림(sparkle.svg)으로, 단추 왼쪽 위 */
+#playTools .tool.magic::after{content:"";width:18px;height:18px;top:-6px;left:-5px;background:url(assets/ui/sparkle.svg) center/contain no-repeat}
+#SCR-03.sandbox .tool.magic::after{width:20px;height:20px;top:-4px;left:-3px}
+.magic-note .spark{display:inline-block;width:22px;height:22px;font-size:0;background:url(assets/ui/sparkle.svg) center/contain no-repeat}
+/* 공 고르기 그림(img) */
+img.mi{display:block;width:32px;height:32px;background:none!important;border:0!important;border-radius:0;pointer-events:none}
+#SCR-03 .matrow .mat img.mi{width:32px;height:32px}
+/* 내 굴림이(SCR-10): 재료는 그림만 3열, 이름·특징은 아래 한 줄(고른 것) */
+#rollMats .tool.mat2{min-height:52px;padding:2px}
+#rollMats .tool.mat2 span{display:none}
+#rollMats .tool.mat2 img.mi{width:38px;height:38px}
+#rollMats .trait{font-size:15px}
+#SCR-10 #rollBodies .tool{font-size:15px;min-height:44px}
+/* 만들기(SCR-05, 어른·큰 아이): 3열 글 단추 + 도구 수 표 유지, 글 13px 이상, 숫자 고르기 칸 높이 32px 이상 */
+#SCR-05 .palette .tool{font-size:14px;min-height:38px}
+#SCR-05 .toolset,#SCR-05 .toolset label,#SCR-05 .toolset select{font-size:14px}
+#SCR-05 .toolset select{height:32px}
+#SCR-05 .toolset .ts-head{font-size:13px}
+/* 성공 창(v0.6.18): 중복 문구 줄 정리, 보너스는 말풍선 옆 별 도장, 과학 한 줄 15px */
+#SCR-04 .win-ask-row{display:flex;align-items:center;justify-content:center;gap:8px;margin:0}
+#SCR-04 .win-meta.empty{display:none}
+#SCR-04 .bstamp{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#FFF3C4;box-shadow:0 0 0 2px #F2C230 inset;font-size:20px;line-height:1;flex:none}
+#SCR-04 .bstamp[hidden]{display:none}
+#SCR-04 .bstamp small{font-size:10px;color:#9A6B00;margin-top:1px}
+#SCR-04 .sci{font-size:15px!important}
+/* 섬 고르기(v0.6.18 지후 측 회신): 휴대폰 가로에서 둘째 줄 카드의 설명·단추가 잘리지 않게 그림 칸을 줄임 */
+.grid.islands .islcard img,.grid.islands .islcard .art{height:62px;font-size:36px}
+.grid.islands .islcard .art i{width:60px;height:60px}
+.grid.islands{row-gap:10px;padding-top:12px;padding-bottom:12px}
+.grid.islands .islcard img,.grid.islands .islcard .art{height:46px;font-size:30px}
+.grid.islands .islcard .art i{width:46px;height:46px}
+.grid.islands .islcard{padding:6px 8px 8px}
+.grid.islands .islcard small{margin-bottom:4px}
+.grid.islands{row-gap:8px;padding-top:10px;padding-bottom:10px}
+#SCR-03.sandbox .pgrid #btnUndo,#SCR-03.sandbox .pgrid #btnClear{font-size:12px;white-space:normal;line-height:1.15;padding:2px;min-height:52px;aspect-ratio:1;letter-spacing:-.3px}
+#SCR-03.sandbox .prow{display:none}
+#SCR-05 .palette .tool{min-height:34px}
+#SCR-05 .toolset{gap:4px 4px}
