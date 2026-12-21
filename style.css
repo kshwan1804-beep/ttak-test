@@ -855,3 +855,8 @@ img.mi{display:block;width:32px;height:32px;background:none!important;border:0!i
 #SCR-03.sandbox .prow{display:none}
 #SCR-05 .palette .tool{min-height:34px}
 #SCR-05 .toolset{gap:4px 4px}
+/* ===== v0.6.20 지후 측 그림(12/21 v0.6.18 회신, assets/ui/tools/*.svg 12종): 놀이터 굴림이·되돌리기·모두 지우기도 그림 단추 ===== */
+#SCR-03.sandbox [data-tool=ball]{background-image:url(assets/ui/tools/roller.svg)}
+#SCR-03.sandbox .pgrid #btnUndo,#SCR-03.sandbox .pgrid #btnClear{font-size:0;background-repeat:no-repeat;background-position:center;background-size:34px 34px}
+#SCR-03.sandbox .pgrid #btnUndo{background-image:url(assets/ui/tools/undo.svg)}
+#SCR-03.sandbox .pgrid #btnClear{background-image:url(assets/ui/tools/clear.svg)}
