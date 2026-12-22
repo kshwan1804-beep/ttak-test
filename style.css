@@ -860,3 +860,21 @@ img.mi{display:block;width:32px;height:32px;background:none!important;border:0!i
 #SCR-03.sandbox .pgrid #btnUndo,#SCR-03.sandbox .pgrid #btnClear{font-size:0;background-repeat:no-repeat;background-position:center;background-size:34px 34px}
 #SCR-03.sandbox .pgrid #btnUndo{background-image:url(assets/ui/tools/undo.svg)}
 #SCR-03.sandbox .pgrid #btnClear{background-image:url(assets/ui/tools/clear.svg)}
+
+/* v0.6.21 의견 창 두 단계(지후 측 시안): 1단계 누르기만, 2단계 선택 */
+.fb.gate{position:relative}
+.fb-head{padding-right:52px;justify-content:flex-start;align-items:center}
+.fb-head h3{margin:0}
+.fb-head .fb-ctx{background:#eef3f9;border-radius:10px;padding:3px 10px;font-size:14px}
+.fbx{position:absolute;right:16px;top:12px;width:44px;height:44px;padding:0;border-radius:50%;background:#fff;color:var(--ink);font-size:20px;box-shadow:0 2px 0 #ddd}
+.fb .fb2,.fb #fbBack{display:none}
+.fb.s2 .fb1,.fb.s2 #fbMoreInfo{display:none}
+.fb.s2 .fb2{display:flex}.fb.s2 #fbBack{display:inline-block}
+.fb .fb-body{gap:12px}
+.fb .fb-body .chips button,.fb .chips.multi button{min-height:40px;font-size:16px;padding:5px 12px}
+.fb .chips .ex{display:none}.fb .chips.all .ex{display:inline-block}.fb .chips.all .fbmore{display:none}
+.fb .chips .fbmore{background:transparent;color:var(--p);box-shadow:none}
+.fb-who1{background:#fff1c9;border-radius:12px;padding:6px 12px}
+.fb-who1[hidden]{display:none}
+.fb-body .fb-who1>.chips{flex:none}
+.fb #fbInfo{flex:1;min-width:0}
