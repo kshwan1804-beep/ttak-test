@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!-- 지후 측 시안 story_elephant_car.html(12/21 최종). 시험 페이지에 올리며 고친 곳: 코끼리 도장 몸 가운데 빈틈, 낱말 중간 줄바꿈, 판 밖 배경을 이어지게(v0.6.22). 저장·전송 없음 -->
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>이야기 섬 시안 — 코끼리의 자동차 여행</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#2b2450;overflow:hidden;font-family:'Jua','Noto Sans KR','Apple SD Gothic Neo',sans-serif;user-select:none}
+#stage{position:absolute;left:50%;top:50%;width:960px;height:540px;transform-origin:center;overflow:hidden;background:linear-gradient(#bfe6ff,#eaf7ff 62%,#bfe6a8 62%,#a9da8e)}
+canvas#cv{position:absolute;inset:0;touch-action:none}
+.book{position:absolute;left:0;right:0;bottom:0;height:112px;background:#fffaf0;border-top:4px solid #f0e2c2;display:flex;align-items:center;gap:14px;padding:0 22px}
+.say{flex:1;font-size:24px;color:#3a2f6b;line-height:1.35}
+.page{font-size:15px;color:#a08f6b;width:56px;text-align:center}
+.btn{height:52px;min-width:120px;padding:0 18px;border-radius:26px;border:0;font:inherit;font-size:20px;background:#6C4EE0;color:#fff;box-shadow:0 4px 0 #4a33b5;cursor:pointer}
+.btn.y{background:#FFC83D;color:#3a2f2f;box-shadow:0 4px 0 #d9a21d}.btn.w{background:#fff;color:#6C4EE0;box-shadow:0 4px 0 #d9d0fa;border:2px solid #d9d0fa}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.tools{position:absolute;right:16px;top:16px;width:178px;background:#fff;border-radius:18px;padding:10px;display:none;flex-direction:column;gap:8px;box-shadow:0 4px 0 #0001}
+.tools .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dot{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #ddd;cursor:pointer}.dot.on{box-shadow:0 0 0 3px #6C4EE0}
+.tbtn{height:44px;border-radius:12px;border:2px solid #e7e1fb;background:#faf8ff;font:inherit;font-size:16px;color:#3a2f6b;cursor:pointer}.tbtn.on{background:#6C4EE0;color:#fff;border-color:#6C4EE0}
+.choice{position:absolute;left:50%;top:150px;transform:translateX(-50%);display:none;gap:18px}
+.card{width:210px;height:150px;border-radius:22px;background:#fff;border:4px solid #e7e1fb;font:inherit;font-size:22px;color:#3a2f6b;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.card b{font-size:46px}
+.gauge{position:absolute;left:18px;top:52px;background:#fff;border-radius:16px;padding:6px 14px;font-size:17px;color:#3a2f6b;display:none}
+.memo{position:absolute;left:12px;top:12px;z-index:5}
+.memo summary{list-style:none;cursor:pointer;background:#fffbe6;border:2px solid #f2d57a;border-radius:12px;padding:4px 10px;font-size:14px;color:#7a5a00;font-family:sans-serif}
+.memo pre{background:#fff;border:2px solid #f2d57a;border-radius:12px;padding:10px;font-size:11px;max-height:360px;overflow:auto;width:420px;margin:6px 0 0;font-family:monospace;color:#333;white-space:pre-wrap}
+.stamps{position:absolute;left:50%;top:70px;transform:translateX(-50%);display:none;gap:18px}
+.stamp{width:200px;height:220px;border-radius:22px;background:#fff;border:4px dashed #d9d0fa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:20px;color:#b9b0d9}
+.stamp.got{border:4px solid #FFC83D;color:#3a2f6b;background:#fffaf0}.stamp b{font-size:56px;filter:grayscale(1);opacity:.35}.stamp.got b{filter:none;opacity:1}
+.stamp,.say{word-break:keep-all}.stamp small{font-size:14px;color:#8a83a8;text-align:center;padding:0 10px}
+</style></head><body>
+<div id="stage">
+  <canvas id="cv" width="960" height="540"></canvas>
+  <details class="memo" id="memo" hidden><summary>📖 관리자 이야기 데이터 보기 (시안 설명)</summary><pre id="json"></pre></details>
+  <div class="gauge" id="gauge"></div>
+  <div class="tools" id="tools">
+    <div class="row" id="colors"></div>
+    <div class="row"><button class="tbtn" data-w="8">가늘게</button><button class="tbtn on" data-w="16">굵게</button></div>
+    <button class="tbtn" id="bClear">🧽 다 지우기</button>
+    <button class="tbtn" id="bPreset">🖐 도장 쓰기</button>
+  </div>
+  <div class="choice" id="choice"></div>
+  <div class="stamps" id="stamps"></div>
+  <div class="book"><div class="page" id="pg">1 / 5</div><div class="say" id="say"></div><div id="act"></div></div>
+</div>
+<script>
+/* ===== 관리자가 등록하는 이야기 데이터 (예시) ===== */
+const STORY={
+  id:'elephant-car', title:'코끼리의 자동차 여행', ages:'4~8세',
+  slots:{ elephant:{label:'코끼리', box:[300,40,360,300], preset:'elephant', role:'무게 = 선으로 감싼 면적(속을 안 칠해도 큼)'},
+          wheel:{label:'새 바퀴', box:[360,60,240,240], preset:'wheel', role:'튼튼함 = 선 굵기·양, 굴러감 = 둥근 정도'} },
+  pages:[
+    {say:'옛날 옛날, 몸집이 큰 코끼리가 살았어요. 코끼리를 그려 줄래?', draw:'elephant'},
+    {say:'코끼리가 작은 빨간 자동차를 타려고 해요. 어떻게 될까?', predict:['🚗 잘 버텨요','💥 바퀴가 터져요']},
+    {say:'자, 코끼리가 자동차에 올라타요!', play:true},
+    {say:'바퀴를 새로 그려 볼까? 더 튼튼하게, 또는 재미있게!', draw:'wheel'},
+    {say:'다시 출발!', play:true}
+  ],
+  defaults:{wheelStrength:0.4, note:'첫 판 기본 바퀴. 보통 크기 이상 코끼리는 터지고 아주 작게 그리면 버팀(이야기 전제가 "터짐"이라서)'},
+  rules:[ {if:'무게 > 바퀴 튼튼함', then:'burst', ending:'펑! 바퀴가 터졌어요'},
+          {if:'버티고 바퀴가 둥글지 않음', then:'bumpy', ending:'덜컹덜컹 여행'},
+          {if:'버티고 바퀴가 둥긂', then:'zoom', ending:'씽씽 신나는 여행'} ]
+};
+if(/[?&]admin/.test(location.search))document.getElementById('memo').hidden=false;
+document.getElementById('json').textContent=
+'이 시안은 아래 데이터 한 덩어리로 돌아갑니다.\n관리자는 장면 글·그릴 칸·사건 규칙만 채우면 새 이야기가 생깁니다.\n그린 그림은 칸이 무엇인지 알려 주므로 AI 그림 인식이 필요 없습니다.\n\n'+JSON.stringify(STORY,null,1);
+
+/* ===== 기본 설정 ===== */
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+const COLORS=['#6b6f80','#3a2f6b','#ff7a3d','#e8344e','#2f8ce0','#5bbe4f','#ffc83d'];
+let pen={c:'#6b6f80',w:16}, strokes={elephant:[],wheel:[]}, cur=null, mode=null;
+let page=0, guess=null, sprite={}, stats={}, endings=new Set(), anim=null;
+
+function fit(){const s=Math.min(innerWidth/960,innerHeight/540);const by=(innerHeight-540*s)/2;document.documentElement.style.background=`linear-gradient(#bfe6ff ${by}px,#eaf7ff ${by+334*s}px,#bfe6a8 ${by+335*s}px,#a9da8e ${by+540*s}px) no-repeat #a9da8e`;document.body.style.background='none';$('stage').style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+/* ===== 그리기 ===== */
+function buildTools(){
+  $('colors').innerHTML=COLORS.map(c=>`<div class="dot${c===pen.c?' on':''}" style="background:${c}" data-c="${c}"></div>`).join('');
+  $('colors').onclick=e=>{const c=e.target.dataset.c;if(!c)return;pen.c=c;buildTools()};
+}
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{pen.w=+b.dataset.w;document.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b))});
+$('bClear').onclick=()=>{strokes[mode]=[];drawScene()};
+$('bPreset').onclick=()=>{strokes[mode]=presetStrokes(mode);drawScene()};
+function pos(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*960/r.width,(e.clientY-r.top)*540/r.height]}
+function inBox(p,b){return p[0]>b[0]&&p[0]<b[0]+b[2]&&p[1]>b[1]&&p[1]<b[1]+b[3]}
+cv.onpointerdown=e=>{if(!mode)return;const p=pos(e),b=STORY.slots[mode].box;if(!inBox(p,b))return;cur={c:pen.c,w:pen.w,pts:[p]};strokes[mode].push(cur);cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!cur)return;const p=pos(e),b=STORY.slots[mode].box;p[0]=Math.max(b[0],Math.min(b[0]+b[2],p[0]));p[1]=Math.max(b[1],Math.min(b[1]+b[3],p[1]));cur.pts.push(p);drawScene()};
+cv.onpointerup=()=>{cur=null};
+
+function strokePath(g,s,dx=0,dy=0,k=1){g.strokeStyle=s.c;g.lineWidth=s.w*k;g.lineCap=g.lineJoin='round';g.beginPath();s.pts.forEach((p,i)=>i?g.lineTo((p[0]+dx)*k,(p[1]+dy)*k):g.moveTo((p[0]+dx)*k,(p[1]+dy)*k));if(s.pts.length===1)g.lineTo((s.pts[0][0]+dx)*k+.1,(s.pts[0][1]+dy)*k);g.stroke()}
+
+/* ===== 도장(프리셋): 그림이 어려운 아이용 ===== */
+function presetStrokes(kind){
+  const b=STORY.slots[kind].box,ox=b[0],oy=b[1],S=[];
+  const ring=(cx0,cy0,rx,ry,c,w,a0=0,a1=6.3)=>{const pts=[];for(let a=a0;a<=a1;a+=.12)pts.push([ox+cx0+Math.cos(a)*rx,oy+cy0+Math.sin(a)*ry]);S.push({c,w,pts})};
+  if(kind==='elephant'){
+    for(let r=0;r<12;r++)ring(170,165,120-r*10,85-r*7,'#8e97a4',16);
+    for(let r=0;r<5;r++)ring(80,110,48-r*9,52-r*9,'#8e97a4',16);
+    S.push({c:'#8e97a4',w:22,pts:[[ox+50,oy+140],[ox+35,oy+190],[ox+40,oy+230],[ox+60,oy+245]]});
+    [[110,230],[150,235],[200,235],[240,230]].forEach(([x,y])=>S.push({c:'#8e97a4',w:26,pts:[[ox+x,oy+y],[ox+x,oy+y+40]]}));
+    S.push({c:'#3a2f6b',w:8,pts:[[ox+70,oy+100],[ox+71,oy+101]]});
+    ring(105,105,28,34,'#c9a3b5',8);
+  }else{
+    ring(120,120,92,92,'#3b3f4a',30);ring(120,120,60,60,'#3b3f4a',22);ring(120,120,30,30,'#c9d1db',20);
+  }
+  return S;
+}
+
+/* ===== 그린 그림 → 스프라이트·수치 ===== */
+function makeSprite(kind){
+  const b=STORY.slots[kind].box,c=document.createElement('canvas');c.width=b[2];c.height=b[3];const g=c.getContext('2d');
+  strokes[kind].forEach(s=>strokePath(g,s,-b[0],-b[1]));
+  const d=g.getImageData(0,0,b[2],b[3]).data;let n=0,minx=1e9,miny=1e9,maxx=-1,maxy=-1;
+  for(let y=0;y<b[3];y+=2)for(let x=0;x<b[2];x+=2)if(d[(y*b[2]+x)*4+3]>40){n++;minx=Math.min(minx,x);maxx=Math.max(maxx,x);miny=Math.min(miny,y);maxy=Math.max(maxy,y)}
+  const cover=n*4/(b[2]*b[3]);
+  // 선으로 감싼 안쪽도 몸으로 침: 칸 테두리에서 빈칸을 채워 나가고, 닿지 못한 곳 = 그림(선 + 안쪽)
+  const W=b[2]>>2,H=b[3]>>2,ink=new Uint8Array(W*H),out=new Uint8Array(W*H),q=[];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)ink[y*W+x]=d[((y*4)*b[2]+x*4)*4+3]>40?1:0;
+  for(let x=0;x<W;x++){q.push(x,(H-1)*W+x)}for(let y=0;y<H;y++){q.push(y*W,y*W+W-1)}
+  while(q.length){const i=q.pop();if(out[i]||ink[i])continue;out[i]=1;const x=i%W,y=(i/W)|0;if(x>0)q.push(i-1);if(x<W-1)q.push(i+1);if(y>0)q.push(i-W);if(y<H-1)q.push(i+W)}
+  let body=0;for(let i=0;i<W*H;i++)if(!out[i])body++;const area=body/(W*H);
+  return {c,cover,area,bb:n?[minx,miny,maxx-minx+2,maxy-miny+2]:[0,0,b[2],b[3]]};
+}
+function roundness(){ // 각도 16칸마다 중심에서 가장 먼 점 → (가장 가까운 칸 / 가장 먼 칸). 동그라미≈1, 네모≈0.7
+  const pts=strokes.wheel.flatMap(s=>s.pts);if(pts.length<5)return 0;
+  const m=pts.reduce((a,p)=>[a[0]+p[0],a[1]+p[1]],[0,0]).map(v=>v/pts.length),bins=new Array(16).fill(0);
+  pts.forEach(p=>{const a=Math.atan2(p[1]-m[1],p[0]-m[0]),i=Math.floor((a+Math.PI)/(2*Math.PI)*16)%16;bins[i]=Math.max(bins[i],Math.hypot(p[0]-m[0],p[1]-m[1]))});
+  const f=bins.filter(v=>v>0);if(f.length<12)return 0;
+  return Math.max(0,Math.min(1,(Math.min(...f)/Math.max(...f)-0.7)/0.25));
+}
+function dots(v){const n=Math.max(1,Math.min(5,Math.round(v*5)));return '●'.repeat(n)+'○'.repeat(5-n)}
+
+/* ===== 장면 그리기 ===== */
+function bg(){cx.clearRect(0,0,960,540);
+  cx.fillStyle='#fff';[[120,70,40],[160,60,32],[700,90,38],[740,80,30]].forEach(([x,y,r])=>{cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()});
+  cx.fillStyle='#ffd23f';cx.beginPath();cx.arc(860,70,34,0,7);cx.fill();
+  cx.fillStyle='#8ccf6a';cx.fillRect(0,400,960,30);}
+function slotBox(kind){const b=STORY.slots[kind].box;cx.save();cx.fillStyle='#ffffffcc';cx.strokeStyle='#9c8fd6';cx.lineWidth=3;cx.setLineDash([12,10]);
+  if(kind==='wheel'){cx.beginPath();cx.arc(b[0]+b[2]/2,b[1]+b[3]/2,b[2]/2-6,0,7);cx.fill();cx.stroke()}else{cx.beginPath();cx.roundRect(b[0],b[1],b[2],b[3],24);cx.fill();cx.stroke()}
+  cx.setLineDash([]);cx.fillStyle='#9c8fd6';cx.font='18px sans-serif';cx.fillText(STORY.slots[kind].label+' 그리는 칸',kind==='wheel'?b[0]+b[2]/2-70:b[0]+12,kind==='wheel'?b[1]-8:b[1]+26);cx.restore();
+  strokes[kind].forEach(s=>strokePath(cx,s));}
+function drawScene(){bg();if(mode)slotBox(mode);else if(!anim)drawCarScene(0)}
+
+/* 자동차·코끼리 (애니메이션 공통) */
+function drawCar(x,y,st){ // st: {squash, burst, wheelRot, bump}
+  const wy=y+58,wr=st.burst?{rx:30,ry:12}:{rx:28,ry:28*(1-st.squash*.35)};
+  cx.save();cx.translate(x,y+(st.burst?14:st.squash*8)+st.bump);
+  cx.fillStyle='#e8344e';cx.beginPath();cx.roundRect(-150,-10,300,60,18);cx.fill();
+  cx.fillStyle='#ff6b7f';cx.beginPath();cx.roundRect(-150,-10,300,16,[18,18,0,0]);cx.fill();
+  cx.fillStyle='#ffd23f';cx.beginPath();cx.arc(142,20,9,0,7);cx.fill();cx.restore();
+  [-95,95].forEach(dx=>{cx.save();cx.translate(x+dx,wy+(st.burst?6:st.squash*4)+st.bump);
+    if(wheelSprite&&!st.burst){cx.rotate(st.wheelRot);const s=wheelSprite,k=64/Math.max(s.bb[2],s.bb[3]);cx.drawImage(s.c,s.bb[0],s.bb[1],s.bb[2],s.bb[3],-s.bb[2]*k/2,-s.bb[3]*k/2,s.bb[2]*k,s.bb[3]*k)}
+    else{cx.fillStyle='#3b3f4a';cx.beginPath();cx.ellipse(0,0,wr.rx,wr.ry,0,0,7);cx.fill();
+      if(!st.burst){cx.rotate(st.wheelRot);cx.fillStyle='#c9d1db';cx.beginPath();cx.arc(0,0,11,0,7);cx.fill();cx.fillStyle='#8e97a4';cx.fillRect(-2,-11,4,22)}}
+    cx.restore()});
+}
+let wheelSprite=null;
+function drawElephant(x,y,sq){const s=sprite.elephant;if(!s)return;const k=Math.min(1,250/Math.max(s.bb[2],s.bb[3]))*(0.45+stats.size*0.45);
+  const w=s.bb[2]*k,h=s.bb[3]*k;cx.save();cx.translate(x,y);cx.scale(1+sq*.12,1-sq*.12);cx.drawImage(s.c,s.bb[0],s.bb[1],s.bb[2],s.bb[3],-w/2,-h,w,h);cx.restore();return h}
+function drawCarScene(t){bg();drawCar(480,330,{squash:0,burst:false,wheelRot:0,bump:0})}
+
+/* ===== 애니메이션: 결과는 규칙이 정함 ===== */
+function play(){
+  const heavy=stats.mass, strong=stats.strength, round=stats.round;
+  const result= heavy>strong ? 'burst' : (round<0.55 ? 'bumpy' : 'zoom');
+  let t0=performance.now(), ey=-60, vy=0, landed=false, carX=480, rot=0, sq=0, parts=[], said={};
+  const say=(k,txt)=>{if(said[k])return;said[k]=1;$('say').textContent=txt};
+  cancelAnimationFrame(anim);
+  const step=now=>{const t=(now-t0)/1000;bg();
+    // 1) 코끼리가 떨어져 올라탐
+    if(!landed){vy+=1400*(1/60);ey+=vy/60;if(ey>=322){ey=322;landed=true;sq=Math.min(1,heavy/Math.max(strong,.01));
+      if(result==='burst'){for(let i=0;i<26;i++)parts.push({x:carX+(i%2?95:-95),y:388,vx:(Math.random()-.5)*9,vy:-Math.random()*9,l:1})}}}
+    else sq*=0.94;
+    const burst=landed&&result==='burst';
+    // 2) 출발
+    let bump=0;
+    if(landed&&t>1.6&&!burst){const sp=result==='zoom'?6:3.2;carX+=sp;rot+=sp/28;if(result==='bumpy')bump=Math.abs(Math.sin(rot*2))*-14}
+    if(landed&&burst){bump=Math.sin(t*30)*Math.max(0,1.5-(t-1))*3}
+    drawCar(carX,330,{squash:landed?Math.min(1,heavy/Math.max(strong,.01))*.6:0,burst,wheelRot:rot,bump});
+    drawElephant(carX,ey+(burst?14:0)+bump,sq);
+    // 효과
+    parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.4;p.l-=.02;if(p.l>0){cx.fillStyle=`rgba(255,200,61,${p.l})`;cx.beginPath();cx.arc(p.x,p.y,6,0,7);cx.fill()}});
+    if(burst&&t<2.2){cx.save();cx.font='bold 64px sans-serif';cx.fillStyle='#e8344e';cx.strokeStyle='#fff';cx.lineWidth=8;cx.strokeText('펑!',carX-180,300);cx.fillText('펑!',carX-180,300);cx.restore()}
+    if(result==='bumpy'&&landed&&t>1.6){cx.font='bold 34px sans-serif';cx.fillStyle='#3a2f6b';cx.fillText('덜컹! 덜컹!',carX-90,230+Math.sin(t*12)*6)}
+    if(result==='zoom'&&landed&&t>1.6){cx.strokeStyle='#ffffffcc';cx.lineWidth=5;for(let i=0;i<4;i++){cx.beginPath();cx.moveTo(carX-180-i*30,300+i*22);cx.lineTo(carX-240-i*30,300+i*22);cx.stroke()}}
+    if(landed&&t>0.8)say('land',burst?'코끼리가 앉자마자… 펑! 바퀴가 터졌어요!':'코끼리가 앉았어요. 자동차가 꾹 눌렸지만 버텼어요!');
+    if(landed&&t>2.4&&result==='bumpy')say('go','바퀴가 동그랗지 않아서 덜컹덜컹! 그래도 출발!');
+    if(landed&&t>2.4&&result==='zoom')say('go','동그란 바퀴가 데굴데굴, 씽씽 달려요!');
+    if(t<4.4&&!(result!=='burst'&&carX>1200))anim=requestAnimationFrame(step);else finish(result);
+  };anim=requestAnimationFrame(step);
+}
+
+/* ===== 결과·예측 확인·결말 도감 ===== */
+const ENDS={burst:['💥','펑! 바퀴가 터졌어요','코끼리가 바퀴보다 무거웠어요'],bumpy:['🎢','덜컹덜컹 여행','네모 바퀴는 굴러갈 때 들썩여요'],zoom:['🚗','씽씽 신나는 여행','둥글고 튼튼한 바퀴가 이겼어요']};
+function finish(r){anim=null;endings.add(r);
+  const said=r==='burst'?'💥':'🚗';const match=guess&&((guess==='💥'&&r==='burst')||(guess==='🚗'&&r!=='burst'));
+  const nd=v=>Math.max(1,Math.min(5,Math.round(v*5)));let dm=nd(stats.mass),ds=nd(stats.strength);
+  if(r==='burst'&&dm<=ds){dm=Math.min(5,ds+1);ds=dm-1}if(r!=='burst'&&ds<dm)ds=dm; // 점 개수가 결과와 어긋나 보이지 않게
+  const D=n=>'●'.repeat(n)+'○'.repeat(5-n);stats.dm=dm;stats.ds=ds;
+  const why=r==='burst'?`코끼리 무게 ${D(dm)} 가 바퀴 튼튼함 ${D(ds)} 보다 컸어요.`:`바퀴 튼튼함 ${D(ds)} 이 코끼리 무게 ${D(dm)} 를 버텼어요.`;
+  showGauge();
+  $('say').textContent=(guess?(match?'생각과 같았어! ':'생각과 달랐네! '):'')+why;
+  setAct(page===2?[['바퀴 다시 그리기',()=>go(3),'y'],['결말 도감',showStamps,'w']]:[['또 그려 보기',()=>go(3),'y'],['결말 도감',showStamps,'w']]);
+}
+function showStamps(){mode=null;$('tools').style.display='none';$('gauge').style.display='none';bg();
+  $('stamps').innerHTML=Object.entries(ENDS).map(([k,[e,t,s]])=>`<div class="stamp${endings.has(k)?' got':''}"><b>${e}</b>${endings.has(k)?t:'???'}<small>${endings.has(k)?s:'다르게 그리면 만날 수 있어요'}</small></div>`).join('');
+  $('stamps').style.display='flex';$('pg').textContent='도감';
+  $('say').textContent=`결말 ${endings.size} / 3 을 만났어요. 그림을 바꾸면 이야기가 달라져요!`;
+  setAct([['코끼리 다시 그리기',()=>{strokes.elephant=[];resetWheel();go(0)},'y'],['바퀴 다시 그리기',()=>go(3),'w']]);}
+
+/* ===== 페이지 진행 ===== */
+function setAct(list){list=list.filter(x=>x[0]!=='🔊'||hasKo);$('act').innerHTML='';$('act').style.display='flex';$('act').style.gap='10px';
+  list.forEach(([t,f,c])=>{const b=document.createElement('button');b.className='btn '+(c||'');b.textContent=t;b.onclick=f;$('act').appendChild(b)})}
+let hasKo=false;function checkVoice(){try{hasKo=speechSynthesis.getVoices().some(v=>/^ko/i.test(v.lang))}catch(e){hasKo=false}}
+try{checkVoice();speechSynthesis.onvoiceschanged=checkVoice}catch(e){}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function go(i){page=i;const P=STORY.pages[i];cancelAnimationFrame(anim);anim=null;
+  $('stamps').style.display='none';$('choice').style.display='none';$('pg').textContent=(i+1)+' / '+STORY.pages.length;$('say').textContent=P.say;
+  mode=P.draw||null;$('tools').style.display=mode?'flex':'none';$('gauge').style.display='none';
+  if(mode){buildTools();$('bPreset').textContent=mode==='elephant'?'🐘 코끼리 도장':'🛞 바퀴 도장';drawScene();
+    setAct([['🔊',()=>speak(P.say),'w'],['다 그렸어요',()=>done(mode),'']]);return}
+  if(P.predict){drawCarScene();const ch=$('choice');ch.innerHTML=P.predict.map(p=>{const [e,...t]=p.split(' ');return `<button class="card" data-e="${e}"><b>${e}</b>${t.join(' ')}</button>`}).join('');ch.style.display='flex';
+    ch.onclick=e=>{const c=e.target.closest('.card');if(!c)return;guess=c.dataset.e;go(2)};setAct([['🔊',()=>speak(P.say),'w']]);return}
+  if(P.play){setAct([]);play()}
+}
+function done(kind){if(!strokes[kind].length){$('say').textContent='한 번만 그어 봐! 어려우면 도장을 눌러도 돼요.';return}
+  sprite[kind]=makeSprite(kind);
+  if(kind==='elephant'){const s=sprite.elephant,b=STORY.slots.elephant.box;stats.size=Math.min(1,Math.max(s.bb[2]/b[2],s.bb[3]/b[3]));
+    stats.mass=Math.min(1,s.area*1.15+.1);resetWheel();go(1)}
+  else{wheelSprite=sprite.wheel;const aw=strokes.wheel.reduce((a,x)=>a+x.w,0)/strokes.wheel.length;stats.strength=Math.min(1,aw/16*.5+sprite.wheel.cover*1.6);stats.round=roundness();go(4)}}
+window._stats=()=>stats;
+function resetWheel(){strokes.wheel=[];sprite.wheel=null;wheelSprite=null;stats.strength=STORY.defaults.wheelStrength;stats.round=1;stats.dm=stats.ds=0}
+function showGauge(){$('gauge').style.display='block';const D=n=>'●'.repeat(n)+'○'.repeat(5-n);$('gauge').innerHTML=`코끼리 무게 ${stats.dm?D(stats.dm):dots(stats.mass)}<br>바퀴 튼튼함 ${stats.ds?D(stats.ds):dots(stats.strength)}`}
+
+/* 표지 */
+function cover(){bg();drawCar(480,330,{squash:0,burst:false,wheelRot:0,bump:0});
+  cx.save();cx.font='bold 46px sans-serif';cx.fillStyle='#3a2f6b';cx.textAlign='center';cx.fillText('코끼리의 자동차 여행',480,150);cx.font='20px sans-serif';cx.fillStyle='#6b6488';cx.fillText('내가 그린 그림으로 이야기가 달라져요',480,190);cx.restore();
+  $('pg').textContent='표지';$('say').textContent='이야기 섬 · 그림을 그리면 내 그림이 주인공이 돼요.';setAct([['펼치기',()=>go(0),'y']])}
+cover();
+</script>
+</body></html>

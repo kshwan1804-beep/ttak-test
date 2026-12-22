@@ -6,7 +6,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-#app{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app{position:fixed;inset:0;padding:0px 0px 0px 0px}
 button{font:inherit;color:inherit;border:0;border-radius:12px;padding:10px 16px;background:#fff;box-shadow:0 1px 0 var(--line),0 0 0 1.5px var(--line) inset;cursor:pointer;font-weight:600}
 button:active{transform:translateY(1px)}
 button:focus-visible{outline:3px solid #FFC23D;outline-offset:2px}
@@ -25,7 +25,7 @@ button:disabled{opacity:.4}
 .muted{color:var(--muted)} .small{font-size:14px;line-height:1.5}
 
 /* SCR-01 */
-.corner{position:absolute;top:calc(10px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));font-size:14px;padding:8px 12px;color:var(--muted)}
+.corner{position:absolute;top:calc(10px + 0px);right:calc(12px + 0px);font-size:14px;padding:8px 12px;color:var(--muted)}
 .home{margin:auto;text-align:center}
 .logo{display:flex;align-items:center;justify-content:center;gap:16px}
 .logo h1{font-size:52px;margin:0;letter-spacing:-1px}
@@ -74,7 +74,7 @@ canvas{border-radius:14px;box-shadow:0 0 0 1.5px var(--line);touch-action:none;d
 .center-card h2{font-size:34px;margin:4px 0 8px}
 .center-card p{font-size:18px;line-height:1.5}
 .stamp{font-size:54px;color:#F2B600}
-.preview{height:min(42vh,300px);display:flex;align-items:center;justify-content:center}
+.preview{height:227px;display:flex;align-items:center;justify-content:center}
 
 /* SCR-06 */
 .share{flex:1;display:flex;gap:20px;padding:10px 24px;align-items:flex-start;overflow:auto}
@@ -104,7 +104,7 @@ canvas{border-radius:14px;box-shadow:0 0 0 1.5px var(--line);touch-action:none;d
 /* SCR-07 */
 .modal{position:fixed;inset:0;background:rgba(20,28,40,.45);display:none;align-items:center;justify-content:center;z-index:20}
 .modal.on{display:flex}
-.gate{background:#fff;border-radius:22px;padding:20px 24px;text-align:center;width:min(420px,92vw)}
+.gate{background:#fff;border-radius:22px;padding:20px 24px;text-align:center;width:420px}
 .gate h3{margin:0}
 .gate .q{font-size:24px;font-weight:700;margin:10px 0}
 .gate .ans{font-size:28px;min-height:40px;letter-spacing:2px;border-bottom:2px solid var(--line);margin:0 40px 10px}
@@ -178,19 +178,20 @@ label.soon{opacity:.55}
 .matrow .trait{width:100%;font-style:normal;font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
 #rollMats .tool{display:flex;flex-direction:column;align-items:center;line-height:1.2}
 #rollMats .tool small{font-size:11px;font-weight:500;opacity:.75;margin-top:2px;white-space:normal}
-.corner.left{right:auto;left:calc(12px + env(safe-area-inset-left))}
+.corner.left{right:auto;left:calc(12px + 0px)}
 
 /* =====================================================================
    v0.5.0 디자인 — 지후님 GPT 디자인 시안 반영 (2026-12-15)
    - 글꼴 Jua, 하늘 그라데이션 + 구름, 보라(#6c4ee0)·노랑(#ffc928)·초록(#3fbf4f) 버튼
    - 크림색 판(#fff8ea), 흰 도구판 + 노란 개수 배지, 둥근 초록 실행 단추, 별 친구 말풍선, 실패 고양이, 성공 트로피
-   - 화면 전체 확대: 960×540 기준 논리 화면(--lw×--lh)을 --s 배율로 확대 (main.js fitApp)
+   - 화면 전체 확대: 960×540 고정 판을 --s 배율로 확대 (main.js fitApp)
    ===================================================================== */
 :root{--p:#6c4ee0;--p2:#8b6ff0;--y:#ffc928;--g:#3fbf4f;--ink:#3a2f6b;--muted:#6b6585;--line:#e6e1fb;--bg:#e3f4ff;
   font-family:Jua,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
-html,body{background:linear-gradient(#7cc4ff,#d9efff 60%,#bfe7a8)}
-#app{inset:auto;left:0;top:0;width:var(--lw,100vw);height:var(--lh,100vh);transform:scale(var(--s,1));transform-origin:0 0;
-  background:linear-gradient(#86c9ff,#e3f4ff 70%,#c8eeb0);overflow:hidden}
+html{background:linear-gradient(#86c9ff var(--by,0px),#e3f4ff calc(var(--by,0px) + var(--sh,100vh)*.7),#c8eeb0 calc(var(--by,0px) + var(--sh,100vh))) no-repeat #c8eeb0}
+body{background:none}
+/* v0.6.22 화면 고정: 판은 언제나 960×540, 기기마다 배율(--s)과 자리(--ox·--oy)만 다름(main.js fitApp) */
+#app{inset:auto;left:0;top:0;width:960px;height:540px;transform:translate(var(--ox,0px),var(--oy,0px)) scale(var(--s,1));transform-origin:0 0;background:none;overflow:visible}
 .sky-deco{position:absolute;inset:0;pointer-events:none}
 .cloud{position:absolute;background:#fff;border-radius:50px;opacity:.8}
 .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
@@ -365,7 +366,7 @@ canvas{border-radius:14px;box-shadow:0 0 0 7px #fff,0 0 0 10px #cfe3ff,0 9px 0 7
 .fb-row>span small{display:block;font-size:11px;color:#8a83b0}
 .fb .chips.multi button{font-size:13px;padding:5px 9px}
 .fb input#fbJobTxt{width:100%;margin:2px 0 6px;border-radius:12px;border:1.5px solid var(--line);padding:7px 8px;font:14px "Noto Sans KR",sans-serif;user-select:text;-webkit-user-select:text}
-.fb{max-height:calc(var(--lh,540px) - 20px);overflow:auto}
+.fb{max-height:calc(540px - 20px);overflow:auto}
 
 /* v0.6.2 지후님 시안 2차: 실험실 버튼 */
 .pillbtn.sky{background:#dff1ff;color:#2d5d8f;text-decoration:none}
@@ -448,7 +449,7 @@ h1,h2,h3,b,.fail-head,.poe-q,.title,.tut b{text-wrap:balance}
 .islcard small,.island span,.pz .n,.tut-steps small,#SCR-03 .say,.matrow .trait,.hero-side .infobtn,.bubble{font-size:15px}
 .islcard small{line-height:1.3}
 /* SCR-04 성공 창: 화면 높이 안에 들어가게, 큰 단추 2개 + 작은 아이콘 단추 */
-#SCR-04 .center-card.win{max-height:calc(var(--lh,540px) - 24px);overflow:auto;display:flex;flex-direction:column;align-items:center}
+#SCR-04 .center-card.win{max-height:calc(540px - 24px);overflow:auto;display:flex;flex-direction:column;align-items:center}
 #SCR-04 .trophy{max-height:30%;width:auto;flex:0 1 auto;min-height:80px;object-fit:contain}
 #SCR-04 p{margin:4px 0}
 #SCR-04 .win-main .big{font-size:21px;padding:14px 26px}
@@ -475,7 +476,7 @@ h1,h2,h3,b,.fail-head,.poe-q,.title,.tut b{text-wrap:balance}
 .hero-side .adult-row{display:flex;gap:6px;flex:none}
 .hero-side .pillbtn.mini{flex:1;font-size:13px;padding:7px 8px;border-radius:14px;min-width:0;white-space:nowrap;justify-content:center;box-shadow:0 2px 0 rgba(80,60,160,.15);background:rgba(255,255,255,.85)}
 .hero-side .pillbtn.mini b{font-size:11px}
-.verchip{position:absolute;right:calc(10px + env(safe-area-inset-right));bottom:4px;font-size:10px;color:var(--muted);opacity:.7;z-index:5;pointer-events:none}
+.verchip{position:absolute;right:calc(10px + 0px);bottom:4px;font-size:10px;color:var(--muted);opacity:.7;z-index:5;pointer-events:none}
 /* 처음 안내: 어른 설명은 접어 둠 */
 .tut-adult{margin:4px auto 8px;text-align:center}
 .tut-adult summary{font-size:13px;color:var(--muted);cursor:pointer}
@@ -488,7 +489,7 @@ h1,h2,h3,b,.fail-head,.poe-q,.title,.tut b{text-wrap:balance}
 .title-wrap{position:relative;flex:1;display:flex;align-items:center;justify-content:center;container-type:size;padding:10px}
 .title-wrap .hero-art{position:relative;height:min(100cqh, calc(100cqw / 1.4113));width:auto;aspect-ratio:748/530;max-width:none;border-radius:26px;overflow:hidden;box-shadow:0 10px 0 rgba(80,60,160,.18),0 0 0 5px #fff}
 .title-wrap .hero-art::after{display:none}
-#SCR-01 .corner.left{left:calc(12px + env(safe-area-inset-left));z-index:3;font-size:13px}
+#SCR-01 .corner.left{left:calc(12px + 0px);z-index:3;font-size:13px}
 /* 놀이 고르기 */
 #SCR-01-1 .bar-gap{width:96px}
 .menu-grid{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:8px 18px;align-content:center}
@@ -544,7 +545,7 @@ h1,h2,h3,b,.fail-head,.poe-q,.title,.tut b{text-wrap:balance}
 /* SCR-12 누가 놀까? */
 #SCR-12{align-items:center;justify-content:center;gap:26px;background:linear-gradient(#86c9ff,#e3f4ff 70%,#c8eeb0)}
 .roundbtn{width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 3px 0 rgba(80,60,160,.2);font-size:26px;color:#6c4ee0;flex:none;display:flex;align-items:center;justify-content:center;padding:0}
-.whoback{position:absolute;left:calc(24px + env(safe-area-inset-left));top:24px}
+.whoback{position:absolute;left:calc(24px + 0px);top:24px}
 .who-title{margin:0;font-size:40px;font-weight:400;color:#fff;-webkit-text-stroke:2px #6c4ee0;paint-order:stroke fill;text-shadow:0 4px 0 rgba(60,40,140,.3)}
 .who-row{display:flex;justify-content:center;gap:24px;flex-wrap:nowrap;max-width:100%;padding:0 20px}
 .who{width:150px;height:200px;border-radius:30px;background:#fff;box-shadow:0 7px 0 rgba(108,78,224,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:transform .15s;flex:0 1 150px}
@@ -555,7 +556,7 @@ h1,h2,h3,b,.fail-head,.poe-q,.title,.tut b{text-wrap:balance}
 .who-note{margin:0;font-family:"Noto Sans KR",sans-serif;font-size:15px;color:#4b5573}
 
 /* SCR-01-1 홈(지후 측 제안 SCR-11) */
-#SCR-01-1{padding:18px calc(24px + env(safe-area-inset-right)) 20px calc(24px + env(safe-area-inset-left));gap:16px}
+#SCR-01-1{padding:18px calc(24px + 0px) 20px calc(24px + 0px);gap:16px}
 .htop{display:flex;align-items:center;gap:12px;height:56px;flex:none}
 .me{display:flex;align-items:center;gap:10px;background:#fff;border-radius:30px;padding:5px 18px 5px 6px;box-shadow:0 3px 0 rgba(80,60,160,.18);font-size:22px;color:var(--ink)}
 .me .f{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px}
@@ -615,7 +616,7 @@ h1,h2,h3,b,.fail-head,.poe-q,.title,.tut b{text-wrap:balance}
 .fb-pair .fb-row{margin:4px 0}
 
 /* v0.6.13 성공 창 정리(성환 의견: 단추 겹침, 꽉 찬 화면) — 글 묶음과 단추 묶음을 나누고 간격을 8·14·16으로 통일 */
-#SCR-04 .center-card.win{display:flex;flex-direction:column;align-items:stretch;padding:0 0 18px;width:min(680px,92%);max-height:calc(var(--lh,540px) - 28px);overflow-x:hidden;overflow-y:auto}
+#SCR-04 .center-card.win{display:flex;flex-direction:column;align-items:stretch;padding:0 0 18px;width:min(680px,92%);max-height:calc(540px - 28px);overflow-x:hidden;overflow-y:auto}
 #SCR-04 .center-card.win>*{flex:none}
 #SCR-04 .trophy-band{height:96px;margin:0}
 #SCR-04 .win-body{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 32px 0}
@@ -639,7 +640,7 @@ h1,h2,h3,b,.fail-head,.poe-q,.title,.tut b{text-wrap:balance}
    대상: 의견 창, 보호자 메뉴·설치 안내, 실험 예측·결과 창, 시소 셈 놀이 창, 보호자 확인 창, 보내기 화면 */
 
 /* 의견 창: 머리·글 묶음(넘치면 이 칸만 스크롤)·단추 묶음(늘 보임) */
-.fb.gate{display:flex;flex-direction:column;width:min(920px,96%);max-height:calc(var(--lh,540px) - 20px);overflow:hidden;padding:16px 24px 14px;gap:0}
+.fb.gate{display:flex;flex-direction:column;width:min(920px,96%);max-height:calc(540px - 20px);overflow:hidden;padding:16px 24px 14px;gap:0}
 .fb-head{flex:none;display:flex;align-items:baseline;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
 .fb-head p{margin:0}
 .fb-body{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px 2px 4px}
@@ -715,7 +716,7 @@ h1,h2,h3,b,.fail-head,.poe-q,.title,.tut b{text-wrap:balance}
 .about-sim p{margin:6px 0 0}
 .adult .card>button{align-self:flex-start;margin-top:8px}
 /* 이 놀이는?: 예전부터 화면 아래로 넘치던 것 정리 — 글은 창 안에서 스크롤, 단추 줄은 아래 고정 */
-.about.gate{max-height:calc(var(--lh,540px) - 20px);overflow-y:auto;padding-bottom:0}
+.about.gate{max-height:calc(540px - 20px);overflow-y:auto;padding-bottom:0}
 .about .row{position:sticky;bottom:0;background:#fff8ea;margin:16px -24px 0;padding:10px 24px 14px;gap:14px}
 /* ===== v0.6.15 (12/17 성환 의견) 섬 카드 별·설명 줄 맞춤, 공 고르기 그림 ===== */
 /* 별: 그림(SVG)이라 개수가 많아도 카드 너비 안에서 줄어든다. 별 줄 높이를 모든 카드가 같게 */
@@ -861,7 +862,7 @@ img.mi{display:block;width:32px;height:32px;background:none!important;border:0!i
 #SCR-03.sandbox .pgrid #btnUndo{background-image:url(assets/ui/tools/undo.svg)}
 #SCR-03.sandbox .pgrid #btnClear{background-image:url(assets/ui/tools/clear.svg)}
 
-/* v0.6.21 의견 창 두 단계(지후 측 시안): 1단계 누르기만, 2단계 선택 */
+/* v0.6.21 의견 창 두 단계(지후 측 시안): v2(12/22): 1단계 재미·또 할래요만, 2단계 선택 */
 .fb.gate{position:relative}
 .fb-head{padding-right:52px;justify-content:flex-start;align-items:center}
 .fb-head h3{margin:0}
@@ -874,7 +875,21 @@ img.mi{display:block;width:32px;height:32px;background:none!important;border:0!i
 .fb .fb-body .chips button,.fb .chips.multi button{min-height:40px;font-size:16px;padding:5px 12px}
 .fb .chips .ex{display:none}.fb .chips.all .ex{display:inline-block}.fb .chips.all .fbmore{display:none}
 .fb .chips .fbmore{background:transparent;color:var(--p);box-shadow:none}
-.fb-who1{background:#fff1c9;border-radius:12px;padding:6px 12px}
-.fb-who1[hidden]{display:none}
-.fb-body .fb-who1>.chips{flex:none}
+.fb1{align-items:center}
+.fbq{margin:0;font-size:22px;color:var(--ink)}
+.fb .fb-body .chips.xl,.fb .fb-body .chips.wide{justify-content:center;margin-bottom:8px;gap:12px}
+.fb .fb-body .chips.xl button{width:64px;height:64px;padding:0;border-radius:32px;font-size:34px}
+.fb .fb-body .chips.wide button{min-width:120px;height:56px;border-radius:28px;font-size:20px}
 .fb #fbInfo{flex:1;min-width:0}
+
+/* v0.6.21 깨진 링크 안내(지후 측 12/22): 별 친구 그림, 원인 번호는 어른용이라 맨 아래 작은 회색 글씨 */
+.errpic{width:104px;height:98px;margin:0 auto 4px;background:url(assets/ui/mascot.jpg) center/cover;border-radius:50%}
+.errcode{margin:12px 0 0;font-size:12px;color:#a39bb8}
+
+/* ===== v0.6.22 화면 고정: 판 밖 가장자리까지 이어지는 것들 ===== */
+.safe-probe{position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.modal{box-shadow:0 0 0 3000px rgba(20,28,40,.45)}
+.rotate{inset:-3000px}
+#SCR-01::before{display:none}
+@media print{#app{transform:none}}
+#SCR-03 .prow{grid-template-columns:minmax(0,1fr) minmax(0,1.32fr)}#SCR-03 .prow .tool{letter-spacing:-.7px;padding:6px 0}

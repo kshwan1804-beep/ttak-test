@@ -322,8 +322,8 @@
 
   <!-- SCR-09-1 링크 오류 -->
   <section class="scr" id="SCR-09-1">
-    <div class="center-card"><h2>문제를 열 수 없어요</h2><p id="errText"></p><p class="muted small" id="errCode"></p>
-      <div class="row"><button class="big" data-nav="home">처음으로</button></div></div>
+    <div class="center-card"><div class="errpic" role="img" aria-label="별 친구"></div><h2>문제를 열 수 없어요</h2><p id="errText"></p>
+      <div class="row"><button class="big" data-nav="home">처음으로</button></div><p class="errcode" id="errCode"></p></div>
   </section>
 
   <!-- v0.6 이 놀이는?(의도·길러지는 힘·하는 방법) — 강사님: "창의력을 어떤 걸 길러 주는지, 의도" -->
@@ -347,27 +347,22 @@
 
   <!-- v0.6 의견 보내기(댓글 창) -->
   <div class="modal" id="fbModal"><div class="gate fb" id="fbBox">
-    <!-- v0.6.21 두 단계(지후 측 시안 12/21): 1단계는 누르기만(재미·또 할래요·막힌 곳·아이 모습), 2단계는 더 알려 주기(선택). 보내는 분·해 본 사람·나이는 기기에 기억 -->
+    <!-- v0.6.21 두 단계(지후 측 시안 v2 12/22, 강사님 "의견 창이 복잡하다"): 1단계는 재미·또 할래요만, 나머지는 "더 적기". 보내는 분·나이는 기기에 기억 -->
     <div class="fb-head"><h3>💬 어땠나요?</h3><p class="small muted fb-ctx" id="fbCtx"></p><button class="fbx" id="fbClose" aria-label="닫기">✕</button></div>
     <div class="fb-body fb1">
-      <div class="fb-row fb-who1" id="fbWho1Row"><span>보내는 분</span><div class="chips" id="fbJob1"><button data-v="학부모">학부모</button><button data-v="유아·아동 교육·보육">유아·보육 교사</button><button data-v="관련 없는 일">그 밖</button></div><small class="muted">처음 한 번만 물어요</small></div>
-      <div class="fb-quad">
-        <div class="fb-row"><span>재미</span><div class="chips" id="fbFun"><button data-v="1">😞</button><button data-v="2">🙁</button><button data-v="3">😐</button><button data-v="4">🙂</button><button data-v="5">😆</button></div></div>
-        <div class="fb-row"><span>또 할래요?</span><div class="chips" id="fbAgain"><button data-v="예">예</button><button data-v="글쎄요">글쎄요</button><button data-v="아니요">아니요</button></div></div>
-      </div>
-      <div class="fb-row"><span>막힌 곳</span><div class="chips multi" id="fbStuck"><button data-v="뭘 할지 몰랐어요">뭘 할지 몰랐어요</button><button data-v="선 긋기가 힘들어요">선 긋기가 힘들어요</button><button data-v="너무 어려워요">너무 어려워요</button><button data-v="없었어요">없었어요</button><button data-v="너무 쉬워요" class="ex">너무 쉬워요</button><button data-v="글자·버튼이 작아요" class="ex">글자·버튼이 작아요</button><button data-v="화면이 잘려요·멈춰요" class="ex">화면이 잘려요·멈춰요</button><button class="fbmore" type="button">더 보기 ›</button></div></div>
-      <div class="fb-row"><span>아이 모습</span><div class="chips multi" id="fbSaw"><button data-v="스스로 다시 해 봤어요">스스로 다시 해 봤어요</button><button data-v="왜 그런지 말했어요">왜 그런지 말했어요</button><button data-v="도와 달라고 했어요">도와 달라고 했어요</button><button data-v="자랑했어요" class="ex">자랑했어요</button><button data-v="금방 그만뒀어요" class="ex">금방 그만뒀어요</button><button class="fbmore" type="button">더 보기 ›</button></div></div>
+      <p class="fbq">재미있었나요?</p><div class="chips xl" id="fbFun"><button data-v="1" aria-label="재미 1점">😞</button><button data-v="2" aria-label="재미 2점">🙁</button><button data-v="3" aria-label="재미 3점">😐</button><button data-v="4" aria-label="재미 4점">🙂</button><button data-v="5" aria-label="재미 5점">😆</button></div>
+      <p class="fbq">또 할래요?</p><div class="chips wide" id="fbAgain"><button data-v="예">예</button><button data-v="글쎄요">글쎄요</button><button data-v="아니요">아니요</button></div>
     </div>
     <div class="fb-body fb2">
-      <div class="fb-row"><span>보내는 분</span><div class="chips multi" id="fbJob"><button data-v="학부모">학부모</button><button data-v="유아·아동 교육·보육">유아·보육 교사</button><button data-v="IT·AI 전문가">IT·AI</button><button data-v="디자인·콘텐츠">디자인</button><button data-v="학생">학생</button><button data-v="관련 없는 일">그 밖</button></div></div>
+      <div class="fb-row"><span>막힌 곳</span><div class="chips multi" id="fbStuck"><button data-v="없었어요" data-solo>없었어요</button><button data-v="뭘 할지 몰랐어요">뭘 할지 몰랐어요</button><button data-v="선 긋기가 힘들어요">선 긋기가 힘들어요</button><button data-v="너무 어려워요">너무 어려워요</button><button data-v="글자·버튼이 작아요" class="ex">글자·단추가 작아요</button><button data-v="너무 쉬워요" class="ex">너무 쉬워요</button><button data-v="화면이 잘려요·멈춰요" class="ex">화면이 잘려요·멈춰요</button><button class="fbmore" type="button">더 보기 ›</button></div></div>
+      <div class="fb-row"><span>아이 모습</span><div class="chips multi" id="fbSaw"><button data-v="스스로 다시 해 봤어요">스스로 다시 해 봤어요</button><button data-v="왜 그런지 말했어요">왜 그런지 말했어요</button><button data-v="도와 달라고 했어요">도와 달라고 했어요</button><button data-v="자랑했어요" class="ex">자랑했어요</button><button data-v="금방 그만뒀어요" class="ex">금방 그만뒀어요</button><button class="fbmore" type="button">더 보기 ›</button></div></div>
       <div class="fb-quad">
-        <div class="fb-row"><span>해 본 사람</span><div class="chips" id="fbWho"><button data-v="아이">아이</button><button data-v="어른">어른</button><button data-v="함께">함께</button></div></div>
+        <div class="fb-row"><span>보내는 분</span><div class="chips" id="fbJob"><button data-v="학부모">학부모</button><button data-v="유아·아동 교육·보육">유아·보육 교사</button><button data-v="학생">학생</button><button data-v="관련 없는 일">그 밖</button></div></div>
         <div class="fb-row"><span>아이 나이</span><div class="chips" id="fbAge"><button data-v="4세">4</button><button data-v="5세">5</button><button data-v="6세">6</button><button data-v="7세">7</button><button data-v="8세 이상">8+</button></div></div>
       </div>
-      <div class="fb-row"><span>하고 싶은 말</span><small class="muted">이름·연락처는 적지 말아 주세요</small></div>
-      <textarea id="fbGood" rows="2" placeholder="어디서 어떻게 막혔나요? 좋았던 점·바라는 점도 좋아요"></textarea>
+      <textarea id="fbGood" rows="2" placeholder="하고 싶은 말 (이름·연락처는 적지 말아 주세요)"></textarea>
     </div>
-    <div class="fb-actions"><p class="small muted" id="fbInfo"></p><div class="row"><button class="alt" id="fbBack">‹ 앞으로</button><button id="fbSend">보내기</button><button class="alt" id="fbMoreInfo">더 알려 주기 ›</button></div></div></div>
+    <div class="fb-actions"><p class="small muted" id="fbInfo"></p><div class="row"><button class="alt" id="fbBack">‹ 앞으로</button><button id="fbSend">보내기</button><button class="alt" id="fbMoreInfo">더 적기 ›</button></div></div></div>
   </div></div>
 
   <!-- SCR-07 보호자 확인(공통 팝업) -->
