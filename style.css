@@ -985,3 +985,6 @@ img.mi{display:block;width:32px;height:32px;background:none!important;border:0!i
 #SCR-15 .hguide{position:absolute;left:28px;bottom:-190px;margin:0;width:330px;display:block}
 #SCR-15 .hguide p{margin:0;display:inline-block;min-height:0;max-width:330px;font-size:19px;line-height:1.35;padding:10px 16px;word-break:keep-all;box-shadow:0 4px 0 rgba(120,90,60,.2)}
 #SCR-15 .hguide p::before{left:92px;top:auto;bottom:-13px;margin:0;border:9px solid transparent;border-top-color:#fff;border-bottom:0;border-left-width:9px;border-right-width:9px;bottom:-9px}
+
+/* v0.9.1 지후 측 v0.9.0 회신: 할 말이 없으면 말풍선 숨김, 그리기 화면의 구름은 도구 칸을 피함, 쉬는 굵기 단추는 바탕을 비치지 않게 */
+.hguide p:empty{display:none}#app:has(#SCR-16.on) .cloud.c2{display:none}.toolrow #btnWide:disabled{opacity:1;color:#a9a2c4}.toolrow #btnWide:disabled i{opacity:.3}.toolrow{color:var(--tc)}.toolrow button{color:#2b2350}.toolrow svg{width:40px;height:40px;color:var(--tc);overflow:visible}.toolrow button{padding:2px 0}
