@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8CCBFF">
+<meta name="robots" content="noindex">
+<title>뚝딱랜드 소개 — 정답이 하나가 아닌 놀이</title>
+<meta name="description" content="같은 문제도 아이마다 다르게 풀어요. 아이가 문제를 만들면 가족이 풀어요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="뚝딱랜드">
+<meta property="og:title" content="뚝딱랜드 — 정답이 하나가 아닌 놀이">
+<meta property="og:description" content="같은 문제도 아이마다 다르게 풀어요. 아이가 문제를 만들면 가족이 풀어요.">
+<meta property="og:url" content="https://kshwan1804-beep.github.io/ttak-test/intro.html">
+<meta property="og:image" content="https://kshwan1804-beep.github.io/ttak-test/assets/og/intro.jpg?v=070">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="400">
+<meta property="og:image:alt" content="한 문제를 밧줄, 통통 패드, 바람으로 각각 푸는 장면">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#3a2f6b;--soft:#5c5680;--p:#6c4ee0;--y:#ffc928}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/1.65 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#fffaf0;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,.btn,.cap,.ways button,.logo{font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400}
+.in{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(#8ccbff,#e3f4ff 72%,#cdeebd);padding:18px 0 40px}
+.logo{font-size:26px;color:#fff;-webkit-text-stroke:3px var(--p);paint-order:stroke fill;margin:0 0 14px}
+.hero .in>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center}
+h1,h2,.lead,.note{text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,58px);line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+.hero p.lead{margin:0 0 22px;font-size:18px;max-width:30em}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;border-radius:30px;padding:14px 30px;font-size:22px;line-height:1.2}
+.go{background:var(--y);color:var(--ink);box-shadow:0 5px 0 #d99f00}.go:active{transform:translateY(3px);box-shadow:0 2px 0 #d99f00}
+.note{display:block;margin-top:14px;font-size:15px;color:var(--soft)}
+.stage{background:#fff;border-radius:28px;padding:10px;box-shadow:0 8px 0 rgba(80,60,160,.16)}
+.stage canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:20px;background:#f4faff}
+.cap{margin:10px 6px 8px;font-size:21px;text-align:center;min-height:1.65em}
+.ways{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.ways button{border:0;cursor:pointer;background:#f1edff;color:var(--ink);border-radius:16px;padding:8px 2px;font-size:16px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ways button img{width:30px;height:30px}
+.ways button[aria-pressed=true]{background:var(--y)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+section{padding:56px 0 0}
+h2{font-size:clamp(27px,3.6vw,38px);line-height:1.25;margin:0 0 10px}
+section .sub{margin:0 0 24px;max-width:38em;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none;padding:0;margin:0}
+.steps img,.duo img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;display:block;box-shadow:0 0 0 1px rgba(80,60,160,.12)}
+.steps h3{font-size:22px;margin:12px 0 2px}.steps p{margin:0;font-size:16px;color:var(--soft)}
+.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;align-items:center}
+.duo ul{padding:0;margin:0;list-style:none}.duo li{padding:10px 0;border-top:2px dotted #dcd5f7}.duo li:first-child{border:0}
+.duo b{font-weight:700;display:block}
+.safe{background:#e8f8ec;margin-top:60px;padding:44px 0}
+.safe dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 36px;margin:18px 0 0}
+.safe dt{font:400 21px/1.3 Jua,sans-serif;color:#256b34}.safe dd{margin:2px 0 0;font-size:16px;color:#3c5a45}
+.teach ol{margin:0;padding-left:1.3em;max-width:44em}.teach li{padding:5px 0}
+.end{text-align:center;padding:64px 0 24px}
+.end .btn{margin:6px}.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px #cfc6f5}
+footer{font-size:14px;color:var(--soft);text-align:center;padding:12px 20px 40px}
+@media(max-width:820px){.hero .in>div,.duo{grid-template-columns:minmax(0,1fr);gap:24px}.steps{grid-template-columns:minmax(0,1fr);gap:28px}.safe dl{grid-template-columns:1fr}.stage{margin:0 -8px}section{padding-top:44px}.ways button{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in"><p class="logo">뚝딱랜드</p><div>
+  <div><h1>정답이 하나가 아닌 놀이</h1>
+    <p class="lead">공을 친구에게 데려다주세요. 다리를 놓아도 되고, 바람을 불어도 돼요. 같은 문제도 아이마다 다르게 풀어요.</p>
+    <a class="btn go" href="./">바로 해 보기</a>
+    <span class="note">설치나 가입 없이 바로 열려요. 휴대폰은 가로로 돌려 주세요.</span></div>
+  <div class="stage"><canvas id="demo" role="img" aria-label="공이 언덕을 건너 친구에게 가는 놀이 장면"></canvas>
+    <p class="cap" id="demoCap" aria-live="polite"></p><div class="ways" id="wayBtns" aria-label="다른 방법 보기"></div></div>
+</div></div></header>
+<main class="in">
+  <section><h2>아이가 문제를 내고, 가족이 풀어요</h2>
+    <p class="sub">문제를 푸는 데서 끝나지 않아요. 아이가 직접 만든 문제를 링크로 보내면, 멀리 있는 할머니도 풀 수 있어요.</p>
+    <ol class="steps">
+      <li><img src="assets/intro/make.jpg" alt="아이가 공과 친구, 받침을 놓아 문제를 만드는 화면" loading="lazy"><h3>만들기</h3><p>공과 친구를 놓고 사이에 장애물을 두어요.</p></li>
+      <li><img src="assets/intro/verify.jpg" alt="만든 문제를 아이가 직접 풀어 완성한 화면" loading="lazy"><h3>먼저 풀어 보기</h3><p>내가 풀 수 있는 문제만 보낼 수 있어요.</p></li>
+      <li><img src="assets/intro/open.jpg" alt="가족이 받은 문제를 여는 화면" loading="lazy"><h3>가족에게 보내기</h3><p>보호자가 링크로 보내면, 가족은 누르기만 하면 돼요.</p></li>
+    </ol></section>
+  <section class="duo"><img src="assets/intro/predict.jpg" alt="공을 굴리기 전에 어떻게 될지 고르는 화면" loading="lazy">
+    <div><h2>해 보기 전에 먼저 생각해요</h2>
+      <ul><li><b>생각하기</b>무거운 공과 가벼운 공, 어느 쪽이 바람에 날아갈까요?</li><li><b>해 보기</b>공을 굴려 내 생각과 같은지 봐요.</li><li><b>이야기하기</b>옆에서 “왜 그렇게 됐을까?” 하고 물어봐 주세요.</li></ul></div></section>
+</main>
+<div class="safe"><div class="in"><h2>안심하고 보여 주세요</h2><dl>
+  <div><dt>광고와 결제 화면이 없어요</dt><dd>아이가 잘못 눌러 다른 곳으로 가는 일을 줄였어요. 바깥으로 나가는 단추 앞에는 보호자 확인이 있어요.</dd></div>
+  <div><dt>점수와 순위가 없어요</dt><dd>몇 등인지 대신, 어떤 방법을 찾았는지 보여 줘요.</dd></div>
+  <div><dt>이름과 사진을 받지 않아요</dt><dd>아이는 이름 대신 동물 친구를 골라요. 놀이 기록은 기기에 저장돼요.</dd></div>
+  <div><dt>보내는 정보를 그대로 알려 드려요</dt><dd>시험 기간에는 무엇을 몇 번 눌렀는지 같은 사용 요약을 받을 수 있고, 보호자 메뉴에서 끌 수 있어요.</dd></div>
+</dl></div></div>
+<main class="in">
+  <section class="teach"><h2>교실에서는 이렇게 해 볼 수 있어요</h2>
+    <ol><li>큰 화면에 ‘별별 방법’ 문제 하나를 띄우고, 아이마다 다른 방법을 말해 보게 해요.</li><li>실험 섬에서 공을 굴리기 전에 손을 들어 예측을 모아요.</li><li>아이가 만든 문제를 QR로 인쇄해 옆 반 친구에게 보내요.</li></ol></section>
+  <div class="end"><h2>한 문제만 같이 풀어 보세요</h2><a class="btn go" href="./">바로 해 보기</a> <button class="btn line" id="btnShare">가족에게 알리기</button></div>
+</main>
+<footer>뚝딱랜드(가칭)는 지금 만들고 있는 시험판이에요. 놀이와 화면은 의견을 들으며 바뀔 수 있어요.</footer>
+<script src="intro.js"></script>
+</body>
+</html>
