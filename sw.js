@@ -2,7 +2,7 @@
 // v0.5.1(12/15): '네트워크 먼저' 방식 — 인터넷이 되면 항상 새 파일을 받고(받은 것은 캐시에 저장),
 //   인터넷이 안 될 때만 저장본을 연다. 카카오톡 안 브라우저 등에서 옛 화면이 계속 뜨던 문제 대응.
 //   배포할 때마다 CACHE 이름과 rules.json app_version을 함께 올릴 것.
-const CACHE = 'ttak-v0.9.2';
+const CACHE = 'ttak-v0.9.3';
 const SHELL = ['./', 'index.html', 'app.js', 'style.css', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'assets/ui/start.jpg', 'assets/ui/isl0.jpg', 'assets/ui/isl1.jpg', 'assets/ui/isl2.jpg', 'assets/ui/buddy/face.svg', 'assets/ui/buddy/hi.svg', 'assets/ui/buddy/wow.svg', 'assets/ui/buddy/yawn.svg', 'assets/ui/buddy/sleep.svg', 'assets/ui/fail.jpg', 'assets/ui/success_top.jpg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
