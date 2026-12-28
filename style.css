@@ -1020,3 +1020,11 @@ img.mi{display:block;width:32px;height:32px;background:none!important;border:0!i
 
 /* v0.9.10 어른께 한 줄: 한 일 / 물어볼 말 */
 .palend .ask span{display:block;text-wrap:balance}.palend .ask span+span{margin-top:4px}
+
+/* v0.9.11 어른께 글자를 18 이상으로(휴대폰에서 실제 13px쯤), 서랍, 보호자의 그림 친구 목록 */
+.palend{width:470px;right:40px;top:96px}.palend .ask{font-size:19px;line-height:1.4;padding:12px 14px}#noteLine,#noteAsk{font-size:18px;line-height:1.45}
+#drawer{position:absolute;left:782px;top:256px;width:136px;height:114px;background:none;box-shadow:none;z-index:2}
+.palpop.box{padding:18px 22px 20px}.palpop.box h3{margin:0 60px 12px;font-size:25px}.boxrow{display:flex;align-items:center;gap:10px}.boxrow>button{width:64px;height:96px;border-radius:22px;background:#f3f0ff;box-shadow:none;padding:0;font-size:24px;color:#6c4ee0}
+.boxgrid{display:grid;grid-template-columns:repeat(4,132px);grid-auto-rows:112px;gap:10px;min-height:234px}.boxgrid button{padding:2px;border-radius:20px;background:#f7f2ff;box-shadow:0 3px 0 #ddd3f5}.boxgrid canvas{width:128px;height:104px;display:block;border-radius:0;box-shadow:none;border:0}
+#SCR-15:has(#roomBox:not([hidden])) .hguide{visibility:hidden}
+.palist{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}.palist:empty{display:none}.palist div{display:flex;flex-direction:column;align-items:center;gap:4px;background:#faf8ff;border-radius:14px;padding:6px}.palist canvas{width:104px;height:84px;border:0;box-shadow:none;border-radius:0}.palist small{color:var(--muted)}.palist button{font-size:15px;padding:6px 12px;min-height:40px;box-shadow:none;background:#efeafd;color:#4a3f7a}

@@ -213,7 +213,8 @@ canvas{display:block;width:560px;height:346px;border-radius:12px;touch-action:no
  <button class="back" onclick="go('s6')" aria-label="실험실로">←</button>
  <div class="pill">⚖️ 시소 균형</div>
  <div class="board"><canvas id="cs" width="616" height="380"></canvas></div>
- <div class="tools"><div class="lbl">동물 또는 그리기</div><div class="items" id="sAnimals"></div><button id="sDraw" onclick="seePick('draw')">✏️ 그려서 올리기</button><button onclick="seeClear()">🧽 다시 놓기</button><button onclick="seeNext()">➡️ 다음 문제</button></div>
+ <div class="tools"><div class="items" id="sAnimals"></div><div class="items two"><button id="sDraw" onclick="seePick('draw')">✏️ 그리기</button><button onclick="seeClear()">🧽 다시 놓기</button></div></div>
+ <button class="nextq" onclick="seeNext()">➡️ 다음 문제</button>
  <img class="mascot" src="assets/ui/buddy/hi.svg" alt="">
  <div class="bubble" id="cssay" style="top:130px">동물을 고르거나 물건을 그려서 시소에 올려 봐</div>
  <button class="run" id="csrun" onclick="seeRun()"><b>▶</b>확인</button>
@@ -708,9 +709,10 @@ const LK={
  say(id,m){document.getElementById(id+'say').textContent=m},
  /* v0.9.8 결과 카드: 결과와 까닭은 판 위에 크게, 별 친구는 짧은 한 문장만. 카드를 누르면 읽어 줌. 제목 없이 부르면 닫힘 */
  has(sec){return !!document.querySelector('#'+sec+' .rcard')},
- card(sec,title,body,why){const bd=document.querySelector('#'+sec+' .board');let k=bd.querySelector('.rcard');if(!title){if(k){k.remove();LK.hush()}return}
+ card(sec,title,body,why,read){const bd=document.querySelector('#'+sec+' .board');let k=bd.querySelector('.rcard');if(!title){if(k){k.remove();LK.hush()}return}
   if(!k){k=document.createElement('button');k.className='rcard';k.onclick=()=>LK.read(k.dataset.t);bd.appendChild(k)}
-  k.dataset.t=title+' '+why;k.innerHTML='<div class="rt">'+title+'<span aria-label="읽어 주기">🔊</span></div>'+body+'<div class="rw">'+why+'</div>';LK.read(k.dataset.t)},
+  k.dataset.t=read||title+' '+why;k.innerHTML='<div class="rt">'+title+'<span aria-label="읽어 주기">🔊</span></div>'+body+(why?'<div class="rw">'+why+'</div>':'');LK.read(k.dataset.t)},
+ LH:'<div class="lb lh"><span></span><div><em>🐢 느려</em><em>빨라 🐇</em></div><b></b></div>', // v0.9.11 막대는 어디서나 빠르기: 길수록 빠름
  face(sec,m){const i=document.querySelector('#'+sec+' .mascot');if(i)i.src='assets/ui/buddy/'+m+'.svg'},
  hush(){try{speechSynthesis.cancel()}catch(e){}},
  read(m){try{const s=JSON.parse(localStorage.getItem('settings')||'{}');if(s.sound===false||s.voice===false||!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m);u.lang='ko-KR';u.rate=.95;speechSynthesis.speak(u)}catch(e){}},
@@ -881,12 +883,12 @@ $('sAnimals').innerHTML=AN.map((a,i)=>'<button data-i="'+i+'" onclick="seePick('
 const say=m=>LK.say('cs',m);
 const CELL=(x)=>{let k=Math.round((x-px)/SL);if(!k)k=x<px?-1:1;while(px+k*SL<PL0+16)k++;while(px+k*SL>PL1-16)k--;return px+(k||(x<px?1:-1))*SL}; // v0.9.8 앉는 자리는 받침에서 1칸, 2칸…에 딱 맞춤(전에는 소수가 나왔음)
 const at=x=>objs.find(o=>Math.abs(o.x-x)<4);
-let cardT=0;const hide=()=>{clearTimeout(cardT);LK.card('s9')};
+let cardT=[],res=null,tipped=false;const hide=()=>{cardT.forEach(clearTimeout);cardT=[];res=null;LK.card('s9')};const later=(f,ms)=>cardT.push(setTimeout(f,ms));
 const dr=LK.drawer(cv,()=>pick==='draw'&&mode==='edit'&&!dragP,()=>{const st=dr.list.pop();addDrawn(st)});
-window.openSeesaw=()=>{go('s9');LK.penUI('s9');load();LK.loop('s9',frame)};
+window.openSeesaw=()=>{go('s9');LK.pen.w=6;load();LK.loop('s9',frame)};
 window.seePick=i=>{pick=i;document.querySelectorAll('#s9 .tools button').forEach(b=>b.classList.toggle('sel',(b.dataset.i!==undefined&&+b.dataset.i===i)||(i==='draw'&&b.id==='sDraw')));
  if(i==='draw')say('시소 위쪽에 물건을 그려 봐. 크게 그릴수록 무거워!')};
-function load(){hide();LK.face('s9','hi');objs=Q[qi].fix.map(([a,x])=>({a,x,fix:true}));px=308;mode='edit';target=0;ang=0;document.querySelector('#s9 .pill').textContent='⚖️ 시소 균형 · 문제 '+(qi+1);say(Q[qi].t);seePick(pick);btn()}
+function load(){hide();LK.face('s9','hi');objs=Q[qi].fix.map(([a,x])=>({a,x,fix:true}));px=308;mode='edit';target=0;ang=0;document.querySelector('#s9 .pill').textContent='⚖️ 시소 균형 · 문제 '+(qi+1);say(Q[qi].t);seePick(pick);btn();if(!tipped)later(()=>{if(mode==='edit'){tipped=true;say('동그라미는 무게, 판의 숫자는 몇 칸인지야!')}},3800)}
 window.seeClear=()=>load();
 window.seeNext=()=>{qi=(qi+1)%Q.length;load()};
 function btn(){LK.runBtn('cs',false,'',mode==='edit'?'확인':'다시');if(mode!=='edit')document.getElementById('csrun').innerHTML='<b>↺</b>다시'}
@@ -903,16 +905,26 @@ function explain(){const L=side(-1),R=side(1),l=sum(L,o=>o.w*o.d),r=sum(R,o=>o.w
  let title,why;
  if(l===r){title='양쪽 힘이 똑같아!';why=wl===wr?'네모 수가 같으면 시소가 평평해져.':'가벼워도 멀리 앉으면 힘이 같아질 수 있어!'}
  else{title=win+' 힘이 더 세!';
-  why=!(l&&r)?'반대쪽에도 친구를 앉혀 볼까?':!heavy?'무게는 같지만 '+win+'이 더 멀리 앉았어.':heavy!==win?'더 가볍지만 멀리 앉아서 힘이 세졌어!':'더 무거워서 힘이 세. 반대쪽이 더 멀리 앉으면?'}
+  why=!(l&&r)?'반대쪽에도 친구를 앉혀 볼까?':!heavy?'무게는 같지만 '+win+'이 더 멀리 앉았어.':heavy!==win?'더 가볍지만 멀리 앉아서 힘이 세졌어!':'더 무거워서 힘이 세졌어. 반대쪽은 어디에 앉을까?'}
  return{L,R,l,r,title,why}}
-function grid(o,z,col,many){let h='';for(let i=0;i<o.w*o.d;i++)h+='<i style="animation-delay:'+(o.d-1-Math.floor(i/o.w))*.28+'s"></i>';return '<div class="sg"><div class="sq" style="grid-template-columns:repeat('+o.w+','+z+'px);grid-auto-rows:'+z+'px;--q:'+col+'">'+h+'</div><span>'+(many?'':o.e+' ')+'<b>'+o.d+'칸</b></span></div>'}
-function showCard(){const E=explain(),all=E.L.concat(E.R),md=Math.max(1,...all.map(o=>o.d)),mw=Math.max(sum(E.L,o=>o.w),sum(E.R,o=>o.w),1),k=Math.max(E.L.length,E.R.length);
- const z=Math.max(4,Math.floor(Math.min(13,52/md,(224-k*12)/mw))-1);
- const col=(r,n,c)=>'<div class="sc2"><div class="sn" style="color:'+c+'">네모 '+n+'개</div><div class="sr'+(r.length>3?' many':'')+'">'+(r.length?r.map(o=>grid(o,z,c,r.length>3)).join(''):'<em>비었어</em>')+'</div></div>';
- LK.card('s9',E.title,'<div class="sv">'+col(E.L,E.l,'#e8710a')+'<div class="sm">'+(E.l===E.r?'=':E.l>E.r?'&gt;':'&lt;')+'</div>'+col(E.R,E.r,'#6c4ee0')+'</div>',E.why)}
+/* v0.9.11 네모를 판 위로(지후 측과 합의): 가로 = 무게, 세로 = 칸. 아래에서 한 줄씩 쌓이고 → 위의 두 줄로 날아가 모이고 → 이긴 줄이 한 번 통통.
+   네모 크기 z는 한 장면에서 모두 같다. 옆 칸을 덮거나 위의 카드에 닿으면 장면 전체를 같이 줄인다 */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,BASE=-50,CARD_B=112,ROW=.3,T_SHRINK=calm?0:1.1,T_STACK=calm?0:1.45,COLR={'-1':'#e8710a','1':'#6c4ee0'};
+function plan(a){const L=objs.map(o=>({x:o.x,w:wOf(o),d:Math.abs(Math.round((o.x-px)/SL)),s:Math.sign(o.x-px),up:0})),p=Math.round((308-px)/SL);
+ if(p){const on=L.find(o=>Math.abs(o.x-308)<4);L.push({x:308,w:PW,d:Math.abs(p),s:Math.sign(p),up:on?on.d:0,plank:true,alone:!on})}
+ let z=14;for(let i=0;i<L.length;i++){const A=L[i];z=Math.min(z,(PY+(A.x-px)*Math.sin(a)+BASE-CARD_B)/(A.d+A.up)/Math.cos(a));for(let j=0;j<i;j++){const g=Math.abs(A.x-L[j].x);if(g>4)z=Math.min(z,(g-4)*2/(A.w+L[j].w))}}
+ const md=Math.max(...L.map(o=>o.d+o.up));return{L:L.sort((p,q)=>p.x-q.x),z:Math.max(3,z),a,t1:T_STACK+(calm?0:md*ROW+.35)}}
+const cellXY=(o,i,z)=>[o.x-px+(i%o.w-(o.w-1)/2)*z,BASE-(o.up+Math.floor(i/o.w)+.5)*z];
+/* 위의 두 줄: 열 개마다 한 칸 띄움(열이 몇 묶음인지 바로 보이게). 두 줄의 네모 크기는 같다 */
+function showCard(){const E=explain(),R=res,K=560/616,n=Math.max(E.l,E.r,10),gp=n>40?5:9,b=Math.min(20,Math.floor(((424-gp*Math.ceil(n/10-1))/n-1)*10)/10),X=k=>k*(b+1)+Math.floor(k/10)*gp,h=20,dl=Math.min(.018,.5/n),cs=Math.cos(R.a),sn=Math.sin(R.a);
+ const line=(sd,name,sum,y)=>{let k=0,t='';for(const o of R.L)if(o.s===sd)for(let i=0;i<o.w*o.d;i++,k++){const[u,v]=cellXY(o,i,R.z),fx=12+(px+u*cs-v*sn)*K-18,fy=12+(PY+u*sn+v*cs)*K-16;
+   t+='<i style="left:'+X(k).toFixed(1)+'px;width:'+b+'px;--x:'+(fx-104-X(k)-b/2).toFixed(1)+'px;--y:'+(fy-y-h/2).toFixed(1)+'px;--k:'+(R.z*K/b).toFixed(2)+';animation-delay:'+(k*dl).toFixed(3)+'s"></i>'}
+  return '<div class="ln'+(sum===Math.max(E.l,E.r)?' win':'')+'" style="top:'+y+'px;--q:'+COLR[sd]+'"><b>'+name+' '+sum+'</b><div>'+(t||'<em>비었어</em>')+'</div></div>'};
+ LK.card('s9',E.title,line(-1,'왼쪽',E.l,40)+line(1,'오른쪽',E.r,66),'',E.title+' '+E.why);res.fly=true;later(()=>say(E.why),calm?600:2300)}
 window.seeRun=()=>{hide();if(mode!=='edit'){mode='edit';target=0;btn();LK.face('s9','hi');say('자리를 바꿔 다시 해 볼까?');return}
  const t=torque(),even=Math.abs(t)<.3;mode='test';target=Math.max(-.2,Math.min(.2,t*.03));btn();LK.face('s9','wow');
- say(even?'딱 맞았어! 시소가 평평해!':(t<0?'왼쪽':'오른쪽')+'이 내려갔어! 왜 그럴까?');cardT=setTimeout(()=>{showCard();say(even?'네모 수가 양쪽이 똑같지?':'한 칸 멀어지면 네모가 한 줄 늘어!')},matchMedia('(prefers-reduced-motion:reduce)').matches?200:1100)};
+ res=plan(target);res.t0=performance.now();say(even?'딱 맞았어! 시소가 평평해!':(t<0?'왼쪽':'오른쪽')+'이 내려갔어! 왜 그럴까?');
+ later(()=>say('한 칸 멀어지면 네모가 한 줄 늘어!'),T_STACK*1000);later(showCard,res.t1*1000)};
 cv.addEventListener('pointerdown',e=>{if(mode!=='edit')return;const q=LK.pos(cv,e);
  if(Math.abs(q[0]-px)<36&&q[1]>PY&&q[1]<335){cv.setPointerCapture(e.pointerId);dragP=true;return}
  if(pick==='draw')return;if(q[1]<120||q[1]>PY+10)return;
@@ -927,15 +939,18 @@ function frame(){ang+=(target-ang)*.08;
  if(mode==='edit'){c.fillStyle='#c9bfe0';c.fillRect(PL0+20,PY+8,16,330-PY-8);c.fillRect(PL1-36,PY+8,16,330-PY-8)}
  c.save();c.translate(px,PY);c.rotate(ang);c.fillStyle='#c98c55';c.beginPath();c.roundRect?c.roundRect(PL0-px,-8,PL1-PL0,16,8):c.rect(PL0-px,-8,PL1-PL0,16);c.fill();c.strokeStyle='#8f5d33';c.lineWidth=2;c.stroke();
  c.textAlign='center';for(let k=-8;k<=8;k++){const x=px+k*SL;if(!k||x<PL0+16||x>PL1-16)continue;c.fillStyle='#fff8ea';c.beginPath();c.arc(x-px,0,4.5,0,7);c.fill();c.fillStyle='#5b4a86';c.font='17px Jua,sans-serif';c.fillText(Math.abs(k),x-px,27)}
+ const tt=res?(performance.now()-res.t0)/1000:0,sh=res?Math.max(0,Math.min(1,calm?1:(tt-T_SHRINK)/.3)):0; /* sh: 동물을 같은 키로 줄여 네모가 같은 높이에서 시작하게 */
  for(const o of objs){const x=o.x-px,w=wOf(o);
-  if(o.a==='d'){c.fillStyle=o.col||'#ffd08a';c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=2;c.beginPath();o.shape.forEach((q,i)=>i?c.lineTo(x+q[0],-8+q[1]):c.moveTo(x+q[0],-8+q[1]));c.closePath();c.fill();c.stroke()}
-  else LK.emoji(c,AN[o.a].e,x,-8-(12+w*3),24+w*6);
+  if(o.a==='d'){c.fillStyle=o.col||'#ffd08a';c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=2;c.beginPath();const hh=Math.max(...o.shape.map(q=>-q[1]),1),ww=Math.max(...o.shape.map(q=>Math.abs(q[0])*2),1),k=1+(Math.min(1,36/hh,42/ww)-1)*sh;o.shape.forEach((q,i)=>i?c.lineTo(x+q[0]*k,-8+q[1]*k):c.moveTo(x+q[0]*k,-8+q[1]*k));c.closePath();c.fill();c.stroke()}
+  else{const z=(24+w*6)*(1-sh)+34*sh;LK.emoji(c,AN[o.a].e,x,-8-z/2,z)}
+  if(sh>=1)continue;c.globalAlpha=1-sh;
   const top=o.a==='d'?Math.min(...o.shape.map(q=>q[1]))-8:-16-w*6-18;
-  c.fillStyle=o.fix?'#ff8a3d':'#6c4ee0';c.beginPath();c.arc(x,top-10,13,0,7);c.fill();c.fillStyle='#fff';c.font='17px Jua,sans-serif';c.fillText(w,x,top-4)}
+  c.fillStyle=o.fix?'#ff8a3d':'#6c4ee0';c.beginPath();c.arc(x,top-10,13,0,7);c.fill();c.fillStyle='#fff';c.font='17px Jua,sans-serif';c.fillText(w,x,top-4);c.globalAlpha=1}
+ if(res&&tt>=T_STACK){c.globalAlpha=res.fly?.42:1;for(const o of res.L){if(o.plank&&o.alone)LK.emoji(c,'🪵',o.x-px,-28,28);c.fillStyle=COLR[o.s];
+  for(let i=0;i<o.w*o.d;i++){const row=o.up+Math.floor(i/o.w),g=calm?1:Math.min(1,(tt-T_STACK-row*ROW)/.2);if(g<=0)break;const[u,v]=cellXY(o,i,res.z),q=(res.z-1.2)*g;c.fillRect(u-q/2,v-q/2,q,q)}}c.globalAlpha=1}
  c.restore();
- LK.strokes(c,dr.list);
- if(mode==='edit'){c.fillStyle='rgba(58,47,107,.8)';c.font='19px Jua,sans-serif';c.textAlign='center';c.fillText('동그라미는 무게, 판의 숫자는 몇 칸인지!',W/2,34)}}
-window.__see={place(a,x){objs.push({a,x:CELL(x),fix:false})},go(q){qi=q;load()},explain,draw(st){addDrawn(st)},px:v=>{px=v},st:()=>({ang,target,say:$('cssay').textContent,objs:objs.map(o=>[wOf(o),o.x])})};
+ LK.strokes(c,dr.list);}
+window.__see={place(a,x){objs.push({a,x:CELL(x),fix:false})},go(q){qi=q;load()},explain,plan:()=>res&&{z:res.z,L:res.L},draw(st){addDrawn(st)},px:v=>{px=v},st:()=>({ang,target,say:$('cssay').textContent,objs:objs.map(o=>[wOf(o),o.x])})};
 }
 
 /* ================= 중력 바꾸기 =================
@@ -1033,7 +1048,7 @@ function step(h){const m=LD[li].m,w=chute?chute.w:0,k=2.9e-8*w*w+5e-5;ob.vy+=(G-
 function land(){mode='end';LK.runBtn('cp',false,'','떨구기');const v=Math.round(ob.vy),safe=v<170;recs.push({t:(chute?Math.round(chute.w/10):0)+'뼘 · '+LD[li].e,v,safe});if(recs.length>20)recs.shift();
  LK.face('s12','wow');say(safe?LD[li].n+'이 무사히 내려왔어!':LD[li].n+'이 깨졌어! 왜 그럴까?');
  const bar=(r,n)=>'<div class="lb"><span>'+n+'</span><div class="lt"><u></u><i style="width:'+Math.min(100,Math.round(r.v/340*100))+'%;background:'+(r.safe?'#3fbf4f':'#ff8a3d')+'"></i></div><b>'+(r.safe?'천천히':'빠르게')+'</b></div>',p=recs[recs.length-2];
- setTimeout(()=>{if(mode==='end')LK.card('s12',safe?'천천히 내려와서 무사해!':'너무 빨리 내려왔어!',bar(recs[recs.length-1],'이번')+(p?bar(p,'아까'):''),chute?(safe?'넓은 낙하산이 공기를 많이 받아 줬어.':(LD[li].m>1?'무거우면 더 빨리 내려와. ':'')+'낙하산이 넓으면 공기를 더 많이 받아!'):'낙하산이 있으면 공기가 받쳐 줘!')},500)}
+ setTimeout(()=>{if(mode==='end')LK.card('s12',safe?'천천히 내려와서 무사해!':'너무 빨리 내려왔어!',LK.LH+bar(recs[recs.length-1],'이번')+(p?bar(p,'아까'):''),chute?(safe?'넓은 낙하산이 공기를 많이 받아 줬어.':(LD[li].m>1?'무거우면 더 빨리 내려와. ':'')+'낙하산이 넓으면 공기를 더 많이 받아!'):'낙하산이 있으면 공기가 받쳐 줘!')},500)}
 function frame(dt){if(mode==='run')for(let i=0;i<4;i++)if(mode==='run')step(dt/4);sway+=dt;
  LK.sky(c,'#a8dcff','#eef9ff');LK.clouds(c,0,0);c.fillStyle='#6cc56a';c.fillRect(0,GD,W,H-GD);LK.emoji(c,'🏠',80,GD-20,40);LK.emoji(c,'🌳',540,GD-26,52);
  c.fillStyle='#c98c55';c.fillRect(X0-60,Y0+18,120,10);
@@ -1107,8 +1122,8 @@ const sec=r=>recs.slice(-4).some(o=>o!==r&&o.s!==r.s&&Math.round(o.s)===Math.rou
 window.sailRun=()=>{if(mode==='run'){reset();say('멈췄어! 돛을 바꿔서 다시 해 볼까?');return}if(drawing&&dr.list.length)sailDone();if(!sail){say('먼저 돛을 그려 줘!');return}reset();mode='run';LK.runBtn('cs2',true,'불어요');say('바람아 불어라~')};
 function step(h){const F=sail.A*WD[wi].k*.06,drag=.9*b.v*b.v*.02+8;b.v=Math.max(0,b.v+(F-drag)/60*h*10);b.x+=b.v*h;t+=h;
  if(b.x>=GOAL){mode='end';LK.runBtn('cs2',false,'','바람!');const s=t.toFixed(1);recs.push({t:'돛 '+Math.round(sail.A/100)+' · '+WD[wi].n,s});LK.face('s14','wow');say('도착! 돛이나 바람을 바꿔 볼까?');
-  const p=recs[recs.length-2],mx=Math.max(+s,p?+p.s:0),bar=(r,n)=>'<div class="lb"><span>'+n+'</span><div class="lt"><i style="width:'+Math.max(6,Math.round(r.s/mx*100))+'%;background:#3d8bfd"></i></div><b>'+sec(r)+'초</b></div>',now=recs[recs.length-1];
-  setTimeout(()=>{if(mode==='end')LK.card('s14',!p||Math.abs(p.s-s)<.3?'배가 도착했어!':+s<+p.s?'아까보다 빨라졌어!':'아까보다 느려졌어!',bar(now,'이번')+(p?bar(p,'아까'):''),'돛이 크고 바람이 셀수록 배를 세게 밀어!')},400)}
+  const p=recs[recs.length-2],mn=Math.min(+s,p?+p.s:99),bar=(r,n)=>'<div class="lb"><span>'+n+'</span><div class="lt"><i style="width:'+Math.max(6,Math.round(mn/r.s*100))+'%;background:#3d8bfd"></i></div><b>'+sec(r)+'초</b></div>',now=recs[recs.length-1];
+  setTimeout(()=>{if(mode==='end')LK.card('s14',!p||Math.abs(p.s-s)<.3?'배가 도착했어!':+s<+p.s?'아까보다 빨라졌어!':'아까보다 느려졌어!',LK.LH+bar(now,'이번')+(p?bar(p,'아까'):''),'돛이 크고 바람이 셀수록 배를 세게 밀어!')},400)}
  else if(t>20){mode='end';LK.runBtn('cs2',false,'','바람!');say('너무 느려! 돛을 더 크게 그려 볼까?')}}
 function boat(x){c.fillStyle='#c98c55';c.beginPath();c.moveTo(x-50,WY);c.lineTo(x+50,WY);c.lineTo(x+34,WY+22);c.lineTo(x-34,WY+22);c.closePath();c.fill();c.strokeStyle='#8f5d33';c.lineWidth=2;c.stroke();
  c.strokeStyle='#8f5d33';c.lineWidth=4;c.beginPath();c.moveTo(x,WY);c.lineTo(x,WY-110);c.stroke();
@@ -1364,10 +1379,15 @@ addEventListener('load',()=>{try{go('s6');const g=document.querySelector('#s6 .l
 .mascot{left:4px;bottom:0;width:122px;-webkit-mask-image:none;mask-image:none;cursor:pointer}
 .rcard{position:absolute;left:18px;right:18px;top:16px;display:block;background:#fff;border-radius:18px;padding:7px 14px 9px;text-align:center;box-shadow:0 3px 0 rgba(80,60,160,.18),0 0 0 3px #ffe08a;animation:fi .25s}
 .rt{font-size:24px;line-height:1.2}.rt span{font-size:19px;margin-left:8px}.rw{font-size:19px;line-height:1.25;color:#4a3f7a;margin-top:4px}
-.sv{display:flex;align-items:stretch;justify-content:center;gap:6px;margin-top:2px}.sc2{flex:1}.sn{font-size:18px}.sm{font-size:30px;align-self:center;color:#3a2f6b}
-.sr{display:flex;justify-content:center;align-items:flex-end;gap:12px;min-height:58px}.sr em{font-style:normal;font-size:17px;color:#8a83b0;align-self:center}
-.sg span{display:block;font-size:15px;line-height:1.2;white-space:nowrap}.sg b{font-weight:400}.sq{display:grid;gap:1px;justify-content:center}.sq i{background:var(--q);border-radius:2px;animation:sqi .25s backwards}@keyframes sqi{from{opacity:0;transform:scale(.3)}}.sr.many{gap:5px}.sr.many .sg span{font-size:13px}
-.lb{display:flex;align-items:center;gap:10px;margin:5px 26px;font-size:18px}.lb span{width:40px}.lb b{width:60px;font-weight:400;text-align:left}.lt{flex:1;height:20px;border-radius:10px;background:#eceaf6;position:relative;overflow:hidden}.lt i{display:block;height:100%;border-radius:10px;position:relative}.lt u{position:absolute;left:0;top:0;bottom:0;width:50%;background:#d9f5dc}
+.ln{position:absolute;left:0;right:0;height:20px}.ln b{position:absolute;left:0;width:94px;text-align:right;font-weight:400;font-size:19px;line-height:20px;color:var(--q);white-space:nowrap}.ln div{position:absolute;left:104px;right:12px;top:0;bottom:0}.ln em{font-style:normal;color:#8a83b0;font-size:17px;line-height:20px;position:absolute;left:0}
+.ln i{position:absolute;top:0;height:20px;background:var(--q);border-radius:3px;animation:sqf .65s cubic-bezier(.3,.7,.3,1) backwards}@keyframes sqf{from{transform:translate(var(--x),var(--y)) scale(var(--k),calc(var(--k)*.8))}}.ln.win{animation:lnb .5s 1.35s}@keyframes lnb{30%{transform:translateY(-7px)}60%{transform:translateY(2px)}80%{transform:translateY(-3px)}}
+/* v0.9.11 시소: 판을 왼쪽으로, 도구 단추를 64 이상으로, 색·굵기는 뺌(지후 측 v0.9.8 회신) */
+#s9 .rcard{height:96px;padding:0;z-index:1}#s9 .rt{position:absolute;left:0;right:0;top:6px}
+#s9 .board{left:16px}#s9 .tools{right:auto;left:616px;width:268px;top:70px;gap:10px;padding:10px}#s9 .items{gap:8px}#s9 .items button{height:82px;font-size:17px;gap:3px}#s9 .items button span{font-size:40px;line-height:44px}#s9 .items.two button{height:66px;font-size:19px;flex-direction:row}
+.nextq{position:absolute;left:616px;bottom:58px;width:150px;height:68px;border-radius:22px;background:#fff;font-size:19px;box-shadow:0 5px 0 rgba(80,60,160,.15)}#s9 .run{right:22px;bottom:20px}
+#s9 .mascot{width:96px}#s9 .bubble{left:112px;width:650px}
+@media (prefers-reduced-motion:reduce){.ln i,.ln.win{animation:none}}
+.lb{display:flex;align-items:center;gap:10px;margin:5px 26px;font-size:18px}.lb span{width:40px}.lb b{width:60px;font-weight:400;text-align:left}.lh{margin:0 26px -4px;font-size:15px;color:#6b6585}.lh div{flex:1;display:flex;justify-content:space-between}.lh em{font-style:normal}.lt{flex:1;height:20px;border-radius:10px;background:#eceaf6;position:relative;overflow:hidden}.lt i{display:block;height:100%;border-radius:10px;position:relative}.lt u{position:absolute;left:0;top:0;bottom:0;width:50%;background:#d9f5dc}
 /* 뚝딱랜드 v0.6.3: 기능을 늘리기보다 핵심 물리 실험 4개만 먼저 보여 준다(나머지는 준비 중) */
 #s6 .lcard{opacity:.45;filter:grayscale(.6);pointer-events:none;position:relative;min-height:0!important;padding:4px 8px!important}
 #s6 .lcard small{display:none}
