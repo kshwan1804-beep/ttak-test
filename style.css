@@ -948,7 +948,7 @@ img.mi{display:block;width:32px;height:32px;background:none!important;border:0!i
 .palbig canvas{position:absolute;left:0;top:0;width:100%;height:68%;object-fit:cover}
 #SCR-01-1.palhome .palbig b{font-size:40px;bottom:44px}#SCR-01-1.palhome .palbig small{font-size:18px;bottom:18px;opacity:.85}
 .palbig .hgo{position:absolute;right:18px;bottom:18px;width:64px;height:64px;border-radius:50%;background:#ffc928;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
-#SCR-01-1.palonly .palbig .hgo{width:84px;height:84px;font-size:38px;right:26px;bottom:12px;animation:hgo 1.6s ease-in-out infinite}
+#SCR-01-1.palonly .palbig .hgo{width:84px;height:84px;font-size:38px;right:26px;bottom:12px}
 #SCR-01-1.palhome .hbig{grid-row:auto;background:linear-gradient(100deg,#aee0ff,#d3f0c8)}#SCR-01-1.palhome .hbig img,#SCR-01-1.palhome .hbig .hgo,#SCR-01-1.palhome #hbigArt{display:none}
 #SCR-01-1.palhome .htile.hbig:not(.x) b{font-size:26px;bottom:36px;left:20px}#SCR-01-1.palhome .htile.hbig:not(.x) small{font-size:15px;bottom:13px;left:20px}
 #SCR-01-1.palhome .hbig::after{content:"⚽";position:absolute;right:16px;top:12px;font-size:46px;line-height:1}
@@ -988,3 +988,30 @@ img.mi{display:block;width:32px;height:32px;background:none!important;border:0!i
 
 /* v0.9.1 지후 측 v0.9.0 회신: 할 말이 없으면 말풍선 숨김, 그리기 화면의 구름은 도구 칸을 피함, 쉬는 굵기 단추는 바탕을 비치지 않게 */
 .hguide p:empty{display:none}#app:has(#SCR-16.on) .cloud.c2{display:none}.toolrow #btnWide:disabled{opacity:1;color:#a9a2c4}.toolrow #btnWide:disabled i{opacity:.3}.toolrow{color:var(--tc)}.toolrow button{color:#2b2350}.toolrow svg{width:40px;height:40px;color:var(--tc);overflow:visible}.toolrow button{padding:2px 0}
+
+/* ===== v0.9.4 지후 측 v3.14 회신: 그림 친구의 아이 단추를 모두 판 기준 64 이상으로, 예측은 그림 단추, 풍선은 낱말 줄 끝 위에 ===== */
+.pals .bar{padding:4px 14px;min-height:72px}.pals .back{min-height:64px;padding:8px 20px;font-size:19px}
+.palpop .px{width:64px;height:64px;border-radius:32px;right:-20px;top:-20px;font-size:24px;background:#fff;box-shadow:0 4px 0 rgba(80,60,160,.25),0 0 0 2px #e4defa inset}.pals .palpop .big,.pals .palend .big{min-height:64px}
+.roompop button{min-height:64px;font-size:19px;padding:8px 18px}
+#SCR-15:has(#roomAsk:not([hidden])) .hguide,#SCR-16:has(#wordSheet:not([hidden])) .hguide{visibility:hidden}
+#SCR-15 .hguide{bottom:-183px}
+.cntrow button span{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;width:100%}.cntrow svg{width:46px;height:46px}.cntrow button:first-child svg{width:64px;height:64px}.cntrow button:nth-child(3) svg{width:37px;height:37px}.cntrow button{align-content:space-evenly}
+#SCR-16 .hguide{max-width:530px}.drawbox{padding:0 12px 18px 24px;gap:8px}.drawbox aside{margin-top:-62px;position:relative;z-index:4;gap:8px}
+#SCR-16 .toolrow{gap:6px}.helprow{grid-template-columns:repeat(3,1fr);gap:6px}.helprow .dt{min-height:64px;flex-direction:column;gap:2px;font-size:14px;padding:4px 0;border-radius:16px;background:#fff}.helprow .dt i{flex:none}.helprow .dt i.undoic{font-style:normal;font-size:26px;line-height:26px}
+.penrow{gap:0}.pen,.nowc{width:64px;height:64px;border-radius:32px}.pen::after{width:42px;height:42px;margin:-21px}.nowc::after{width:50px;height:50px;margin:-25px}.drawbox .big{min-height:64px;padding:8px}
+#SCR-17 .palpop.ask{top:80px;transform:translateX(-50%);left:31.5%;padding:14px 22px 20px}#SCR-17.mir .palpop.ask{left:68.5%}.palpop.ask h3{margin:0 0 10px}.palpop.ask .row{display:flex;gap:12px}
+.palpop.ask .row button{width:156px;height:134px;border-radius:22px;background:#fff6e5;box-shadow:0 5px 0 #f0d9b0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:6px 4px 10px;font-size:19px;font-weight:400;white-space:nowrap}.palpop.ask canvas{width:132px;height:84px}.palpop.ask .iceic{width:62px;height:62px;border-radius:14px;border-width:4px;margin:11px 0;background:linear-gradient(135deg,#e7f5ff 34%,#a5d8ff 34%)}.qic{font-style:normal;font-size:60px;line-height:84px;height:84px;color:#8b7fc0}
+.palpop.ask [data-g=none]{background:#f3f0ff;box-shadow:0 5px 0 #d9d2f5}#SCR-17.mir .palpop.ask [data-g=pal]{order:-1}
+#stHome[hidden]{display:block!important;visibility:hidden}
+.stbal{right:24px;top:auto;bottom:98px;width:190px;padding:5px;border-radius:38px;gap:0;justify-content:space-between}.stbal button{width:64px;height:64px;border-radius:32px;font-size:36px;background:#ffe8a3;color:#2b2350}.stbal button:disabled{opacity:1;background:#f1eef8;color:#b9b3cf}.stbal span{display:flex;align-items:center;font-size:20px}.stbal b{font-size:26px;font-weight:400}
+.stbal:not([hidden]){animation:balin .35s ease-out}@keyframes balin{from{transform:translateY(18px) scale(.9);opacity:0}}
+.palbig .hgo.nudge{animation:nudge .9s ease-out 1}@keyframes nudge{20%{transform:translateY(-26px) scale(1.06)}42%{transform:translateY(0) scale(1.08,.92)}62%{transform:translateY(-11px)}80%{transform:translateY(0) scale(1.03,.97)}}
+.wordrow .pv svg{animation:.8s ease-in-out 1}.wordrow svg{transform-origin:50% 100%}
+.wordrow .pv[data-w=heavy] svg{animation-name:pvheavy}.wordrow .pv[data-w=bouncy] svg{animation-name:pvbouncy}.wordrow .pv[data-w=float] svg{animation-name:pvfloat}.wordrow .pv[data-w=fire] svg{animation-name:pvfire}.wordrow .pv[data-w=spark] svg{animation-name:pvspark}.wordrow .pv[data-w=rainbow] svg{animation-name:pvrain}
+@keyframes pvheavy{30%{transform:translateY(-16px)}48%{transform:translateY(0) scale(1.18,.76)}62%{transform:translateX(-3px) scale(1.08,.92)}76%{transform:translateX(3px)}}
+@keyframes pvbouncy{12%{transform:scale(1.12,.8)}32%{transform:translateY(-20px) scale(.94,1.08)}52%{transform:scale(1.12,.84)}72%{transform:translateY(-11px)}88%{transform:scale(1.05,.94)}}
+@keyframes pvfloat{45%{transform:translate(5px,-14px) rotate(7deg)}75%{transform:translate(-4px,-9px) rotate(-6deg)}}
+@keyframes pvfire{25%{transform:scale(1.1,1.28)}50%{transform:scale(.94,.94)}75%{transform:scale(1.05,1.18)}}
+@keyframes pvspark{50%{transform:scale(1.22) rotate(14deg)}}
+@keyframes pvrain{25%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}75%{transform:rotate(-5deg)}}
+@media (prefers-reduced-motion:reduce){.stbal:not([hidden]),.palbig .hgo.nudge,.wordrow .pv svg{animation:none}}

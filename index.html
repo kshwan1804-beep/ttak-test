@@ -350,14 +350,14 @@
   <section class="scr pals" id="SCR-16">
     <header class="bar"><button class="back" id="drawBack">방으로</button><div class="hguide"><i class="hstar" aria-hidden="true"></i><p id="drawSay" aria-live="polite"></p></div></header>
     <div class="drawbox"><div class="pad"><canvas id="cvPad"></canvas></div>
-      <aside><div class="toolrow" id="toolRow"></div><div class="penrow" id="penRow"></div><div class="helprow"><button id="btnEye" class="dt" aria-label="눈 붙이기"><i class="eyeic"></i>눈</button><button id="btnGuide" class="dt" aria-label="점선 몸통"><i class="gdic"></i>몸통</button><button id="btnUndoP" class="dt" aria-label="되돌리기">↩️</button></div><button id="btnDrawn" class="big">다 그렸어!</button></aside></div>
+      <aside><div class="toolrow" id="toolRow"></div><div class="penrow" id="penRow"></div><div class="helprow"><button id="btnEye" class="dt" aria-label="눈 붙이기"><i class="eyeic"></i>눈</button><button id="btnGuide" class="dt" aria-label="점선 몸통"><i class="gdic"></i>몸통</button><button id="btnUndoP" class="dt" aria-label="되돌리기"><i class="undoic">↩️</i>되돌리기</button></div><button id="btnDrawn" class="big">다 그렸어!</button></aside></div>
     <div class="palpop words" id="wordSheet" hidden><button class="px" id="wordBack" aria-label="그림으로 돌아가기">✕</button><h3 id="wordSay"></h3><div class="wordrow" id="wordRow"></div><button class="big make" id="btnAlive"></button></div>
   </section>
   <section class="scr pals" id="SCR-17">
     <div class="full"><canvas id="cvStage"></canvas></div>
     <header class="bar"><button class="back" id="stBack">방으로</button><div class="hguide"><i class="hstar" aria-hidden="true"></i><p id="stSay" aria-live="polite"></p></div></header>
-    <div class="palpop ask" id="stAsk" hidden><h3 id="stQ"></h3><div class="row"><button class="big alt" data-g="ice"><i class="iceic"></i>얼음 쪽</button><button class="big" data-g="pal">🖍️ 내 친구 쪽</button></div></div>
-    <div class="stbal" id="stBal" hidden><button id="balLess" aria-label="풍선 떼기">−</button><span>🎈 풍선</span><button id="balMore" aria-label="풍선 더 달기">＋</button></div>
+    <div class="palpop ask" id="stAsk" hidden><h3 id="stQ"></h3><div class="row"><button data-g="ice"><i class="iceic"></i>얼음 쪽</button><button data-g="pal"><canvas id="gPal" width="396" height="252" aria-hidden="true"></canvas>내 친구 쪽</button><button data-g="none"><i class="qic" aria-hidden="true">?</i>모르겠어</button></div></div>
+    <div class="stbal" id="stBal" hidden><button id="balLess" aria-label="풍선 떼기">−</button><span aria-live="polite">🎈<b id="balN">1</b></span><button id="balMore" aria-label="풍선 더 달기">＋</button></div>
     <div class="stbar" id="stBar" hidden><div class="wordrow" id="stWords"></div><button class="big" id="stHome">방으로 데려가기</button></div>
   </section>
 
