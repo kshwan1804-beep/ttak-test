@@ -263,6 +263,7 @@
     <div class="adult">
       <!-- v0.6.14 화면 설계서 v1.7: 보호자 메뉴(SCR-08)에는 경고 줄만, 바깥 브라우저 단추는 보내기(SCR-06)·설치 안내(SCR-08-1)에만 -->
       <div class="warn wide" id="kakaoAdult">카카오톡 안에서 열려 있어요. 저장이 다른 브라우저와 따로 돼요. 바깥 브라우저로 열려면 아래 "홈 화면에 추가 → 추가 방법 보기"에서 열어 주세요.</div>
+      <div class="card" id="noteCard" hidden><h3>⭐ 최근 그림 친구 놀이</h3><p id="noteLine"></p><p id="noteAsk"></p><p class="muted small">이 기기에만 남아요. 점수나 평가가 아니에요.</p></div>
       <div class="card"><h3>💬 의견 보내기</h3>
         <p class="muted small">해 보신 느낌을 알려 주세요. 만든 사람에게 바로 전해져요.<br>이름·연락처는 받지 않아요.</p>
         <button class="alt" data-feedback="SCR-08">의견 쓰기</button></div>
@@ -345,7 +346,7 @@
     <button id="easel" aria-label="그림 그리기"><span>✏️</span>그리기</button>
     <div class="roompop" id="roomPop" hidden><button id="roomPlay">시소 타러 가기</button><button id="roomDel" class="del">지우기</button></div>
     <div class="palpop" id="roomAsk" hidden><button class="px" id="askX" aria-label="닫기">✕</button><h3 id="askT"></h3><div class="cntrow" id="cntRow"></div></div>
-    <div class="palend" id="roomEnd" hidden><p>오늘 만든 친구</p><b id="endNames"></b><p class="ask">어른께: 왜 그 말을 골랐는지 아이에게 물어봐 주세요.</p><button class="big" data-nav="home">잘 자! 인사하고 끝내기</button></div>
+    <div class="palend" id="roomEnd" hidden><p>오늘 만든 친구</p><b id="endNames"></b><p class="ask"><span id="endLine">어른께: 왜 그 말을 골랐는지</span><span id="endAskQ">아이에게 물어봐 주세요.</span></p><button class="big" data-nav="home">잘 자! 인사하고 끝내기</button></div>
   </section>
   <section class="scr pals" id="SCR-16">
     <header class="bar"><button class="back" id="drawBack">방으로</button><div class="hguide"><i class="hstar" aria-hidden="true"></i><p id="drawSay" aria-live="polite"></p></div></header>

@@ -707,6 +707,7 @@ const LK={
  pos(cv,e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*616/r.width,(e.clientY-r.top)*380/r.height]},
  say(id,m){document.getElementById(id+'say').textContent=m},
  /* v0.9.8 결과 카드: 결과와 까닭은 판 위에 크게, 별 친구는 짧은 한 문장만. 카드를 누르면 읽어 줌. 제목 없이 부르면 닫힘 */
+ has(sec){return !!document.querySelector('#'+sec+' .rcard')},
  card(sec,title,body,why){const bd=document.querySelector('#'+sec+' .board');let k=bd.querySelector('.rcard');if(!title){if(k){k.remove();LK.hush()}return}
   if(!k){k=document.createElement('button');k.className='rcard';k.onclick=()=>LK.read(k.dataset.t);bd.appendChild(k)}
   k.dataset.t=title+' '+why;k.innerHTML='<div class="rt">'+title+'<span aria-label="읽어 주기">🔊</span></div>'+body+'<div class="rw">'+why+'</div>';LK.read(k.dataset.t)},
@@ -1042,7 +1043,7 @@ function frame(dt){if(mode==='run')for(let i=0;i<4;i++)if(mode==='run')step(dt/4
  const broke=mode==='end'&&!recs[recs.length-1].safe;LK.emoji(c,broke?(li?'💥':'🍳'):LD[li].e,x,y,30);
  LK.strokes(c,dr.list,'#ff6b5a',6);
  if(drawing&&!dr.list.length){c.setLineDash([8,8]);c.strokeStyle='rgba(255,107,90,.6)';c.lineWidth=4;c.beginPath();c.arc(X0,Y0-10,70,Math.PI,0);c.stroke();c.setLineDash([]);c.fillStyle='rgba(108,78,224,.8)';c.font='15px Jua,sans-serif';c.textAlign='center';c.fillText('이렇게 위에 둥글게 그려 봐',X0,Y0-90)}
- c.textAlign='left';c.font='13px Jua,sans-serif';recs.slice(-4).forEach((r,i)=>{c.fillStyle='rgba(255,255,255,.85)';c.fillRect(10,10+i*20,200,18);c.fillStyle=r.safe?'#2c7443':'#c0392b';c.fillText(r.t+' → '+(r.safe?'무사!':'깨짐'),16,23+i*20)})}
+ c.textAlign='left';c.font='13px Jua,sans-serif';if(!LK.has('s12'))recs.slice(-4).forEach((r,i)=>{c.fillStyle='rgba(255,255,255,.85)';c.fillRect(10,10+i*20,200,18);c.fillStyle=r.safe?'#2c7443':'#c0392b';c.fillText(r.t+' → '+(r.safe?'무사!':'깨짐'),16,23+i*20)})}
 window.__chute={draw(st){chuteDraw();dr.list.push(...st);chuteDone()},none(){chute=null;drawing=false},st:()=>({mode,recs:recs.slice()})};
 }
 
@@ -1101,10 +1102,12 @@ window.sailDone=()=>{const pts=dr.list.flat();if(pts.length<3){say('돛을 그�
  say('돛 크기 '+Math.round(A/100)+'! 바람 세기를 고르고 ▶ 바람 불기');reset()};
 window.sailClear=()=>{recs=[]};
 function reset(){LK.card('s14');LK.face('s14','hi');b={x:X0,v:0};t=0;mode='edit';LK.runBtn('cs2',false,'','바람!')}
+/* v0.9.10 카드와 기록의 초를 같은 방식으로: 보이는 기록 넷 가운데 반올림한 값이 같아지는 다른 기록이 있을 때만 소수 */
+const sec=r=>recs.slice(-4).some(o=>o!==r&&o.s!==r.s&&Math.round(o.s)===Math.round(r.s))?r.s:Math.round(r.s);
 window.sailRun=()=>{if(mode==='run'){reset();say('멈췄어! 돛을 바꿔서 다시 해 볼까?');return}if(drawing&&dr.list.length)sailDone();if(!sail){say('먼저 돛을 그려 줘!');return}reset();mode='run';LK.runBtn('cs2',true,'불어요');say('바람아 불어라~')};
 function step(h){const F=sail.A*WD[wi].k*.06,drag=.9*b.v*b.v*.02+8;b.v=Math.max(0,b.v+(F-drag)/60*h*10);b.x+=b.v*h;t+=h;
  if(b.x>=GOAL){mode='end';LK.runBtn('cs2',false,'','바람!');const s=t.toFixed(1);recs.push({t:'돛 '+Math.round(sail.A/100)+' · '+WD[wi].n,s});LK.face('s14','wow');say('도착! 돛이나 바람을 바꿔 볼까?');
-  const p=recs[recs.length-2],mx=Math.max(+s,p?+p.s:0),bar=(r,n)=>'<div class="lb"><span>'+n+'</span><div class="lt"><i style="width:'+Math.max(6,Math.round(r.s/mx*100))+'%;background:#3d8bfd"></i></div><b>'+(p&&Math.round(p.s)===Math.round(s)?r.s:Math.round(r.s))+'초</b></div>',now=recs[recs.length-1];
+  const p=recs[recs.length-2],mx=Math.max(+s,p?+p.s:0),bar=(r,n)=>'<div class="lb"><span>'+n+'</span><div class="lt"><i style="width:'+Math.max(6,Math.round(r.s/mx*100))+'%;background:#3d8bfd"></i></div><b>'+sec(r)+'초</b></div>',now=recs[recs.length-1];
   setTimeout(()=>{if(mode==='end')LK.card('s14',!p||Math.abs(p.s-s)<.3?'배가 도착했어!':+s<+p.s?'아까보다 빨라졌어!':'아까보다 느려졌어!',bar(now,'이번')+(p?bar(p,'아까'):''),'돛이 크고 바람이 셀수록 배를 세게 밀어!')},400)}
  else if(t>20){mode='end';LK.runBtn('cs2',false,'','바람!');say('너무 느려! 돛을 더 크게 그려 볼까?')}}
 function boat(x){c.fillStyle='#c98c55';c.beginPath();c.moveTo(x-50,WY);c.lineTo(x+50,WY);c.lineTo(x+34,WY+22);c.lineTo(x-34,WY+22);c.closePath();c.fill();c.strokeStyle='#8f5d33';c.lineWidth=2;c.stroke();
@@ -1118,7 +1121,7 @@ function frame(dt){if(mode==='run')for(let i=0;i<4;i++)if(mode==='run')step(dt/4
  c.fillStyle='#ff6b5a';c.fillRect(GOAL,WY-80,4,90);c.beginPath();c.moveTo(GOAL+4,WY-80);c.lineTo(GOAL+32,WY-70);c.lineTo(GOAL+4,WY-60);c.fill();
  boat(b.x);LK.strokes(c,dr.list,'#6c4ee0',4);
  if(drawing&&!dr.list.length){c.setLineDash([8,8]);c.strokeStyle='rgba(108,78,224,.5)';c.lineWidth=3;c.beginPath();c.moveTo(X0+4,WY-100);c.lineTo(X0+60,WY-10);c.lineTo(X0+4,WY-10);c.closePath();c.stroke();c.setLineDash([]);c.fillStyle='rgba(108,78,224,.8)';c.font='15px Jua,sans-serif';c.textAlign='left';c.fillText('돛대 옆에 돛을 그려 봐',X0+70,WY-60)}
- c.textAlign='left';c.font='13px Jua,sans-serif';recs.slice(-4).forEach((r,i)=>{c.fillStyle='rgba(255,255,255,.85)';c.fillRect(10,10+i*20,190,18);c.fillStyle='#3a2f6b';c.fillText(r.t+' → '+r.s+'초',16,23+i*20)});
+ c.textAlign='left';c.font='13px Jua,sans-serif';if(!LK.has('s14'))recs.slice(-4).forEach((r,i)=>{c.fillStyle='rgba(255,255,255,.85)';c.fillRect(10,10+i*20,190,18);c.fillStyle='#3a2f6b';c.fillText(r.t+' → '+sec(r)+'초',16,23+i*20)});
  if(mode==='run'){c.fillStyle='#3a2f6b';c.font='15px Jua,sans-serif';c.textAlign='right';c.fillText(t.toFixed(1)+'초',W-12,24)}}
 window.__sail={draw(st){sailDraw();dr.list.push(...st);sailDone()},wind:i=>sailWind(i),st:()=>({mode,recs:recs.slice()})};
 }
@@ -1359,7 +1362,7 @@ addEventListener('load',()=>{try{go('s6');const g=document.querySelector('#s6 .l
 .bubble.long{font-size:17px!important;line-height:22px;padding-top:2px}
 .bubble::after{left:-15px;bottom:16px;border:8px solid transparent;border-right-color:#fff}
 .mascot{left:4px;bottom:0;width:122px;-webkit-mask-image:none;mask-image:none;cursor:pointer}
-.rcard{position:absolute;left:18px;right:18px;top:16px;display:block;background:rgba(255,255,255,.96);border-radius:18px;padding:7px 14px 9px;text-align:center;box-shadow:0 3px 0 rgba(80,60,160,.18),0 0 0 3px #ffe08a;animation:fi .25s}
+.rcard{position:absolute;left:18px;right:18px;top:16px;display:block;background:#fff;border-radius:18px;padding:7px 14px 9px;text-align:center;box-shadow:0 3px 0 rgba(80,60,160,.18),0 0 0 3px #ffe08a;animation:fi .25s}
 .rt{font-size:24px;line-height:1.2}.rt span{font-size:19px;margin-left:8px}.rw{font-size:19px;line-height:1.25;color:#4a3f7a;margin-top:4px}
 .sv{display:flex;align-items:stretch;justify-content:center;gap:6px;margin-top:2px}.sc2{flex:1}.sn{font-size:18px}.sm{font-size:30px;align-self:center;color:#3a2f6b}
 .sr{display:flex;justify-content:center;align-items:flex-end;gap:12px;min-height:58px}.sr em{font-style:normal;font-size:17px;color:#8a83b0;align-self:center}
