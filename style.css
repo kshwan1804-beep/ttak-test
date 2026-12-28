@@ -1015,3 +1015,5 @@ img.mi{display:block;width:32px;height:32px;background:none!important;border:0!i
 @keyframes pvspark{50%{transform:scale(1.22) rotate(14deg)}}
 @keyframes pvrain{25%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}75%{transform:rotate(-5deg)}}
 @media (prefers-reduced-motion:reduce){.stbal:not([hidden]),.palbig .hgo.nudge,.wordrow .pv svg{animation:none}}
+/* v0.9.9 칭찬 두 마디(한 일 / 그래서 좋은 점)를 줄로 나눔 */
+#SCR-15 .hguide p{white-space:pre-line}
