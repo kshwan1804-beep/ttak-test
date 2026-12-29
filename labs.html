@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="color-scheme" content="light dark">
 <title>뚝딱랜드 실험실 (시험판)</title>
 <meta name="claude:search" content="어린이용 물리 놀이 웹앱 시안입니다. 선을 긋거나 나무판을 놓아 공을 곰 친구에게 보내는 퍼즐과, 배 띄우기·바퀴·날개·시소·중력·자석·낙하산·공 튕기기·돛단배·구슬 음악길·거울 그림·색 섞기·물컵 실로폰·식물 키우기 실험실 14가지가 있습니다. 하늘색 하늘과 떠 있는 섬, 보라색 버튼의 동화풍 디자인입니다. 선 긋기 퍼즐, 과학 실험 놀이라고도 합니다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
@@ -10,7 +11,8 @@
    PICTURE: 시안 원화 조각 + 같은 색으로 그린 풀기 보드
    COLOUR/TYPE: 하늘 #86c9ff→#e3f4ff, 보라 #6c4ee0, 노랑 #ffc928, 초록 #3fbf4f / Jua
    LAYOUT: 900×500 무대를 화면에 맞춰 확대, 가로 전용 */
-:root{color-scheme:light;--p:#6c4ee0;--p2:#8b6ff0;--y:#ffc928;--g:#3fbf4f;--ink:#3a2f6b}
+@media (prefers-color-scheme:dark){:root{color-scheme:only light}}
+:root{color-scheme:only light;--p:#6c4ee0;--p2:#8b6ff0;--y:#ffc928;--g:#3fbf4f;--ink:#3a2f6b}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#7cc4ff,#d9efff 60%,#bfe7a8);font-family:Jua,'Noto Sans KR',sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -696,6 +698,10 @@ window.__lab={boatU(x,y,w,h){boat=makeBoat([[[x,y],[x+20,y+h],[x+w-20,y+h],[x+w,
 }
 
 /* ================= 실험실 공통 도구 ================= */
+/* v0.10.0 방에서 데려온 내 그림 친구(이 기기의 이 탭에만, 밖으로 보내지 않음). 없으면 원래 그림 */
+const FR=(()=>{try{const f=JSON.parse(sessionStorage.getItem('ttak_friend')||'null');if(!f||!/^data:image\/png;base64,/.test(f.img))return null;const i=new Image();i.src=f.img;return{i,n:String(f.n||'내 친구').slice(0,20),m:f.m===3?3:1}}catch(e){return null}})();
+const jo=(s,a,b)=>{const c=s.charCodeAt(s.length-1)-0xac00;return s+(c>=0&&c%28?a:b)};
+const putFR=(c,x,y,s,sq)=>{if(FR.i.complete&&FR.i.naturalWidth)c.drawImage(FR.i,x-s/2,y-s*(sq||1),s,s*(sq||1))};
 const LK={
  W:616,H:380,pen:{c:'#6c4ee0',w:5},
  /* 펜 색·두께 고르기 줄을 도구 칸 맨 위에 붙임 */
@@ -1029,10 +1035,10 @@ window.__mag={move(x,y){mag.x=x;mag.y=y},st:()=>items.map(o=>[IT[o.t].n,o.stuck]
 {
 const $=id=>document.getElementById(id);
 const W=616,H=380,GD=350,G=500,X0=308,Y0=70;
-const LD=[{e:'🥚',n:'달걀',m:1},{e:'🍉',n:'수박',m:3}];
+const LD=[{e:'🥚',n:'달걀',m:1},{e:'🍉',n:'수박',m:3}];if(FR)LD.unshift({e:'내 친구',n:FR.n,m:FR.m,fr:1});
 const cv=$('cp'),c=cv.getContext('2d');
 let chute=null,drawing=false,li=0,ob=null,mode='edit',recs=[],sway=0;
-$('pLoads').innerHTML=LD.map((l,i)=>'<button data-i="'+i+'" onclick="chuteLoad('+i+')"><span>'+l.e+'</span>'+l.n+'</button>').join('');
+$('pLoads').innerHTML=LD.map((l,i)=>'<button data-i="'+i+'" onclick="chuteLoad('+i+')">'+(l.fr?'<span><img src="'+FR.i.src+'" alt="내 친구" style="width:30px;height:30px;display:block;margin:0 auto"></span>':'<span>'+l.e+'</span>'+l.n)+'</button>').join('');
 const say=m=>LK.say('cp',m);
 const dr=LK.drawer(cv,()=>drawing&&mode==='edit',()=>{$('pDone').style.display='flex';say('더 그려도 돼. 다 그렸으면 ✅ 완성!')});
 window.openChute=()=>{go('s12');LK.penUI('s12');chuteLoad(li);reset();if(!chute)chuteDraw();LK.loop('s12',frame)};
@@ -1046,7 +1052,7 @@ function reset(){LK.card('s12');LK.face('s12','hi');ob={y:Y0,vy:0};mode='edit';L
 window.chuteRun=()=>{if(mode==='run'){reset();say('멈췄어! 다시 떨어뜨려 볼까?');return}if(drawing&&dr.list.length)chuteDone();reset();mode='run';LK.runBtn('cp',true,'떨어져요');say('뛰어내려!')};
 function step(h){const m=LD[li].m,w=chute?chute.w:0,k=2.9e-8*w*w+5e-5;ob.vy+=(G-k*ob.vy*ob.vy/m*60)*h;ob.y+=ob.vy*h;if(ob.y>=GD-18){ob.y=GD-18;land()}}
 function land(){mode='end';LK.runBtn('cp',false,'','떨구기');const v=Math.round(ob.vy),safe=v<170;recs.push({t:(chute?Math.round(chute.w/10):0)+'뼘 · '+LD[li].e,v,safe});if(recs.length>20)recs.shift();
- LK.face('s12','wow');say(safe?LD[li].n+'이 무사히 내려왔어!':LD[li].n+'이 깨졌어! 왜 그럴까?');
+ LK.face('s12','wow');say(safe?jo(LD[li].n,'이','가')+' 무사히 내려왔어!':LD[li].fr?'쿵! 엉덩방아를 찧었어. 왜 그럴까?':jo(LD[li].n,'이','가')+' 깨졌어! 왜 그럴까?');
  const bar=(r,n)=>'<div class="lb"><span>'+n+'</span><div class="lt"><u></u><i style="width:'+Math.min(100,Math.round(r.v/340*100))+'%;background:'+(r.safe?'#3fbf4f':'#ff8a3d')+'"></i></div><b>'+(r.safe?'천천히':'빠르게')+'</b></div>',p=recs[recs.length-2];
  setTimeout(()=>{if(mode==='end')LK.card('s12',safe?'천천히 내려와서 무사해!':'너무 빨리 내려왔어!',LK.LH+bar(recs[recs.length-1],'이번')+(p?bar(p,'아까'):''),chute?(safe?'넓은 낙하산이 공기를 많이 받아 줬어.':(LD[li].m>1?'무거우면 더 빨리 내려와. ':'')+'낙하산이 넓으면 공기를 더 많이 받아!'):'낙하산이 있으면 공기가 받쳐 줘!')},500)}
 function frame(dt){if(mode==='run')for(let i=0;i<4;i++)if(mode==='run')step(dt/4);sway+=dt;
@@ -1055,10 +1061,10 @@ function frame(dt){if(mode==='run')for(let i=0;i<4;i++)if(mode==='run')step(dt/4
  const x=X0+(mode==='run'?Math.sin(sway*2)*6:0),y=ob.y;
  if(chute&&!(mode==='end'&&!recs[recs.length-1].safe)){c.save();c.translate(x,y-22);c.strokeStyle='rgba(58,47,107,.6)';c.lineWidth=1.5;const w=chute.w/2;c.beginPath();c.moveTo(0,8);c.lineTo(-w*.9,-4);c.moveTo(0,8);c.lineTo(w*.9,-4);c.stroke();
   LK.strokes(c,chute.strokes);c.restore()}
- const broke=mode==='end'&&!recs[recs.length-1].safe;LK.emoji(c,broke?(li?'💥':'🍳'):LD[li].e,x,y,30);
+ const broke=mode==='end'&&!recs[recs.length-1].safe;if(LD[li].fr)putFR(c,x,y+18,72,broke?.72:1);else LK.emoji(c,broke?(LD[li].m>1?'💥':'🍳'):LD[li].e,x,y,30);
  LK.strokes(c,dr.list,'#ff6b5a',6);
  if(drawing&&!dr.list.length){c.setLineDash([8,8]);c.strokeStyle='rgba(255,107,90,.6)';c.lineWidth=4;c.beginPath();c.arc(X0,Y0-10,70,Math.PI,0);c.stroke();c.setLineDash([]);c.fillStyle='rgba(108,78,224,.8)';c.font='15px Jua,sans-serif';c.textAlign='center';c.fillText('이렇게 위에 둥글게 그려 봐',X0,Y0-90)}
- c.textAlign='left';c.font='13px Jua,sans-serif';if(!LK.has('s12'))recs.slice(-4).forEach((r,i)=>{c.fillStyle='rgba(255,255,255,.85)';c.fillRect(10,10+i*20,200,18);c.fillStyle=r.safe?'#2c7443':'#c0392b';c.fillText(r.t+' → '+(r.safe?'무사!':'깨짐'),16,23+i*20)})}
+ c.textAlign='left';c.font='13px Jua,sans-serif';if(!LK.has('s12'))recs.slice(-4).forEach((r,i)=>{c.fillStyle='rgba(255,255,255,.85)';c.fillRect(10,10+i*20,200,18);c.fillStyle=r.safe?'#2c7443':'#c0392b';c.fillText(r.t+' → '+(r.safe?'무사!':/친구/.test(r.t)?'쿵!':'깨짐'),16,23+i*20)})}
 window.__chute={draw(st){chuteDraw();dr.list.push(...st);chuteDone()},none(){chute=null;drawing=false},st:()=>({mode,recs:recs.slice()})};
 }
 
@@ -1128,7 +1134,7 @@ function step(h){const F=sail.A*WD[wi].k*.06,drag=.9*b.v*b.v*.02+8;b.v=Math.max(
 function boat(x){c.fillStyle='#c98c55';c.beginPath();c.moveTo(x-50,WY);c.lineTo(x+50,WY);c.lineTo(x+34,WY+22);c.lineTo(x-34,WY+22);c.closePath();c.fill();c.strokeStyle='#8f5d33';c.lineWidth=2;c.stroke();
  c.strokeStyle='#8f5d33';c.lineWidth=4;c.beginPath();c.moveTo(x,WY);c.lineTo(x,WY-110);c.stroke();
  if(sail){c.save();c.translate(x,WY);c.beginPath();const h=LK.hull(sail.strokes.flat());h.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fillStyle='rgba(255,255,255,.9)';c.fill();LK.strokes(c,sail.strokes,'#6c4ee0',4);c.restore()}
- LK.emoji(c,'🐻',x-24,WY-10,18)}
+ if(FR)putFR(c,x-30,WY+2,64);else LK.emoji(c,'🐻',x-24,WY-10,18)}
 function frame(dt){if(mode==='run')for(let i=0;i<4;i++)if(mode==='run')step(dt/4);
  LK.sky(c,'#a8dcff','#eef9ff');LK.clouds(c,0,0);
  c.fillStyle='#4a9be8';c.fillRect(0,WY+8,W,H-WY-8);c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=2;c.beginPath();for(let x=0;x<=W;x+=8){const y=WY+8+Math.sin(x/25+performance.now()/400)*2;x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
@@ -1370,6 +1376,11 @@ function applyPhrased(root = document) {
 try{const put=(e,m)=>{e.classList.toggle('long',len(m)>25);setPhrased(e,m,26)};LK.say=(id,m)=>put(document.getElementById(id+"say"),m);document.querySelectorAll(".bubble").forEach(b=>{if(!b.children.length)put(b,b.textContent);b.onclick=()=>LK.read(b.textContent)});document.querySelectorAll('.mascot').forEach(i=>i.onclick=()=>{const b=i.parentNode.querySelector('.bubble');if(b)LK.read(b.textContent)})}catch(e){}
 </script>
 <script>/* 뚝딱랜드 앱 연결: 지후님 시안(2차) 실험실 14종을 그대로 쓰고, 처음 화면을 실험실 목록으로 */
+/* v0.10.0 방에서 바로 온 실험(#chute, #sail)은 그 실험을 열고, 뒤로 가면 방으로 */
+addEventListener('load',()=>{const w={'#chute':['s12',()=>openChute()],'#sail':['s14',()=>openSail()]}[location.hash];if(w)setTimeout(()=>{try{w[1]();const b=document.querySelector('#'+w[0]+' .back');b.onclick=()=>{location.href='./?room'};b.removeAttribute('onclick');b.setAttribute('aria-label','내 방으로');b.onclick=()=>{location.href='./?room'}}catch(e){}},0)});
+/* 전체 화면으로 놀던 중이면 페이지가 바뀌어 풀린 것을 다음에 누를 때 다시 켠다(app/js/core/full.js와 같은 규칙) */
+document.addEventListener('click',()=>{try{const d=document.documentElement;if(sessionStorage.getItem('ttak_full')==='1'&&!document.fullscreenElement&&d.requestFullscreen&&matchMedia('(pointer:coarse)').matches)d.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}catch(e){}},true);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)setTimeout(()=>{if(!document.fullscreenElement&&!document.hidden)try{sessionStorage.removeItem('ttak_full')}catch(e){}},900)});
 addEventListener('load',()=>{try{go('s6');const g=document.querySelector('#s6 .lgrid');if(g&&!document.querySelector('#s6 .soon')){const p=document.createElement('p');p.className='soon';p.textContent='흐린 실험은 준비 중이에요. 곧 열려요!';g.after(p)}}catch(e){}});</script>
 <style>body{word-break:keep-all}
 /* v0.9.8 말풍선: 왼쪽 좁은 칸(한 줄 7글자) → 판 아래 넓은 한 줄. 별 친구가 옆에서 말함 */

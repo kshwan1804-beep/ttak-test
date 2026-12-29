@@ -1,4 +1,5 @@
 :root{
+  color-scheme:only light; /* v0.10.0 크롬의 자동 어둡게를 막음 */
   --ink:#1D2433; --muted:#5D6B80; --bg:#EEF6F8; --card:#FFFFFF; --line:#D5E2E8;
   --blue:#2F6FD6; --blue-d:#2356AE; --coral:#FF7442; --coral-d:#E05A2B; --violet:#7A6CF0;
   --warn:#FFF3CD; --warn-b:#E8C766; --r:16px;
@@ -1028,3 +1029,29 @@ img.mi{display:block;width:32px;height:32px;background:none!important;border:0!i
 .boxgrid{display:grid;grid-template-columns:repeat(4,132px);grid-auto-rows:112px;gap:10px;min-height:234px}.boxgrid button{padding:2px;border-radius:20px;background:#f7f2ff;box-shadow:0 3px 0 #ddd3f5}.boxgrid canvas{width:128px;height:104px;display:block;border-radius:0;box-shadow:none;border:0}
 #SCR-15:has(#roomBox:not([hidden])) .hguide{visibility:hidden}
 .palist{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}.palist:empty{display:none}.palist div{display:flex;flex-direction:column;align-items:center;gap:4px;background:#faf8ff;border-radius:14px;padding:6px}.palist canvas{width:104px;height:84px;border:0;box-shadow:none;border-radius:0}.palist small{color:var(--muted)}.palist button{font-size:15px;padding:6px 12px;min-height:40px;box-shadow:none;background:#efeafd;color:#4a3f7a}
+
+/* v0.10.0 휴대폰이 다크 모드여도 이 앱은 밝은 화면 하나뿐이라고 알린다(어두운 화면을 따로 만들지 않음) */
+@media (prefers-color-scheme:dark){:root{color-scheme:only light}body{color:var(--ink)}}
+
+/* v0.10.0 놀이 판을 크게(지후 측 12/28 "일단 화면 너무 작음"): 왼쪽 별 친구 칸을 판 아래 한 줄로 옮겨 판의 너비가 약 1.3배 */
+#SCR-03 .bar{min-height:50px;padding:5px 14px 1px}
+#SCR-03 .stage{display:grid;grid-template-columns:minmax(0,1fr) 14px auto;grid-template-rows:minmax(0,1fr) 62px;gap:4px 6px;padding:0 12px 6px 12px}
+#SCR-03 .canvas-wrap{grid-column:1;grid-row:1;padding:0;min-height:0}
+#SCR-03 .split{grid-column:2;grid-row:1/3;margin:0}
+#SCR-03 .tools{grid-column:3;grid-row:1/3;margin-bottom:104px;min-height:0}
+#SCR-03 .side{grid-column:1;grid-row:2;width:auto;height:62px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:0}
+#SCR-03 .mascot{position:static;order:-1;flex:none;width:66px;height:62px}
+#SCR-03 .say{margin:0;flex:1;font-size:19px;padding:10px 18px;min-height:44px;display:flex;align-items:center;line-height:1.25}
+#SCR-03 .say::after{left:-10px;top:50%;bottom:auto;margin-top:-8px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+#SCR-03 .howbtn{position:static;flex:none;width:44px;height:44px;margin-left:auto}
+#SCR-03 .matrow .mat.try{box-shadow:0 0 0 3px #ffc928}
+
+/* v0.10.0 방에서 갈 곳 고르기, 종류 고르기, 색 단추, 성공 화면의 내 친구 */
+.roompop{width:360px;flex-wrap:wrap;gap:10px;padding:12px;border-radius:26px}.roompop button{flex:1 1 150px;min-height:72px;font-size:21px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;white-space:nowrap}.roompop i{font-style:normal;font-size:28px}.roompop .del{flex-basis:100%;min-height:64px}
+#kindSheet .big{background:#f3f0ff;color:#6b6585;box-shadow:0 4px 0 #ddd3f5}
+.pen .sw{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px;border-radius:50%;z-index:1;pointer-events:none}
+#SCR-04 .trophy-band{position:relative}#winPal{position:absolute;left:26px;bottom:2px;width:120px;height:92px}
+#darkTip{position:absolute;left:43%;top:10px;transform:translateX(-50%);margin:0;z-index:4;background:#fff;color:#3a2f6b;border-radius:18px;padding:8px 18px;font-size:17px;white-space:nowrap}#darkTip[hidden]{display:none}
+#btnFull{min-width:170px}.htop{position:relative}#homeFull{position:absolute;right:66px;top:2px}#homeFull[hidden]{display:none}
+#winPal{border:0;box-shadow:none;background:none;border-radius:0}
+#SCR-03 .stage{padding-top:7px;grid-template-rows:minmax(0,1fr) 58px}#SCR-03 .side{height:58px}
