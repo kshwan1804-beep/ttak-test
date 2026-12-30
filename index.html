@@ -419,6 +419,16 @@
     </div>
     <div class="fb-actions"><p class="small muted" id="fbInfo"></p><div class="row"><button id="fbSend">보내기</button></div></div></div>
   </div>
+  <!-- v0.10.2 보내는 분 알려 주기: 의견을 보낼 때 한 번. 이름·연락처 없음. 닫거나 건너뛰어도 의견은 보내진다 -->
+  <div class="modal" id="fbWho"><div class="gate fb whocard">
+    <div class="fb-head"><h3>보내는 분을 알려 주세요</h3><button class="fbx" id="whoClose" aria-label="건너뛰고 보내기">✕</button></div>
+    <div class="fb-body">
+      <div class="fb-row"><span>하는 일</span><div class="chips" id="whoWork"><button data-v="유아 교육·보육">유아 교육·보육</button><button data-v="초등 교육">초등 교육</button><button data-v="IT·AI">IT·AI</button><button data-v="디자인·콘텐츠">디자인·콘텐츠</button><button data-v="학생">학생</button><button data-v="주부">주부</button><button data-v="그 밖">그 밖</button></div></div>
+      <div class="fb-row"><span>나이대</span><div class="chips" id="whoAge"><button data-v="10대">10대</button><button data-v="20대">20대</button><button data-v="30대">30대</button><button data-v="40대">40대</button><button data-v="50대 이상">50대 이상</button></div></div>
+      <div class="fb-row"><span>성별<small>안 고르셔도 돼요</small></span><div class="chips" id="whoSex"><button data-v="여성">여성</button><button data-v="남성">남성</button><button data-v="말하지 않음">말하지 않음</button></div></div>
+    </div>
+    <div class="fb-actions"><p class="small muted">어떤 분의 의견인지 나눠 보려고 여쭤요.<br>이름·연락처는 받지 않아요. 고르신 것은 이 기기에 기억해요.</p><div class="row"><button class="alt" id="whoSkip">건너뛰고 보내기</button><button id="whoGo">보내기</button></div></div></div>
+  </div>
   <!-- v0.10.1 세 판 놀면 한 번: 아이가 누르는 화면이 아니라 어른께 건네는 쪽지. 놀이를 막지 않는다 -->
   <div class="modal" id="askAdult"><div class="gate askad"><p class="kid" id="askKid"><img src="assets/ui/buddy/hi.svg" alt=""><span>옆에 있는 어른에게 보여 줄래?</span></p>
     <h3>어른께, 30초만 부탁드려요</h3><p>배우는 중인 두 사람이 만들고 있습니다. 골라만 주셔도 하나하나 읽고 고칩니다.</p>
