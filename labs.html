@@ -366,6 +366,7 @@ canvas{display:block;width:560px;height:346px;border-radius:12px;touch-action:no
 <div id="toast" style="position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(40,30,90,.85);color:#fff;padding:10px 20px;border-radius:20px;font-size:17px;display:none;z-index:10"></div>
 </div>
 
+<script src="voice.js"></script>
 <script>
 {
 /* ---------- 화면 ---------- */
@@ -720,8 +721,8 @@ const LK={
   k.dataset.t=read||title+' '+why;k.innerHTML='<div class="rt">'+title+'<span aria-label="읽어 주기">🔊</span></div>'+body+(why?'<div class="rw">'+why+'</div>':'');LK.read(k.dataset.t)},
  LH:'<div class="lb lh"><span></span><div><em>🐢 느려</em><em>빨라 🐇</em></div><b></b></div>', // v0.9.11 막대는 어디서나 빠르기: 길수록 빠름
  face(sec,m){const i=document.querySelector('#'+sec+' .mascot');if(i)i.src='assets/ui/buddy/'+m+'.svg'},
- hush(){try{speechSynthesis.cancel()}catch(e){}},
- read(m){try{const s=JSON.parse(localStorage.getItem('settings')||'{}');if(s.sound===false||s.voice===false||!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m);u.lang='ko-KR';u.rate=.95;speechSynthesis.speak(u)}catch(e){}},
+ hush(){try{ttakVoice.hush()}catch(e){}},
+ read(m){try{const s=JSON.parse(localStorage.getItem('settings')||'{}');if(s.sound===false||s.voice===false)return;ttakVoice.read(m)}catch(e){}},
  area(p){let s=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];s+=a[0]*b[1]-b[0]*a[1]}return Math.abs(s/2)},
  hull(pts){const p=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]),cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
   for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}

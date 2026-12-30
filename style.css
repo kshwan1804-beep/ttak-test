@@ -869,13 +869,8 @@ img.mi{display:block;width:32px;height:32px;background:none!important;border:0!i
 .fb-head h3{margin:0}
 .fb-head .fb-ctx{background:#eef3f9;border-radius:10px;padding:3px 10px;font-size:14px}
 .fbx{position:absolute;right:16px;top:12px;width:44px;height:44px;padding:0;border-radius:50%;background:#fff;color:var(--ink);font-size:20px;box-shadow:0 2px 0 #ddd}
-.fb .fb2,.fb #fbBack{display:none}
-.fb.s2 .fb1,.fb.s2 #fbMoreInfo{display:none}
-.fb.s2 .fb2{display:flex}.fb.s2 #fbBack{display:inline-block}
 .fb .fb-body{gap:12px}
 .fb .fb-body .chips button,.fb .chips.multi button{min-height:40px;font-size:16px;padding:5px 12px}
-.fb .chips .ex{display:none}.fb .chips.all .ex{display:inline-block}.fb .chips.all .fbmore{display:none}
-.fb .chips .fbmore{background:transparent;color:var(--p);box-shadow:none}
 .fb1{align-items:center}
 .fbq{margin:0;font-size:22px;color:var(--ink)}
 .fb .fb-body .chips.xl,.fb .fb-body .chips.wide{justify-content:center;margin-bottom:8px;gap:12px}
@@ -1055,3 +1050,15 @@ img.mi{display:block;width:32px;height:32px;background:none!important;border:0!i
 #btnFull{min-width:170px}.htop{position:relative}#homeFull{position:absolute;right:66px;top:2px}#homeFull[hidden]{display:none}
 #winPal{border:0;box-shadow:none;background:none;border-radius:0}
 #SCR-03 .stage{padding-top:7px;grid-template-rows:minmax(0,1fr) 58px}#SCR-03 .side{height:58px}
+
+/* v0.10.1 의견 창 한 화면 */
+.fb .fb-body #fbAge,.fb .fb-body #fbAgain{flex:none}
+.fb.gate{padding:12px 22px 12px;width:min(930px,97%)}.fb .fb-head{margin-bottom:8px}.fb .fb-body{gap:8px;overflow:visible}
+.fb .fb-body .fb-row{border-radius:14px;padding:3px 8px}.fb .fb-body .fb-row>span{width:84px;font-size:17px;color:var(--ink)}.fb .fb-body .fb-row>span.in{width:auto;margin-left:14px}
+.fb .fb-body .chips{gap:6px}.fb .fb-body .chips button,.fb .chips.multi button{min-height:44px;font-size:16px;padding:4px 11px;white-space:nowrap}
+.fb .fb-body #fbFun{flex:none}.fb .fb-body .chips.face button{width:52px;height:52px;padding:0;border-radius:26px;font-size:28px}.fb .fb-body .chips.face button.on{background:var(--y)}
+.fb .chips.need{background:#fff3c4;box-shadow:0 0 0 6px #fff3c4;border-radius:10px}.fb textarea{height:44px;min-height:44px;margin:2px 0 0;font-size:16px;padding:10px 12px;flex:none}.fb .fb-actions{margin-top:10px}
+.askad{width:min(560px,92%);text-align:center}.askad .kid{display:flex;align-items:center;justify-content:center;gap:12px;font-size:24px;margin:0 0 10px;color:var(--ink)}.askad .kid img{width:64px;height:64px}
+.askad h3{margin:0 0 6px;font-weight:400;font-size:22px}.askad p{font-size:17px;line-height:1.5;margin:0 0 14px}.askad .row{justify-content:center;gap:14px}.askad .row button{min-width:150px;min-height:64px;font-size:20px}
+#titleTip{position:absolute;left:50%;bottom:124px;transform:translateX(-50%);margin:0;z-index:4;background:rgba(255,255,255,.92);color:#3a2f6b;border-radius:18px;padding:6px 16px;font-size:16px;white-space:nowrap}
+.voice-note{margin:2px 0 8px}
