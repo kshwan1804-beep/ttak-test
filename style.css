@@ -973,7 +973,7 @@ img.mi{display:block;width:32px;height:32px;background:none!important;border:0!i
 .ht5 .more{font-style:normal}#SCR-01-1.palhome .ht5 .more{display:none}
 .palbig canvas,.pals canvas{border-radius:0;box-shadow:none;border:0}
 .pals .full::before{content:"";position:absolute;inset:-3000px;background:linear-gradient(#fbeedd 3366px,#dcc2a2 3366px,#dcc2a2 3372px,#e9d3b8 3372px)}
-#SCR-17 .full::before{background:linear-gradient(#cfeafb 3000px,#f3fbff 3446px,#8fcb7e 3446px)}.pals .full canvas{position:relative}
+#SCR-17 .full::before{background:linear-gradient(transparent 3446px,#8fcb7e 3446px),linear-gradient(#cfeafb 3000px,#f3fbff 3540px)}.pals .full canvas{position:relative}
 #SCR-17.mir .palpop.ask{left:67%}#SCR-17 .palpop.ask{top:27%}
 
 /* v0.8.1 마스코트 하나로: 방에서는 침대의 별 친구가 직접 말한다(말풍선을 바로 위에). 같은 캐릭터가 위아래로 둘 보이지 않게 위쪽 얼굴은 숨김 */
@@ -1064,3 +1064,15 @@ img.mi{display:block;width:32px;height:32px;background:none!important;border:0!i
 .voice-note{margin:2px 0 8px}
 /* v0.10.2 보내는 분 알려 주기 */
 .fb.gate.whocard{width:min(860px,96%);padding:16px 24px 16px}.whocard .fb-body{gap:12px}.whocard .fb-row>span small{font-size:13px;white-space:nowrap}.fb.whocard .fb-body .fb-row>span{width:104px}.whocard .fb-actions .row button{white-space:nowrap}
+
+/* v0.10.3 (지후 측 12/31) 끝 카드 때 판 밖 양옆도 함께 어둡게 */
+#SCR-15 .full::before{background:linear-gradient(rgba(40,34,84,var(--dim,0)),rgba(40,34,84,var(--dim,0))),linear-gradient(#fbeedd 3366px,#dcc2a2 3366px,#dcc2a2 3372px,#e9d3b8 3372px)}
+#roomBye{position:absolute;left:384px;top:176px;width:192px;height:104px;z-index:2;background:#fff;color:#4a3f86;border-radius:28px;box-shadow:0 5px 0 rgba(80,60,160,.22);font-size:24px;font-weight:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:nowrap}#roomBye span{font-size:34px;line-height:1.1}#roomBye[hidden]{display:none}
+#roomSay{white-space:pre-line}
+/* 세로로 들었을 때 안내: 판의 배율과 상관없이 실제 24px, 진한 글자 */
+.rotate{font-size:calc(24px/var(--s,1));color:#2b2360;-webkit-text-stroke:0;line-height:1.4;text-align:center}.rotate p{margin:1.4em 0 0}
+.rotate .phone{width:2.6em;height:4.4em;border:.22em solid #2b2360;border-radius:.5em;background:rgba(255,255,255,.55)}
+/* 공 고르기: 휴대폰 가로에서 39x29 → 높이 44 이상 */
+#SCR-03 .matrow{gap:3px 0;margin-inline:-2px}#SCR-03 .matrow .mat{flex:0 0 33.33%;height:62px;border-radius:20px;background-clip:padding-box}#SCR-03 .matrow .mat img.mi{width:38px;height:38px}
+#SCR-15:has(#roomPop:not([hidden])) #roomBye{visibility:hidden}
+#SCR-03.sandbox .pgrid .tool{aspect-ratio:auto;height:52px}#SCR-03.sandbox .tools{padding:6px 8px;gap:5px}
